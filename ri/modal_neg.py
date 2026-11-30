@@ -122,13 +122,23 @@ def tests():
 
 # ---- build and screen ---------------------------------------------------------------------------
 @app.function(volumes=VOLS, cpu=4, memory=16384, timeout=3600)
-def build_set(name: str) -> dict:
+def build_set(name: str, extra: int = 0) -> dict:
+    """extra > 0: keep the existing candidates and add `extra` new ones (seeded) from the rest."""
     import json
+    import random
 
     from ri import negsets
 
     cands = negsets.BUILDERS[name]()
-    cands = negsets._sample(cands, negsets.N_CAND.get(name), name) if name != "mip" else cands
+    if extra:
+        data.reload()
+        old = json.load(open(f"/data/ri/neg/candidates/{name}.json"))["items"]
+        have = {it["id"] for it in old}
+        rest = sorted([it for it in cands if it["id"] not in have], key=lambda it: it["id"])
+        new = random.Random(f"cand-extra/{name}/{len(old)}").sample(rest, min(extra, len(rest)))
+        cands = old + sorted(new, key=lambda it: it["id"])
+    elif name != "mip":
+        cands = negsets._sample(cands, negsets.N_CAND.get(name), name)
     os.makedirs("/data/ri/neg/candidates", exist_ok=True)
     with open(f"/data/ri/neg/candidates/{name}.json", "w") as f:
         json.dump({"name": name, "kind": negsets.KIND[name], "items": cands}, f)
@@ -137,8 +147,8 @@ def build_set(name: str) -> dict:
 
 
 @app.local_entrypoint()
-def build(sets: str):
-    for r in build_set.map(sets.split(",")):
+def build(sets: str, extra: int = 0):
+    for r in build_set.map(sets.split(","), kwargs={"extra": extra}):
         print(r)
 
 
@@ -154,14 +164,20 @@ def screen_set(name: str) -> dict:
 
     data.reload()
     c = json.load(open(f"/data/ri/neg/candidates/{name}.json"))
+    cp = f"/data/ri/neg/final/{name}.counts.json"
+    prev = json.load(open(cp)) if os.path.exists(cp) else {"counts": {}, "mean_tokens": {}}
+    todo = [it for it in c["items"] if it["id"] not in prev["counts"]]   # screen only new candidates
     items = [{"id": it["id"], "prompt": tasks.prompt_for(c["kind"], it), "grader": it["grader"], "n": 16,
-              "seed": seed_for(it["id"], "neg-screen")} for it in c["items"]]
-    eng = Engine(raw_root="/data/ri/neg/raw", grade_workers=6)
+              "seed": seed_for(it["id"], "neg-screen")} for it in todo]
     t0 = time.time()
-    res = eng.run({"tag": f"screen-{name}", "chunk": 0, "return_texts": "none", "items": items})
-    counts = {r["id"]: sum(a["correct"] for a in r["attempts"]) for r in res["items"]}
-    toks = {r["id"]: sum(a["tokens"] for a in r["attempts"]) / 16 for r in res["items"]}
-    trunc = sum(a["truncated"] for r in res["items"] for a in r["attempts"])
+    counts, toks, trunc = dict(prev["counts"]), dict(prev["mean_tokens"]), 0
+    res = {"generated_tokens": 0}
+    if items:
+        eng = Engine(raw_root="/data/ri/neg/raw", grade_workers=6)
+        res = eng.run({"tag": f"screen-{name}", "chunk": len(prev["counts"]), "return_texts": "none", "items": items})
+        counts.update({r["id"]: sum(a["correct"] for a in r["attempts"]) for r in res["items"]})
+        toks.update({r["id"]: sum(a["tokens"] for a in r["attempts"]) / 16 for r in res["items"]})
+        trunc = sum(a["truncated"] for r in res["items"] for a in r["attempts"])
     out = negsets.select(name, c["items"], counts)
     out["screen"] = {"seconds": round(time.time() - t0), "generated_tokens": res["generated_tokens"],
                      "mean_tokens": sum(toks.values()) / max(1, len(toks)), "truncated_attempts": trunc,

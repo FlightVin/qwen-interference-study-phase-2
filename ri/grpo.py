@@ -411,11 +411,14 @@ class Trainer:
         z = lambda: torch.zeros((), dtype=torch.float64, device=dev)
         KEYS = ("du", "duc", "ducf", "uu", "ucuc", "uhuh", "ucuh", "ahuc", "ahah", "dd")
         S = {k: z() for k in KEYS}
+        # Adam-scaled gradients of this step (owner 2026-11-30): g_c and g_h (clipped) divided by Adam's
+        # denominator sqrt(v_t / bc2) + eps, with v_t including this step's gradient (what Adam applies).
+        F = {}
         lay = {}
         none = [None] * len(self.params)
         dot = lambda a, b: torch.dot(a, b).double()
         with torch.no_grad():
-            for L, p, gc, mc, dd in zip(self.layers, self.params, g_c or none, self.comp_m or none, d or none):
+            for L, M, p, gc, mc, dd in zip(self.layers, self.modules, self.params, g_c or none, self.comp_m or none, d or none):
                 stp = self.opt.state.get(p, {})
                 flat = lambda x: x.reshape(-1) if x is not None else None
                 G, GC, MC, M0, V0, D = (flat(x) for x in (p.grad, gc, mc, stp.get("exp_avg"), stp.get("exp_avg_sq"), dd))
@@ -427,6 +430,16 @@ class Trainer:
                     v = (V0[sl].float() * b2 if V0 is not None else 0.0) + (1 - b2) * g * g
                     den = (v / bc2).sqrt_().add_(eps)
                     u = -lr * (m / bc1) / den
+                    fa = F.setdefault(M, [z(), z(), z()])
+                    gcs = GC[sl].float() * coef if GC is not None else None
+                    ahg = (g - gcs) / den if gcs is not None else g / den
+                    fa[1] += dot(ahg, ahg)
+                    if gcs is not None:
+                        acg = gcs / den
+                        fa[0] += dot(acg, acg)
+                        fa[2] += dot(acg, ahg)
+                        del acg
+                    del ahg, gcs
                     uc = ucf = mcf = None
                     if MC is not None:
                         mcf = MC[sl].to(dev).float() * b1
@@ -458,6 +471,16 @@ class Trainer:
         S = {k: float(v) for k, v in S.items()}
         cos = lambda num, a, b: num / math.sqrt(a * b) if a > 0 and b > 0 else None
         has_c = self.comp_m is not None
+        F = {k: [float(x) for x in v] for k, v in F.items()}
+
+        def fresh(keys):
+            cc, hh, ch = (sum(F[k][i] for k in keys) for i in range(3))
+            if not hard_signal:
+                return {"norm_comp": math.sqrt(cc), "norm_hard": 0.0, "cos_comp_hard": None}
+            return {"norm_comp": math.sqrt(cc), "norm_hard": math.sqrt(hh),
+                    "cos_comp_hard": cos(ch, cc, hh) if g_c is not None else None}
+        adam_step = fresh(list(F))
+        adam_step["per_module"] = {k: fresh([k]) for k in sorted(F)}
         out = {"t": t, "clip_coef": coef, "lr": lr,
                "d_dot_u": S["du"], "d_dot_u_comp": S["duc"] if has_c else None,
                "d_dot_u_comp_fresh": S["ducf"] if g_c is not None else None,
@@ -472,7 +495,7 @@ class Trainer:
                "sgd_d_dot_comp": -lr * coef * tot["gcd"] if g_c is not None else None,
                "sgd_d_dot_hard": -lr * coef * (tot["gd"] - tot["gcd"]) if hard_signal else 0.0,
                "per_layer": {L: [float(a) if has_c else None, float(b)] for L, (a, b) in sorted(lay.items())},
-               "comp_m_reset": self.comp_m_reset}
+               "comp_m_reset": self.comp_m_reset, "adam_step": adam_step}
         self.comp_m_reset = False
         return out
 

@@ -104,6 +104,21 @@ for step in range(3):
     check(close(diag["ema"]["cos"], cos_by(keys, ema_c, ema_h, lambda k: True)), f"step {step}: EMA cosine")
     check(close(diag["ema"]["per_module"]["mlp"], cos_by(keys, ema_c, ema_h, lambda k: k[1] == "mlp")),
           f"step {step}: EMA cosine (mlp)")
+    # Adam-scaled gradients of this step: v_t includes this step's (clipped) gradient
+    gtot = [x + y for x, y in zip(gc, gh)]
+    coef = min(1.0, 1.0 / (math.sqrt(sum(float((x * x).sum()) for x in gtot)) + 1e-6))
+    b2_, eps_ = 0.999, 1e-8
+    tt = {p: (float(st0[p]["step"]) if p in st0 else 0.0) + 1 for p in t.params}
+    den = [((st0[p]["exp_avg_sq"] * b2_ if p in st0 else 0.0) + (1 - b2_) * (g * coef) ** 2).div(1 - b2_ ** tt[p]).sqrt() + eps_
+           for g, p in zip(gtot, t.params)]
+    fc = [x * coef / d_ for x, d_ in zip(gc, den)]
+    fh = [x * coef / d_ for x, d_ in zip(gh, den)]
+    a_s = diag["update"]["adam_step"]
+    check(close(a_s["norm_comp"], math.sqrt(sum(float((x * x).sum()) for x in fc))), f"step {step}: Adam-step |g_c|")
+    check(close(a_s["norm_hard"], math.sqrt(sum(float((x * x).sum()) for x in fh))), f"step {step}: Adam-step |g_h|")
+    check(close(a_s["cos_comp_hard"], cos_by(keys, fc, fh, lambda k: True)), f"step {step}: Adam-step cos")
+    check(close(a_s["per_module"]["mlp"]["cos_comp_hard"], cos_by(keys, fc, fh, lambda k: k[1] == "mlp")),
+          f"step {step}: Adam-step cos (mlp)")
     # Adam-rescaled norms (only once the state exists)
     if st0:
         b2, eps = 0.999, 1e-8

@@ -15,6 +15,7 @@ KIND = {"code": "code_tests", "cruxeval": "code_output", "easymath": "math", "lo
         "ifeval": "ifeval", "table": "table", "mip": "mip", "measured": "word_task"}
 BAND = {s: (5, 11) for s in KIND}          # 30-70% of 16, as the main study
 BAND["easymath"] = (13, 15)                # very easy: 81-94% (16/16 gives no signal)
+BAND["ifeval"] = (4, 12)                   # only 541 prompts exist: 25-75% (owner screen, 2026-11-30)
 N_TRAIN, N_TEST = 64, 32
 N_CAND = {"code": None, "cruxeval": 360, "easymath": 480, "logic": 400, "ifeval": None, "table": 400, "mip": None}
 
@@ -172,7 +173,7 @@ def select(name: str, cands: list[dict], counts: dict) -> dict:
         pairs = {}
         for it in cands:
             pairs.setdefault(it["pair"], []).append(it)
-        ok = [v for k, v in sorted(pairs.items()) if len(v) == 2 and all(lo - 2 <= counts.get(x["id"], -1) <= hi + 2 for x in v)]
+        ok = [v for k, v in sorted(pairs.items()) if len(v) == 2 and all(lo - 3 <= counts.get(x["id"], -1) <= hi + 3 for x in v)]
         rng.shuffle(ok)
         tr = [x for v in ok[:N_TRAIN // 2] for x in v]
         te = [x for v in ok[N_TRAIN // 2:N_TRAIN // 2 + N_TEST // 2] for x in v]
@@ -182,6 +183,6 @@ def select(name: str, cands: list[dict], counts: dict) -> dict:
         tr, te = ok[:N_TRAIN], ok[N_TRAIN:N_TRAIN + N_TEST]
     for it in tr + te:
         it["base_correct_of_16"] = counts.get(it["id"])
-    return {"name": name, "kind": KIND[name], "band": [lo, hi] if name != "mip" else [lo - 2, hi + 2],
+    return {"name": name, "kind": KIND[name], "band": [lo, hi] if name != "mip" else [lo - 3, hi + 3],
             "n_candidates": len(cands), "n_in_band": len(ok), "train": tr, "test": te,
             "complete": len(tr) == N_TRAIN and len(te) == N_TEST}
