@@ -15,6 +15,12 @@ Outputs: $RI_DATA/runs/<run>/ (checkpoint, weights, samples) and small logs in $
 
 Usage: python scripts/train_grpo.py --setup hard|related|unrelated|conflicting|guided --seed 0
        [--rounds 60] [--base-eval] [--smoke] [--fake]
+
+Negative-interference screen (owner 2026-11-30): --setup neg-<set> --companions <file> with
+--eval-every 1 (small evaluation of hard train/held-out and companion train/test every round; full
+size at --eval-rounds and round 0), --probe-rounds (Adam probe: correct-answer log-probabilities
+around the round's real steps, then zero-gradient AdamW steps from a copy of the state, which is
+restored afterwards) and --track-ema (cosine of the running companion and hard directions).
 """
 
 from __future__ import annotations
@@ -30,7 +36,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ri import config, schedule  # noqa: E402
+from ri import config, schedule, tasks  # noqa: E402
 from ri.metrics import summarize  # noqa: E402
 from ri.prompts import math_prompt, word_task_prompt  # noqa: E402
 from ri.runner import seed_for  # noqa: E402
@@ -41,8 +47,15 @@ STEPS_PER_ROUND = 4   # step k: hard k + companion k
 EVAL_N = {"hard_train": 16, "hard_heldout": 16, "math500": 4}
 
 
-def load_data(fake: bool):
+def load_data(fake: bool, companions: str | None = None):
     F = config.DATA / "fake_final" if fake else config.FINAL
+    if companions:   # negative-interference screen: the hard sets plus one companion file
+        d = {k: load_json(F / f"{k}.json") for k in ("hard_train", "hard_heldout", "math500_check")}
+        d["neg"] = load_json(Path(companions))
+        missing = [k for k, v in d.items() if not v]
+        if missing:
+            sys.exit(f"missing datasets: {missing}")
+        return d
     d = {k: load_json(F / f"{k}.json") for k in ("hard_train", "hard_heldout", "math500_check", "companion_related",
                                                   "companion_conflicting", "companion_guided", "companion_unrelated")}
     missing = [k for k, v in d.items() if not v]
@@ -56,6 +69,14 @@ def load_data(fake: bool):
 def item_specs(d) -> dict:
     """id -> {prompt, assistant_prefix, grader}"""
     spec = {}
+    if "neg" in d:
+        for k in ("hard_train", "hard_heldout", "math500_check"):
+            for it in d[k]["items"]:
+                spec[it["id"]] = {"prompt": math_prompt(it["problem"]), "grader": {"type": "math", "gold": it["answer"]}}
+        kind = d["neg"]["kind"]
+        for it in d["neg"]["train"] + d["neg"]["test"]:
+            spec[it["id"]] = {"prompt": tasks.prompt_for(kind, it), "grader": it["grader"]}
+        return spec
     for k in ("hard_train", "hard_heldout", "math500_check", "companion_related", "companion_conflicting"):
         for it in d[k]["items"]:
             spec[it["id"]] = {"prompt": math_prompt(it["problem"]), "grader": {"type": "math", "gold": it["answer"]}}
@@ -91,10 +112,29 @@ def group_record(key, gid, kind, pair, atts, ent):
             "truncated": sum(a["truncated"] for a in atts), "entropy": sum(e) / len(e) if e else None}
 
 
-def evaluate(sampler, d, spec, r, run_dir: Path, out_dir: Path, smoke: bool):
-    t0 = time.time()
+def neg_eval_sets(d, full: bool) -> tuple[dict, dict]:
+    """(sets, attempts per set) for the negative-interference screen. comp_train: a fixed 32 of the
+    64 training companions (seeded); comp_test: the 32 held-out companions."""
+    import random
+
+    tr = sorted(d["neg"]["train"], key=lambda it: it["id"])
+    sub = sorted(random.Random("comp-train-eval").sample(tr, min(32, len(tr))), key=lambda it: it["id"])
     sets = {"hard_train": d["hard_train"]["items"], "hard_heldout": d["hard_heldout"]["items"],
-            "math500": d["math500_check"]["items"]}
+            "comp_train": sub, "comp_test": d["neg"]["test"]}
+    n = {"hard_train": 16, "hard_heldout": 16, "comp_train": 8, "comp_test": 8} if full else \
+        {"hard_train": 4, "hard_heldout": 4, "comp_train": 4, "comp_test": 4}
+    if full:
+        sets["math500"], n["math500"] = d["math500_check"]["items"], 4
+    return sets, n
+
+
+def evaluate(sampler, d, spec, r, run_dir: Path, out_dir: Path, smoke: bool, sets: dict | None = None,
+             n_per: dict | None = None):
+    t0 = time.time()
+    if sets is None:
+        sets = {"hard_train": d["hard_train"]["items"], "hard_heldout": d["hard_heldout"]["items"],
+                "math500": d["math500_check"]["items"]}
+        n_per = EVAL_N
     if smoke:
         sets = {k: v[:4] for k, v in sets.items()}
     items = []
@@ -102,7 +142,8 @@ def evaluate(sampler, d, spec, r, run_dir: Path, out_dir: Path, smoke: bool):
         for it in its:
             s = spec[it["id"]]
             items.append({"key": f"{name}|{it['id']}", "prompt": s["prompt"], "assistant_prefix": s.get("assistant_prefix", ""),
-                          "grader": s["grader"], "n": 4 if smoke else EVAL_N[name], "seed": seed_for(it["id"], "eval")})
+                          "grader": s["grader"], "n": min(4, n_per[name]) if smoke else n_per[name],
+                          "seed": seed_for(it["id"], "eval")})
     res = sampler.sample(items)
     out = {"round": r, "sets": {}}
     with gzip.open(run_dir / "samples" / f"eval_r{r:03d}.jsonl.gz", "wt") as f:
@@ -126,6 +167,7 @@ def evaluate(sampler, d, spec, r, run_dir: Path, out_dir: Path, smoke: bool):
                                       for b in ms[0]["efficiency"]["success_within_tokens"]},
             "items": per}
     out["seconds"] = round(time.time() - t0, 1)
+    out["attempts"] = {k: (min(4, n_per[k]) if smoke else n_per[k]) for k in sets}
     save_json(run_dir / f"eval_r{r:03d}.json", out)
     shutil.copy2(run_dir / f"eval_r{r:03d}.json", out_dir / f"eval_r{r:03d}.json")
     print(f"== eval r{r}: " + ", ".join(f"{k} pass@1 {v['pass@k']['1']:.3f}" for k, v in out["sets"].items())
@@ -150,7 +192,7 @@ def sync_check(sampler, trainer, base_q, label):
     return equal
 
 
-DISK_RESERVE_GB = 30   # never leave less than this free on the shared /data/user_data quota
+DISK_RESERVE_GB = float(os.environ.get("RI_DISK_RESERVE_GB", "30"))   # Babel: never leave less free on the shared quota
 LOCK_STALE_S = 600
 
 
@@ -163,7 +205,7 @@ def write_checkpoint(trainer, ckpt: Path, meta: dict, need_gb: float, snap: dict
     2026-11-16), so: one writer at a time across runs (O_EXCL lock file, stale after 10 min), and
     skip the write if it would leave less than DISK_RESERVE_GB free. With snap (CPU copies) it
     writes those; otherwise the live state. Returns what happened."""
-    lock = ckpt.parent.parent / ".ckpt-write.lock"
+    lock = Path(os.environ.get("RI_CKPT_LOCK_DIR") or ckpt.parent.parent) / ".ckpt-write.lock"
     t0 = time.time()
     while True:
         try:
@@ -208,9 +250,30 @@ def gpu_free_gb():
     return None
 
 
+def probe_seqs(comp_g, hard_g, round_hard, lik_sols) -> dict:
+    """Correct answers whose log-probability the Adam probe follows: the stored correct solutions of
+    all 32 training hard problems and of this round's 4, and this round's correct companion attempts
+    (at most 2 per group)."""
+    comp = []
+    for g in comp_g:
+        ok = [a for a in g["attempts"] if a["correct"] and a["token_ids"]][:2]
+        comp += [(a["prompt_token_ids"], a["token_ids"]) for a in ok]
+    return {"hard_all": [s for v in lik_sols.values() for s in v],
+            "hard_round": [s for h in round_hard for s in lik_sols.get(h, [])], "comp_round": comp}
+
+
+def probe_logps(trainer, pseqs: dict) -> dict:
+    """Mean token log-probability per sequence, averaged over the sequences of each set."""
+    out = {}
+    for k, seqs in pseqs.items():
+        vals = [float(trainer.token_logps(p, c, grad=False).mean()) for p, c in seqs]
+        out[k] = sum(vals) / len(vals) if vals else None
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--setup", required=True, choices=schedule.SETUPS)
+    ap.add_argument("--setup", required=True, choices=schedule.SETUPS + schedule.NEG_SETUPS)
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--rounds", type=int, default=128)
     ap.add_argument("--eval-rounds", default="32,64,96,128")
@@ -223,6 +286,11 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="GPU smoke test: small evals, weight-sync check")
     ap.add_argument("--fake", action="store_true", help="CPU test: tiny random model, fake sampler")
     ap.add_argument("--gpu-mem", type=float, default=0.35)
+    ap.add_argument("--companions", default=None, help="neg-* setups: companion file {kind, train, test}")
+    ap.add_argument("--eval-every", type=int, default=0, help="neg-* setups: small evaluation every N rounds")
+    ap.add_argument("--probe-rounds", default="", help="rounds with the Adam probe, e.g. 8,16,24,32")
+    ap.add_argument("--probe-zero", type=int, default=6, help="zero-gradient AdamW steps per probe")
+    ap.add_argument("--track-ema", action="store_true", help="log the cosine of the running g_c and g_h")
     ap.add_argument("--grade-workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", "8")) - 2)
     a = ap.parse_args()
     run = a.run or f"{a.setup}-s{a.seed}" + ("-smoke" if a.smoke else "") + ("-fake" if a.fake else "")
@@ -231,6 +299,10 @@ def main():
     out_dir = Path(os.environ.get("AE_RESULTS") or (run_dir / "export"))
     out_dir.mkdir(parents=True, exist_ok=True)
     eval_rounds = {int(x) for x in a.eval_rounds.split(",") if x}
+    probe_rounds = {int(x) for x in a.probe_rounds.split(",") if x}
+    neg = a.setup in schedule.NEG_SETUPS
+    if neg and not a.companions:
+        sys.exit("--companions is required for neg-* setups")
     save_rounds = {int(x) for x in a.save_weights.split(",") if x}
     # A resume job may start after the run already finished, or after its checkpoint was lost: never
     # restart a run with recorded rounds from round 1 (that would overwrite its rounds.jsonl).
@@ -243,10 +315,24 @@ def main():
         sys.exit(f"!! {run} has {len(done)} recorded rounds but no checkpoint; refusing to restart from round 1")
     t_start = time.time()
 
-    d = load_data(a.fake)
+    d = load_data(a.fake, a.companions if neg else None)
     spec = item_specs(d)
     train_ids = [it["id"] for it in d["hard_train"]["items"]]
-    pools = {k: d[f"companion_{k}"]["items"] for k in ("related", "conflicting", "guided", "unrelated")}
+    if neg:
+        pools = {"neg": d["neg"]["train"]}
+    else:
+        pools = {k: d[f"companion_{k}"]["items"] for k in ("related", "conflicting", "guided", "unrelated")}
+
+    def run_eval(r):
+        if neg:
+            full = r == 0 or r in eval_rounds
+            sets, n_per = neg_eval_sets(d, full)
+            evaluate(sampler, d, spec, r, run_dir, out_dir, a.smoke, sets, n_per)
+        else:
+            evaluate(sampler, d, spec, r, run_dir, out_dir, a.smoke)
+
+    def is_eval_round(r):
+        return r in eval_rounds or (neg and a.eval_every > 0 and r % a.eval_every == 0)
     sched = schedule.build(a.setup, a.seed, a.rounds, train_ids, pools)
 
     # sampler first (vLLM sizes its memory from what is free), then the trainer
@@ -270,11 +356,15 @@ def main():
     from ri.grpo import Trainer
 
     trainer = Trainer(model=model)
+    trainer.track_ema = bool(a.track_ema)
     lik_sols = solutions(d, sampler.chat_ids, tok, 2)
     dir_sols = solutions(d, sampler.chat_ids, tok, None)
     if a.smoke or a.fake:
         lik_sols = dict(list(lik_sols.items())[:4])
         dir_sols = {k: v[:1] for k, v in list(dir_sols.items())[:4]}
+    if a.fake:   # CPU test: short solutions keep the tiny model fast
+        lik_sols = {k: [(p, c[:96]) for p, c in v] for k, v in lik_sols.items()}
+        dir_sols = {k: [(p, c[:96]) for p, c in v] for k, v in dir_sols.items()}
 
     meta_path, ckpt = run_dir / "run.json", run_dir / "ckpt.pt"
     Path(str(ckpt) + ".tmp").unlink(missing_ok=True)   # half-written by a preempted job
@@ -311,6 +401,9 @@ def main():
         keep = [l for l in rounds_path.read_text().splitlines() if l and json.loads(l)["round"] < start]
         rounds_path.write_text("".join(k + "\n" for k in keep))
     info = {"run": run, "setup": a.setup, "seed": a.seed, "rounds": a.rounds, "eval_rounds": sorted(eval_rounds),
+            "companions": a.companions, "eval_every": a.eval_every, "probe_rounds": sorted(probe_rounds),
+            "probe_zero": a.probe_zero, "track_ema": bool(a.track_ema),
+            "ema_beta": __import__("ri.grpo", fromlist=["x"]).EMA_BETA,
             "model": config.MODEL_ID, "revision": config.MODEL_REVISION, "lr": 2e-6, "clip": 0.2,
             "attempts": N_ATTEMPTS, "loss_divisor": __import__("ri.grpo", fromlist=["x"]).LOSS_DIVISOR,
             "steps_per_round": STEPS_PER_ROUND, "max_tokens": config.MAX_TOKENS,
@@ -338,10 +431,10 @@ def main():
         info["likelihood_r0"] = trainer.likelihood(lik_sols)
         save_json(meta_path, info)
         shutil.copy2(meta_path, out_dir / "run.json")
-    if a.base_eval and not (run_dir / "eval_r000.json").exists():
-        evaluate(sampler, d, spec, 0, run_dir, out_dir, a.smoke)
-    if start > 1 and (start - 1) in eval_rounds and not (run_dir / f"eval_r{start - 1:03d}.json").exists():
-        evaluate(sampler, d, spec, start - 1, run_dir, out_dir, a.smoke)
+    if (a.base_eval or neg) and not (run_dir / "eval_r000.json").exists():
+        run_eval(0)
+    if start > 1 and is_eval_round(start - 1) and not (run_dir / f"eval_r{start - 1:03d}.json").exists():
+        run_eval(start - 1)
     if start > 1 and (start - 1) in save_rounds and not (run_dir / f"weights_r{start - 1:03d}.safetensors").exists():
         trainer.save_bf16(str(run_dir / f"weights_r{start - 1:03d}.safetensors"))
 
@@ -384,9 +477,34 @@ def main():
         later = {f"{p}{k}" for p in "hc" for k in range(1, STEPS_PER_ROUND)}   # steps 2-4: off-policy ratio
         old, ent = trainer.old_logps_and_entropy(hard_g + comp_g, later)
         T["old_logp"] = time.time() - tl
-        steps = [trainer.step(comp_g[k:k + 1], hard_g[k:k + 1], old=None if k == 0 else old)
-                 for k in range(STEPS_PER_ROUND)]
+        probe = None
+        if r in probe_rounds:
+            tp = time.time()
+            pseqs = probe_seqs(comp_g, hard_g, sch["hard"], lik_sols)
+            probe = {"round": r, "logp": [probe_logps(trainer, pseqs)], "kind": ["start"], "update_norm": [None]}
+        steps = []
+        for k in range(STEPS_PER_ROUND):
+            steps.append(trainer.step(comp_g[k:k + 1], hard_g[k:k + 1], old=None if k == 0 else old))
+            if probe is not None:
+                probe["logp"].append(probe_logps(trainer, pseqs))
+                probe["kind"].append("real")
+                probe["update_norm"].append((steps[-1].get("update") or {}).get("norm_u"))
         del old
+        if probe is not None:
+            snap = trainer.adam_state_copy()
+            for _ in range(a.probe_zero):
+                probe["update_norm"].append(trainer.zero_grad_step())
+                probe["logp"].append(probe_logps(trainer, pseqs))
+                probe["kind"].append("zero")
+            trainer.restore(snap)
+            del snap
+            gc.collect()
+            probe["restored_logp"] = probe_logps(trainer, pseqs)   # must equal the last "real" entry
+            probe["n_seqs"] = {k: len(v) for k, v in pseqs.items()}
+            T["probe"] = time.time() - tp
+            with open(run_dir / "probes.jsonl", "a") as f:
+                f.write(json.dumps(probe) + "\n")
+            shutil.copy2(run_dir / "probes.jsonl", out_dir / "probes.jsonl")
         tl = time.time()
         lik = trainer.likelihood(lik_sols)
         T["likelihood"] = time.time() - tl
@@ -424,7 +542,7 @@ def main():
                "groups": groups, "steps": steps, "d_H_round": trainer.d_H_round, "likelihood": lik,
                "time": {k: round(v, 1) for k, v in T.items()}, "gpu": {"free_gb_after_generate": free_gen, "trainer_peak_gb": peak},
                "disk_free_gb": disk_free_gb(run_dir), "checkpoint": ck_note, "checkpoint_last": writer["last"],
-               "lik_dir": lik_dir}
+               "lik_dir": lik_dir, "probe": probe is not None}
         rec["time"]["round"] = round(time.time() - t0, 1)
         with open(rounds_path, "a") as f:
             f.write(json.dumps(rec) + "\n")
@@ -441,8 +559,8 @@ def main():
         if a.smoke:
             if not sync_check(sampler, trainer, base_q, f"after round {r}"):
                 sys.exit("weight sync check FAILED")
-        if r in eval_rounds:
-            evaluate(sampler, d, spec, r, run_dir, out_dir, a.smoke)
+        if is_eval_round(r):
+            run_eval(r)
 
     sampler.close()
     if writer["thread"] is not None:

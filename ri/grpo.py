@@ -57,6 +57,17 @@ def layer_of(name: str) -> str:
     return "norm"
 
 
+def module_of(name: str) -> str:
+    if "self_attn" in name:
+        return "attn"
+    if ".mlp." in name:
+        return "mlp"
+    return "other"   # norms, embeddings, lm_head
+
+
+EMA_BETA = float(os.environ.get("RI_EMA_BETA", "0.95"))   # running directions: ~20 steps (5 rounds)
+
+
 class Trainer:
     def __init__(self, model=None, lr: float = 2e-6, device: str | None = None, autocast: bool = True):
         import torch
@@ -77,6 +88,7 @@ class Trainer:
         self.named = [(n, p) for n, p in self.model.named_parameters() if p.requires_grad]
         self.params = [p for _, p in self.named]
         self.layers = [layer_of(n) for n, _ in self.named]
+        self.modules = [module_of(n) for n, _ in self.named]
         self.layer_names = sorted(set(self.layers))
         self.opt = torch.optim.AdamW(self.params, lr=lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0,
                                      fused=self.device == "cuda")
@@ -92,6 +104,13 @@ class Trainer:
         self.track_error = None
         self.comp_m = None
         self.comp_m_reset = False
+        # Running (EMA) directions of the companion and hard gradients (owner 2026-11-30): fp32 on the
+        # GPU (13.6 GB for Qwen3-1.7B, fits an 80 GB A100). Each is updated only on steps where its
+        # part has signal. Off unless track_ema is set (the main-study runs did not use it).
+        self.track_ema = False
+        self.ema_c = None
+        self.ema_h = None
+        self.ema_n = {"comp": 0, "hard": 0}
 
     # ---- log-probabilities ---------------------------------------------------------------------
     def _ctx(self):
@@ -193,8 +212,8 @@ class Trainer:
         acc = {}
         none = [None] * len(grads)
         with torch.no_grad():
-            for lay, g, gc, dd in zip(self.layers, grads, g_c or none, d or none):
-                a = acc.setdefault(lay, {k: torch.zeros((), dtype=torch.float64, device=g.device) for k in KEYS})
+            for lay, mod, g, gc, dd in zip(self.layers, self.modules, grads, g_c or none, d or none):
+                a = acc.setdefault((lay, mod), {k: torch.zeros((), dtype=torch.float64, device=g.device) for k in KEYS})
                 for gf, gcf, df in _chunks(g, gc, dd):
                     a["gg"] += torch.dot(gf, gf).double()
                     if gcf is not None:
@@ -205,7 +224,10 @@ class Trainer:
                         a["dd"] += torch.dot(df, df).double()
                         if gcf is not None:
                             a["gcd"] += torch.dot(gcf, df).double()
-        acc = {lay: {k: float(v) for k, v in a.items()} for lay, a in acc.items()}
+        acc = {key: {k: float(v) for k, v in a.items()} for key, a in acc.items()}
+
+        def total(keys):
+            return {k: sum(acc[x][k] for x in keys) for k in KEYS}
 
         def cosines(s):
             gh_gh = max(s["gg"] - 2 * s["ggc"] + s["gcgc"], 0.0)
@@ -216,10 +238,16 @@ class Trainer:
                     "cos_comp_H": c(s["gcd"], s["gcgc"], s["dd"]), "cos_hard_H": c(ghd, gh_gh, s["dd"]),
                     "cos_comp_hard": c(ghgc, s["gcgc"], gh_gh), "cos_total_H": c(s["gd"], s["gg"], s["dd"])}
 
-        tot = {k: sum(a[k] for a in acc.values()) for k in KEYS}
+        tot = total(acc.keys())
         diag.update(cosines(tot))
-        diag["per_layer"] = {lay: {k: v for k, v in cosines(a).items() if k in ("cos_comp_H", "cos_hard_H")}
-                             for lay, a in sorted(acc.items())}
+        LK = ("cos_comp_H", "cos_hard_H", "cos_comp_hard", "norm_comp", "norm_hard")
+        diag["per_layer"] = {lay: {k: v for k, v in cosines(total([x for x in acc if x[0] == lay])).items() if k in LK}
+                             for lay in sorted({x[0] for x in acc})}
+        diag["per_module"] = {mod: {k: v for k, v in cosines(total([x for x in acc if x[1] == mod])).items() if k in LK}
+                              for mod in sorted({x[1] for x in acc})}
+        diag["per_layer_module"] = {f"{lay}.{mod}": {k: v for k, v in cosines(acc[(lay, mod)]).items()
+                                                     if k in ("cos_comp_hard", "norm_comp", "norm_hard")}
+                                    for lay, mod in sorted(acc) if mod != "other"}
 
         # Adam-rescaled cosines (preconditioner from the state before this step)
         diag["adam"] = None
@@ -247,16 +275,21 @@ class Trainer:
                             s["ucd"] += torch.dot(uc, df).double()
             s = {k: float(v) for k, v in s.items()}
             r = cosines({"gg": s["uu"], "ggc": s["uuc"], "gcgc": s["ucuc"], "gd": s["ud"], "gcd": s["ucd"], "dd": s["dd"]})
-            diag["adam"] = {k: r[k] for k in ("cos_comp_H", "cos_hard_H", "cos_comp_hard", "cos_total_H")}
+            diag["adam"] = {k: r[k] for k in ("cos_comp_H", "cos_hard_H", "cos_comp_hard", "cos_total_H",
+                                              "norm_comp", "norm_hard", "norm_total")}
         if hs["attempts"] == 0:
             # No hard signal: g_h is exactly 0. g - bf16(g_c) would leave rounding noise (~0.3% of
             # |g_c|), so report zero and no hard cosines rather than noise.
             diag.update(norm_hard=0.0, cos_hard_H=None, cos_comp_hard=None)
-            for v in diag["per_layer"].values():
-                v["cos_hard_H"] = None
+            for grp in ("per_layer", "per_module", "per_layer_module"):
+                for v in diag[grp].values():
+                    v.update({k: None for k in ("cos_hard_H", "cos_comp_hard") if k in v})
+                    v["norm_hard"] = 0.0
             if diag["adam"]:
-                diag["adam"].update(cos_hard_H=None, cos_comp_hard=None)
+                diag["adam"].update(cos_hard_H=None, cos_comp_hard=None, norm_hard=0.0)
 
+        if self.track_ema:
+            diag["ema"] = self._ema_update(g_c, cs["attempts"] > 0, hs["attempts"] > 0)
         norm = float(torch.nn.utils.clip_grad_norm_(self.params, 1.0))
         diag["grad_norm_preclip"] = norm
         if self.track_update:
@@ -273,6 +306,86 @@ class Trainer:
         self.opt.zero_grad(set_to_none=True)
         diag["seconds"] = round(time.time() - t0, 2)
         return diag
+
+    def _ema_update(self, g_c, comp_signal: bool, hard_signal: bool) -> dict:
+        """EMA_c <- b EMA_c + (1-b) g_c (if companion signal); EMA_h likewise with g_h = g - g_c.
+        Returns cos(EMA_c, EMA_h) in total, per module and per layer, and the EMA norms."""
+        torch = self.torch
+        b = EMA_BETA
+        if self.ema_c is None:
+            self.ema_c = [torch.zeros_like(p, dtype=torch.float32) for p in self.params]
+            self.ema_h = [torch.zeros_like(p, dtype=torch.float32) for p in self.params]
+        none = [None] * len(self.params)
+        dev = self.params[0].device
+        acc = {}
+        with torch.no_grad():
+            for lay, mod, p, gc, ec, eh in zip(self.layers, self.modules, self.params, g_c or none, self.ema_c, self.ema_h):
+                g = p.grad
+                if comp_signal and gc is not None:
+                    ec.mul_(b).add_(gc.float(), alpha=1 - b)
+                if hard_signal:
+                    gh = g.float() - (gc.float() if gc is not None else 0.0)
+                    eh.mul_(b).add_(gh, alpha=1 - b)
+                    del gh
+                a = acc.setdefault((lay, mod), [torch.zeros((), dtype=torch.float64, device=dev) for _ in range(3)])
+                a[0] += torch.dot(ec.reshape(-1), eh.reshape(-1)).double()
+                a[1] += torch.dot(ec.reshape(-1), ec.reshape(-1)).double()
+                a[2] += torch.dot(eh.reshape(-1), eh.reshape(-1)).double()
+        self.ema_n["comp"] += int(comp_signal and g_c is not None)
+        self.ema_n["hard"] += int(hard_signal)
+        acc = {k: [float(x) for x in v] for k, v in acc.items()}
+        cos = lambda v: v[0] / math.sqrt(v[1] * v[2]) if v[1] > 0 and v[2] > 0 else None
+        sm = lambda keys: [sum(acc[k][i] for k in keys) for i in range(3)]
+        tot = sm(list(acc))
+        return {"beta": b, "n_comp": self.ema_n["comp"], "n_hard": self.ema_n["hard"], "cos": cos(tot),
+                "norm_comp": math.sqrt(tot[1]), "norm_hard": math.sqrt(tot[2]),
+                "per_module": {m: cos(sm([k for k in acc if k[1] == m])) for m in sorted({k[1] for k in acc})},
+                "per_layer": {L: cos(sm([k for k in acc if k[0] == L])) for L in sorted({k[0] for k in acc})}}
+
+    def adam_state_copy(self):
+        """CPU copy of the weights and the AdamW state (for the Adam probe; restore() puts it back)."""
+        cp = lambda v: v.detach().to("cpu", copy=True) if hasattr(v, "detach") else v
+        return {"params": [cp(p) for p in self.params],
+                "opt": {i: {k: cp(v) for k, v in self.opt.state[p].items()} for i, p in enumerate(self.params)
+                        if p in self.opt.state}}
+
+    def restore(self, snap):
+        torch = self.torch
+        with torch.no_grad():
+            for p, c in zip(self.params, snap["params"]):
+                p.copy_(c.to(p.device))
+            for i, st in snap["opt"].items():
+                p = self.params[i]
+                for k, v in st.items():
+                    if hasattr(v, "to") and k in self.opt.state[p] and hasattr(self.opt.state[p][k], "copy_") \
+                            and self.opt.state[p][k].shape == v.shape:
+                        self.opt.state[p][k].copy_(v.to(self.opt.state[p][k].device))
+                    else:
+                        self.opt.state[p][k] = v.to(p.device) if hasattr(v, "to") and v.dim() > 0 else v
+
+    def zero_grad_step(self) -> float:
+        """One AdamW step with every gradient exactly zero (Adam probe). Returns |Delta theta|,
+        computed exactly from the state before the step: m <- b1 m, v <- b2 v,
+        Delta = -lr (m / bc1) / (sqrt(v / bc2) + eps)."""
+        torch = self.torch
+        grp = self.opt.param_groups[0]
+        lr, (b1, b2), eps = grp["lr"], grp["betas"], grp["eps"]
+        ss = torch.zeros((), dtype=torch.float64, device=self.params[0].device)
+        with torch.no_grad():
+            for p in self.params:
+                st = self.opt.state.get(p)
+                if not st:
+                    continue
+                t = float(st["step"]) + 1
+                bc1, bc2 = 1 - b1 ** t, 1 - b2 ** t
+                for m, v in zip(st["exp_avg"].reshape(-1).split(CHUNK_ELEMS), st["exp_avg_sq"].reshape(-1).split(CHUNK_ELEMS)):
+                    u = lr * (m.float() * b1 / bc1) / ((v.float() * b2 / bc2).sqrt_().add_(eps))
+                    ss += torch.dot(u, u).double()
+            for p in self.params:
+                p.grad = torch.zeros_like(p)
+        self.opt.step()
+        self.opt.zero_grad(set_to_none=True)
+        return math.sqrt(float(ss))
 
     def _update_terms(self, g_c, coef, d, tot, hard_signal) -> dict:
         """The actual AdamW update of this step and its parts, computed from the clipped gradient and
@@ -411,18 +524,24 @@ class Trainer:
         opt = {"state": {k: {kk: cp(vv) for kk, vv in st.items()} for k, st in sd["state"].items()},
                "param_groups": [dict(g) for g in sd["param_groups"]]}
         comp = [x.detach().to("cpu", copy=True) for x in self.comp_m] if self.comp_m is not None else None
-        return {"model": {k: cp(v) for k, v in self.model.state_dict().items()}, "opt": opt, "comp_m": comp}
+        ema = ({"c": [x.to("cpu", copy=True) for x in self.ema_c],
+                "h": [x.to("cpu", copy=True) for x in self.ema_h], "n": dict(self.ema_n)}
+               if self.ema_c is not None else None)
+        return {"model": {k: cp(v) for k, v in self.model.state_dict().items()}, "opt": opt, "comp_m": comp, "ema": ema}
 
     def save_snapshot(self, snap: dict, path: str, meta: dict):
         tmp = path + ".tmp"
-        self.torch.save({"model": snap["model"], "opt": snap["opt"], "comp_m": snap.get("comp_m"), "meta": meta}, tmp)
+        self.torch.save({"model": snap["model"], "opt": snap["opt"], "comp_m": snap.get("comp_m"), "ema": snap.get("ema"),
+                         "meta": meta}, tmp)
         os.replace(tmp, path)
 
     def save(self, path: str, meta: dict):
         """Atomic: write path + '.tmp', then rename over path."""
         torch = self.torch
         tmp = path + ".tmp"
-        torch.save({"model": self.model.state_dict(), "opt": self.opt.state_dict(), "comp_m": self.comp_m, "meta": meta}, tmp)
+        ema = {"c": self.ema_c, "h": self.ema_h, "n": dict(self.ema_n)} if self.ema_c is not None else None
+        torch.save({"model": self.model.state_dict(), "opt": self.opt.state_dict(), "comp_m": self.comp_m, "ema": ema,
+                    "meta": meta}, tmp)
         os.replace(tmp, path)
 
     def load(self, path: str) -> dict:
@@ -430,6 +549,11 @@ class Trainer:
         ck = torch.load(path, map_location="cpu", weights_only=False)  # no second GPU copy
         self.model.load_state_dict(ck["model"])
         self.opt.load_state_dict(ck["opt"])
+        em = ck.get("ema")
+        if em is not None:
+            self.ema_c = [x.to(self.device, torch.float32) for x in em["c"]]
+            self.ema_h = [x.to(self.device, torch.float32) for x in em["h"]]
+            self.ema_n = dict(em["n"])
         cm = ck.get("comp_m")
         if cm is not None:
             self.comp_m = [self._pin(x) for x in cm]

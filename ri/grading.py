@@ -137,6 +137,10 @@ def word_task_correct(task: str, entry: dict, predicted: str | None) -> bool:
 
 def grade(grader: dict, text: str, truncated: bool) -> tuple[bool, str | None]:
     """Returns (correct, extracted_answer). A truncated response is never correct."""
+    if grader["type"] not in ("math", "word_task"):
+        from ri.tasks import grade_task   # companion types of the negative-interference screen
+
+        return grade_task(grader, text, truncated)
     answer = last_boxed(text)
     if truncated:
         return False, answer
