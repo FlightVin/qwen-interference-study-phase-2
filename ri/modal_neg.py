@@ -92,13 +92,14 @@ def prefetch():
 
 @app.local_entrypoint()
 def upload(src: str = "slurm-agentic-engineering/results/final-2026-11-16"):
-    """Copy the main study's hard sets (hard_train with stored correct solutions, hard_heldout,
-    math500_check) to /data/ri/final on the volume."""
+    """Copy the main study's sets (hard_train with stored correct solutions, hard_heldout,
+    math500_check, and the four companion sets the main-study setups load) to /data/ri/final."""
     import gzip
     import io
 
     with data.batch_upload(force=True) as b:
-        for name in ("hard_train", "hard_heldout", "math500_check"):
+        for name in ("hard_train", "hard_heldout", "math500_check", "companion_related", "companion_conflicting",
+                     "companion_guided", "companion_unrelated"):
             raw = gzip.open(f"{src}/{name}.json.gz").read()
             b.put_file(io.BytesIO(raw), f"/ri/final/{name}.json")
             print(f"uploaded {name}.json ({len(raw) // 1024} KB)")
@@ -241,6 +242,33 @@ def train(name: str, extra: list[str] | None = None) -> int:
         stop.set()
         data.commit()
     print(f"TRAIN neg-{name} exit {rc}", flush=True)
+    return rc
+
+
+GPU_MID = "B200"
+
+
+@app.function(volumes=VOLS, gpu=GPU_MID, cpu=8, memory=98304, timeout=24 * 3600,
+              retries=modal.Retries(max_retries=1, initial_delay=30.0))
+def train_mid(setup: str, seed: int, cap: float, extra: list[str] | None = None) -> int:
+    """Main-study setup (owner 2026-12-01: companion-gradient cap), 128 rounds with the main study's
+    defaults (evals at 32/64/96/128, d_H every 5 rounds, weights at 64 and 128, gpu-mem 0.35). Only the
+    checkpoint interval differs (16 rounds: fewer large writes to the volume; a restart redoes <= 16 rounds)."""
+    data.reload()
+    stop = threading.Event()
+    th = threading.Thread(target=_committer, args=(stop,), daemon=True)
+    th.start()
+    env = {"HF_HUB_OFFLINE": "1", "VLLM_CACHE_ROOT": "/tmp/vllm", "RI_DISK_RESERVE_GB": "0", "RI_CKPT_LOCK_DIR": "/tmp",
+           "TRITON_CACHE_DIR": "/tmp/triton", "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor", "PYTHONPATH": "/opt/ifeval:/root"}
+    run = f"{setup}-cap{cap:g}-s{seed}-r128"
+    cmd = [sys.executable, "/root/scripts/train_grpo.py", "--setup", setup, "--seed", str(seed), "--run", run,
+           "--comp-cap", str(cap), "--ckpt-every", "16", "--grade-workers", "6"] + list(extra or [])
+    try:
+        rc = _run(cmd, env)
+    finally:
+        stop.set()
+        data.commit()
+    print(f"TRAIN {run} exit {rc}", flush=True)
     return rc
 
 

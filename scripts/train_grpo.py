@@ -291,6 +291,8 @@ def main():
     ap.add_argument("--probe-rounds", default="", help="rounds with the Adam probe, e.g. 8,16,24,32")
     ap.add_argument("--probe-zero", type=int, default=6, help="zero-gradient AdamW steps per probe")
     ap.add_argument("--track-ema", action="store_true", help="log the cosine of the running g_c and g_h")
+    ap.add_argument("--comp-cap", type=float, default=None,
+                    help="scale the companion gradient to norm <= this value before the 1.0 clip (owner 2026-12-01)")
     ap.add_argument("--grade-workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", "8")) - 2)
     a = ap.parse_args()
     run = a.run or f"{a.setup}-s{a.seed}" + ("-smoke" if a.smoke else "") + ("-fake" if a.fake else "")
@@ -357,6 +359,10 @@ def main():
 
     trainer = Trainer(model=model)
     trainer.track_ema = bool(a.track_ema)
+    trainer.comp_cap = a.comp_cap
+    prev = load_json(run_dir / "run.json") or {}
+    if prev.get("starts") and prev.get("comp_cap") != a.comp_cap:
+        sys.exit(f"run {run} was started with comp_cap={prev.get('comp_cap')}; refusing to resume with {a.comp_cap}")
     lik_sols = solutions(d, sampler.chat_ids, tok, 2)
     dir_sols = solutions(d, sampler.chat_ids, tok, None)
     if a.smoke or a.fake:
@@ -402,7 +408,7 @@ def main():
         rounds_path.write_text("".join(k + "\n" for k in keep))
     info = {"run": run, "setup": a.setup, "seed": a.seed, "rounds": a.rounds, "eval_rounds": sorted(eval_rounds),
             "companions": a.companions, "eval_every": a.eval_every, "probe_rounds": sorted(probe_rounds),
-            "probe_zero": a.probe_zero, "track_ema": bool(a.track_ema),
+            "probe_zero": a.probe_zero, "track_ema": bool(a.track_ema), "comp_cap": a.comp_cap,
             "ema_beta": __import__("ri.grpo", fromlist=["x"]).EMA_BETA,
             "model": config.MODEL_ID, "revision": config.MODEL_REVISION, "lr": 2e-6, "clip": 0.2,
             "attempts": N_ATTEMPTS, "loss_divisor": __import__("ri.grpo", fromlist=["x"]).LOSS_DIVISOR,

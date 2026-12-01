@@ -2,6 +2,7 @@
 running if this laptop disconnects), and watch them.
 
   python scripts/neg_launch.py spawn <ids-file> <set>[,<set>...] [-- extra train args]
+  python scripts/neg_launch.py spawn-mid <ids-file> <setup:seed>[,...] <cap> [-- extra]   (B200, main-study setups)
   python scripts/neg_launch.py watch <ids-file>    exits at the first run that ends (prints it), or when all ended
 """
 
@@ -23,6 +24,22 @@ def spawn(ids_file, sets, extra):
         ids[s] = {"call": c.object_id, "ended": None}
         print(f"spawned neg-{s}: {c.object_id}", flush=True)
     json.dump(ids, open(ids_file, "w"), indent=1)
+
+
+def spawn_mid(ids_file, specs, cap, extra):
+    """specs: setup:seed[,setup:seed...]; runs <setup>-cap<cap>-s<seed>-r128 on B200 (owner 2026-12-01)."""
+    f = modal.Function.from_name("ri-neg", "train_mid")
+    try:
+        ids = json.load(open(ids_file))
+    except FileNotFoundError:
+        ids = {}
+    for spec in specs:
+        setup, seed = spec.split(":")
+        c = f.spawn(setup, int(seed), cap, extra or None)
+        key = f"{setup}-cap{cap:g}-s{seed}"
+        ids[key] = {"call": c.object_id, "ended": None}
+        print(f"spawned {key}: {c.object_id}", flush=True)
+        json.dump(ids, open(ids_file, "w"), indent=1)
 
 
 def watch(ids_file):
@@ -52,8 +69,10 @@ def watch(ids_file):
 
 if __name__ == "__main__":
     cmd, ids_file = sys.argv[1], sys.argv[2]
+    extra = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if cmd == "spawn":
-        extra = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
         spawn(ids_file, sys.argv[3].split(","), extra)
+    elif cmd == "spawn-mid":   # spawn-mid <ids-file> <setup:seed,...> <cap> [-- extra]
+        spawn_mid(ids_file, sys.argv[3].split(","), float(sys.argv[4]), extra)
     else:
         watch(ids_file)

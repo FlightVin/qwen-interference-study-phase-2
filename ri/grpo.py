@@ -101,6 +101,10 @@ class Trainer:
         # m^c stays in pinned CPU memory and streams through the GPU in chunks after the backward
         # passes: training already peaks near 39 of 44 GiB on an L40S, so 3.2 GiB more is unsafe.
         self.track_update = True
+        # Companion-gradient cap (owner 2026-12-01): if set, the companion gradient g_c is scaled so
+        # that |g_c| <= comp_cap before the hard backward and before the global 1.0 clip. Every
+        # diagnostic below (norms, cosines, update split) then sees the capped g_c that is used.
+        self.comp_cap = None
         self.track_error = None
         self.comp_m = None
         self.comp_m_reset = False
@@ -195,6 +199,17 @@ class Trainer:
         t0 = time.time()
         self.opt.zero_grad(set_to_none=True)
         cs = self._backward_groups(comp_groups, old)
+        if self.comp_cap is not None and cs["attempts"]:
+            with torch.no_grad():
+                sq = sum(float(torch.dot(f, f)) for p in self.params if p.grad is not None
+                         for (f,) in _chunks(p.grad))
+                raw = math.sqrt(sq)
+                scale = min(1.0, self.comp_cap / raw) if raw > 0 else 1.0
+                if scale < 1.0:
+                    for p in self.params:
+                        if p.grad is not None:
+                            p.grad.mul_(scale)
+            cs["norm_raw"], cs["cap_scale"] = raw, scale
         g_c = self._snapshot() if cs["attempts"] else None
         hs = self._backward_groups(hard_groups, old)
         # A step without signal is still a step: zero gradients (not None), so Adam's momentum

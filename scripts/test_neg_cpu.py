@@ -144,6 +144,29 @@ same = all(torch.equal(t.opt.state[p][k], v) if torch.is_tensor(v) else t.opt.st
            for i, p in enumerate(t.params) for k, v in st_before[i].items())
 check(same, "restore: Adam state identical")
 
+# companion-gradient cap (owner 2026-12-01): g_c is scaled to |g_c| <= cap before the hard backward
+tc = Trainer(model=copy.deepcopy(base), device="cpu", autocast=False)
+tc.hard_direction({"x": [([1, 2, 3], [4, 5, 6, 7])]}, 0)
+nrm = lambda gs: math.sqrt(sum(float((x * x).sum()) for x in gs))
+for step, factor in enumerate((None, 0.3, 10.0)):
+    comp, hard = [group(f"cc{step}", 8, 0.5, rng)], [group(f"ch{step}", 8, 0.25, rng)]
+    shadow = Trainer(model=copy.deepcopy(tc.model), device="cpu", autocast=False)
+    gc, gh = grads_of(shadow, comp), grads_of(shadow, hard)
+    ngc = nrm(gc)
+    tc.comp_cap = None if factor is None else factor * ngc
+    f = 1.0 if factor is None else min(1.0, factor)
+    diag = tc.step(comp, hard, None)
+    keys = list(zip(tc.layers, tc.modules))
+    tag = f"cap {factor} x |g_c|"
+    check(close(diag["norm_comp"], f * ngc), f"{tag}: logged |g_c| = scaled |g_c|")
+    check(close(diag["norm_hard"], nrm(gh)), f"{tag}: |g_h| unchanged")
+    check(close(diag["grad_norm_preclip"], nrm([f * x + y for x, y in zip(gc, gh)])), f"{tag}: total = scale*g_c + g_h")
+    check(close(diag["cos_comp_hard"], cos_by(keys, gc, gh, lambda k: True)), f"{tag}: cosine unchanged")
+    if factor is None:
+        check("cap_scale" not in diag["comp"], f"{tag}: no cap fields without a cap")
+    else:
+        check(close(diag["comp"]["norm_raw"], ngc) and close(diag["comp"]["cap_scale"], f), f"{tag}: raw norm and scale logged")
+
 # ---------------------------------------------------------------------------------------------
 # 2. graders
 G = lambda grader, text, tr=False: tasks.grade_task(grader, text, tr)[0]
@@ -217,6 +240,26 @@ with tempfile.TemporaryDirectory() as td:
     check(len(pr) == 1 and pr[0]["kind"] == ["start"] + ["real"] * 4 + ["zero"] * 3, "one probe: start, 4 real, 3 zero steps")
     check(pr[0]["restored_logp"] == pr[0]["logp"][4], "probe: state restored exactly after the zero-gradient steps")
     check(all(x is not None and x > 0 for x in pr[0]["update_norm"][5:]), "probe: zero-gradient steps still move the weights")
+    # capped run: every step with a companion gradient is capped; resuming with another cap is refused
+    cap_cmd = base_cmd + ["--run", "capfake", "--probe-rounds", ""]
+    r3 = subprocess.run(cap_cmd + ["--rounds", "3", "--keep-ckpt", "--comp-cap", "1e-4"], env=env, capture_output=True, text=True)
+    check(r3.returncode == 0, "capped fake run rounds 1-3")
+    if r3.returncode:
+        print(r3.stdout[-3000:], r3.stderr[-3000:])
+    cd = Path(td) / "runs" / "capfake"
+    cr = [json.loads(l) for l in (cd / "rounds.jsonl").read_text().splitlines() if l]
+    cs_ = [s for r in cr for s in r["steps"] if s["comp"]["attempts"]]
+    check(json.loads((cd / "run.json").read_text())["comp_cap"] == 1e-4, "run.json records comp_cap")
+    check(cs_ and all(s["norm_comp"] <= 1.03e-4 and s["comp"]["cap_scale"] < 1 for s in cs_),
+          f"capped run: |g_c| <= cap on all {len(cs_)} companion steps")
+    r4 = subprocess.run(cap_cmd + ["--rounds", "4", "--comp-cap", "0.5"], env=env, capture_output=True, text=True)
+    check(r4.returncode != 0 and "refusing to resume with 0.5" in (r4.stdout + r4.stderr), "resume with a different cap is refused")
+    if r4.returncode == 0 or "refusing to resume with 0.5" not in (r4.stdout + r4.stderr):
+        print(r4.stdout[-2000:], r4.stderr[-2000:])
+    r5 = subprocess.run(cap_cmd + ["--rounds", "4", "--comp-cap", "1e-4"], env=env, capture_output=True, text=True)
+    check(r5.returncode == 0 and "resumed from round 2" in r5.stdout, "resume with the same cap works")
+    if r5.returncode:
+        print(r5.stdout[-2000:], r5.stderr[-2000:])
 
 print("ALL PASSED" if ok_all else "SOME FAILED", flush=True)
 sys.exit(0 if ok_all else 1)
