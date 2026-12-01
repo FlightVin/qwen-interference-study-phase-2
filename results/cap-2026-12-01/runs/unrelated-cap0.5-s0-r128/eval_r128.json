@@ -1,0 +1,4539 @@
+{
+ "round": 128,
+ "sets": {
+  "hard_train": {
+   "n_items": 32,
+   "pass@k": {
+    "1": 0.275390625,
+    "4": 0.46184749999999997,
+    "8": 0.528695625,
+    "16": 0.59375
+   },
+   "pass^k": {
+    "2": 0.1742186875,
+    "4": 0.09752753125000001,
+    "8": 0.0529186875
+   },
+   "mean_tokens": 5126.96875,
+   "truncation_rate": 0.328125,
+   "tokens_per_correct": 18617.078014184397,
+   "success_within_tokens": {
+    "1024": 0.03515625,
+    "2048": 0.13671875,
+    "4096": 0.232421875,
+    "8192": 0.275390625
+   },
+   "items": {
+    "omni-0793": {
+     "n_attempts": 16,
+     "n_correct": 8,
+     "pass@k": {
+      "1": 0.5,
+      "4": 0.961538,
+      "8": 0.999922,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.233333,
+      "4": 0.038462,
+      "8": 7.8e-05
+     },
+     "efficiency": {
+      "mean_tokens": 1708.6,
+      "median_tokens": 1726.5,
+      "mean_tokens_correct": 1746.6,
+      "mean_tokens_wrong": 1670.5,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 3417.1,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.5,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "omni-1735": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6289.8,
+      "median_tokens": 7048.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6289.8,
+      "truncation_rate": 0.375,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1814": {
+     "n_attempts": 16,
+     "n_correct": 12,
+     "pass@k": {
+      "1": 0.75,
+      "4": 0.999451,
+      "8": 1.0,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.55,
+      "4": 0.271978,
+      "8": 0.038462
+     },
+     "efficiency": {
+      "mean_tokens": 3275.7,
+      "median_tokens": 2609.0,
+      "mean_tokens_correct": 2595.8,
+      "mean_tokens_wrong": 5315.5,
+      "truncation_rate": 0.125,
+      "tokens_per_correct": 4367.6,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "omni-2140": {
+     "n_attempts": 16,
+     "n_correct": 12,
+     "pass@k": {
+      "1": 0.75,
+      "4": 0.999451,
+      "8": 1.0,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.55,
+      "4": 0.271978,
+      "8": 0.038462
+     },
+     "efficiency": {
+      "mean_tokens": 3323.4,
+      "median_tokens": 1999.5,
+      "mean_tokens_correct": 1904.2,
+      "mean_tokens_wrong": 7580.8,
+      "truncation_rate": 0.1875,
+      "tokens_per_correct": 4431.2,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.5,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "omni-2430": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6719.9,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6719.9,
+      "truncation_rate": 0.6875,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0962": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5630.2,
+      "median_tokens": 6219.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 5630.2,
+      "truncation_rate": 0.125,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0528": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7747.4,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 7747.4,
+      "truncation_rate": 0.875,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0596": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7315.4,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 7315.4,
+      "truncation_rate": 0.6875,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1877": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6824.4,
+      "median_tokens": 7168.0,
+      "mean_tokens_correct": 3768,
+      "mean_tokens_wrong": 7028.1,
+      "truncation_rate": 0.3125,
+      "tokens_per_correct": 109190.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-0757": {
+     "n_attempts": 16,
+     "n_correct": 7,
+     "pass@k": {
+      "1": 0.4375,
+      "4": 0.930769,
+      "8": 0.999301,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.175,
+      "4": 0.019231,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4064.9,
+      "median_tokens": 3787.5,
+      "mean_tokens_correct": 3841.4,
+      "mean_tokens_wrong": 4238.7,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 9291.1,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.25,
+       "8192": 0.4375
+      }
+     }
+    },
+    "omni-1299": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6857.2,
+      "median_tokens": 7678.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6857.2,
+      "truncation_rate": 0.4375,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0848": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6386.6,
+      "median_tokens": 7359.0,
+      "mean_tokens_correct": 6674,
+      "mean_tokens_wrong": 6367.5,
+      "truncation_rate": 0.4375,
+      "tokens_per_correct": 102186.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-1590": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6655.1,
+      "median_tokens": 7983.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6655.1,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0912": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5149.9,
+      "median_tokens": 4745.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 5149.9,
+      "truncation_rate": 0.1875,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1315": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4502.8,
+      "median_tokens": 3246.5,
+      "mean_tokens_correct": 1641,
+      "mean_tokens_wrong": 4693.5,
+      "truncation_rate": 0.375,
+      "tokens_per_correct": 72044.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-2082": {
+     "n_attempts": 16,
+     "n_correct": 7,
+     "pass@k": {
+      "1": 0.4375,
+      "4": 0.930769,
+      "8": 0.999301,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.175,
+      "4": 0.019231,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4155.1,
+      "median_tokens": 2978.5,
+      "mean_tokens_correct": 2997.7,
+      "mean_tokens_wrong": 5055.2,
+      "truncation_rate": 0.125,
+      "tokens_per_correct": 9497.3,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.375,
+       "8192": 0.4375
+      }
+     }
+    },
+    "omni-2543": {
+     "n_attempts": 16,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.125,
+      "4": 0.45,
+      "8": 0.766667,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.008333,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5064.9,
+      "median_tokens": 4866.0,
+      "mean_tokens_correct": 3354,
+      "mean_tokens_wrong": 5309.3,
+      "truncation_rate": 0.1875,
+      "tokens_per_correct": 40519.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.125,
+       "8192": 0.125
+      }
+     }
+    },
+    "omni-2584": {
+     "n_attempts": 16,
+     "n_correct": 13,
+     "pass@k": {
+      "1": 0.8125,
+      "4": 1.0,
+      "8": 1.0,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.65,
+      "4": 0.392857,
+      "8": 0.1
+     },
+     "efficiency": {
+      "mean_tokens": 2040.8,
+      "median_tokens": 1835.0,
+      "mean_tokens_correct": 2065.2,
+      "mean_tokens_wrong": 1935.3,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 2511.8,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.5,
+       "4096": 0.8125,
+       "8192": 0.8125
+      }
+     }
+    },
+    "omni-2215": {
+     "n_attempts": 16,
+     "n_correct": 10,
+     "pass@k": {
+      "1": 0.625,
+      "4": 0.991758,
+      "8": 1.0,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.375,
+      "4": 0.115385,
+      "8": 0.003497
+     },
+     "efficiency": {
+      "mean_tokens": 3930.2,
+      "median_tokens": 2428.5,
+      "mean_tokens_correct": 2958.1,
+      "mean_tokens_wrong": 5550.5,
+      "truncation_rate": 0.1875,
+      "tokens_per_correct": 6288.4,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.4375,
+       "4096": 0.4375,
+       "8192": 0.625
+      }
+     }
+    },
+    "omni-2546": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7967.2,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 7967.2,
+      "truncation_rate": 0.8125,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1362": {
+     "n_attempts": 16,
+     "n_correct": 16,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0,
+      "8": 1.0,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0,
+      "8": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 742.5,
+      "median_tokens": 611.5,
+      "mean_tokens_correct": 742.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 742.5,
+      "success_within_tokens": {
+       "1024": 0.875,
+       "2048": 0.9375,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "omni-2207": {
+     "n_attempts": 16,
+     "n_correct": 8,
+     "pass@k": {
+      "1": 0.5,
+      "4": 0.961538,
+      "8": 0.999922,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.233333,
+      "4": 0.038462,
+      "8": 7.8e-05
+     },
+     "efficiency": {
+      "mean_tokens": 5747.8,
+      "median_tokens": 7618.5,
+      "mean_tokens_correct": 3303.6,
+      "mean_tokens_wrong": 8192,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": 11495.6,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.3125,
+       "4096": 0.3125,
+       "8192": 0.5
+      }
+     }
+    },
+    "omni-1689": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5668.2,
+      "median_tokens": 5329.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 5668.2,
+      "truncation_rate": 0.375,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-2600": {
+     "n_attempts": 16,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.125,
+      "4": 0.45,
+      "8": 0.766667,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.008333,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7317.6,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": 2099,
+      "mean_tokens_wrong": 8063.1,
+      "truncation_rate": 0.75,
+      "tokens_per_correct": 58541.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.125,
+       "8192": 0.125
+      }
+     }
+    },
+    "omni-1346": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3805.4,
+      "median_tokens": 3947.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 3805.4,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1728": {
+     "n_attempts": 16,
+     "n_correct": 11,
+     "pass@k": {
+      "1": 0.6875,
+      "4": 0.997253,
+      "8": 1.0,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.458333,
+      "4": 0.181319,
+      "8": 0.012821
+     },
+     "efficiency": {
+      "mean_tokens": 4056.6,
+      "median_tokens": 2742.0,
+      "mean_tokens_correct": 3105.6,
+      "mean_tokens_wrong": 6148.6,
+      "truncation_rate": 0.0625,
+      "tokens_per_correct": 5900.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.5625,
+       "8192": 0.6875
+      }
+     }
+    },
+    "omni-1900": {
+     "n_attempts": 16,
+     "n_correct": 7,
+     "pass@k": {
+      "1": 0.4375,
+      "4": 0.930769,
+      "8": 0.999301,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.175,
+      "4": 0.019231,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5864.1,
+      "median_tokens": 5814.0,
+      "mean_tokens_correct": 5190.6,
+      "mean_tokens_wrong": 6388,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": 13403.7,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.125,
+       "8192": 0.4375
+      }
+     }
+    },
+    "omni-3709": {
+     "n_attempts": 16,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.1875,
+      "4": 0.607143,
+      "8": 0.9,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.025,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7897.4,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": 6688.3,
+      "mean_tokens_wrong": 8176.5,
+      "truncation_rate": 0.75,
+      "tokens_per_correct": 42119.7,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.1875
+      }
+     }
+    },
+    "omni-1391": {
+     "n_attempts": 16,
+     "n_correct": 15,
+     "pass@k": {
+      "1": 0.9375,
+      "4": 1.0,
+      "8": 1.0,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.875,
+      "4": 0.75,
+      "8": 0.5
+     },
+     "efficiency": {
+      "mean_tokens": 1284.3,
+      "median_tokens": 1204.5,
+      "mean_tokens_correct": 1294.2,
+      "mean_tokens_wrong": 1136,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1369.9,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.875,
+       "4096": 0.9375,
+       "8192": 0.9375
+      }
+     }
+    },
+    "omni-0166": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4734.3,
+      "median_tokens": 4451.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 4734.3,
+      "truncation_rate": 0.1875,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1488": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 8192,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 8192,
+      "truncation_rate": 1.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-3926": {
+     "n_attempts": 16,
+     "n_correct": 5,
+     "pass@k": {
+      "1": 0.3125,
+      "4": 0.818681,
+      "8": 0.987179,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.083333,
+      "4": 0.002747,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3143.3,
+      "median_tokens": 2759.5,
+      "mean_tokens_correct": 3331.4,
+      "mean_tokens_wrong": 3057.8,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 10058.6,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.25,
+       "8192": 0.3125
+      }
+     }
+    }
+   }
+  },
+  "hard_heldout": {
+   "n_items": 32,
+   "pass@k": {
+    "1": 0.103515625,
+    "4": 0.3010301875,
+    "8": 0.4553636875,
+    "16": 0.65625
+   },
+   "pass^k": {
+    "2": 0.0234374375,
+    "4": 0.0025411875,
+    "8": 4.875e-06
+   },
+   "mean_tokens": 5127.131249999999,
+   "truncation_rate": 0.28125,
+   "tokens_per_correct": 49530.02264150943,
+   "success_within_tokens": {
+    "1024": 0.001953125,
+    "2048": 0.03125,
+    "4096": 0.072265625,
+    "8192": 0.103515625
+   },
+   "items": {
+    "omni-1321": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6190.1,
+      "median_tokens": 6549.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6190.1,
+      "truncation_rate": 0.0625,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1510": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 1090.6,
+      "median_tokens": 497.0,
+      "mean_tokens_correct": 1611,
+      "mean_tokens_wrong": 1055.9,
+      "truncation_rate": 0.0625,
+      "tokens_per_correct": 17449.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-2617": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6661,
+      "median_tokens": 7900.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6661,
+      "truncation_rate": 0.4375,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-3380": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3580.2,
+      "median_tokens": 2961.0,
+      "mean_tokens_correct": 3077,
+      "mean_tokens_wrong": 3613.8,
+      "truncation_rate": 0.125,
+      "tokens_per_correct": 57284.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-0634": {
+     "n_attempts": 16,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.125,
+      "4": 0.45,
+      "8": 0.766667,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.008333,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6539.8,
+      "median_tokens": 8012.0,
+      "mean_tokens_correct": 5704,
+      "mean_tokens_wrong": 6659.2,
+      "truncation_rate": 0.4375,
+      "tokens_per_correct": 52318.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0625,
+       "8192": 0.125
+      }
+     }
+    },
+    "omni-1427": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4726.4,
+      "median_tokens": 4207.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 4726.4,
+      "truncation_rate": 0.0625,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1607": {
+     "n_attempts": 16,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.125,
+      "4": 0.45,
+      "8": 0.766667,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.008333,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3576.8,
+      "median_tokens": 3241.0,
+      "mean_tokens_correct": 2870.5,
+      "mean_tokens_wrong": 3677.6,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 28614.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.0625,
+       "8192": 0.125
+      }
+     }
+    },
+    "omni-1978": {
+     "n_attempts": 16,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 0.25,
+      "4": 0.728022,
+      "8": 0.961538,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.05,
+      "4": 0.000549,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5331.1,
+      "median_tokens": 4412.0,
+      "mean_tokens_correct": 3778,
+      "mean_tokens_wrong": 5848.8,
+      "truncation_rate": 0.3125,
+      "tokens_per_correct": 21324.2,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.1875,
+       "8192": 0.25
+      }
+     }
+    },
+    "omni-1222": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7527.9,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 7527.9,
+      "truncation_rate": 0.625,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1409": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4812.4,
+      "median_tokens": 4129.0,
+      "mean_tokens_correct": 3821,
+      "mean_tokens_wrong": 4878.5,
+      "truncation_rate": 0.3125,
+      "tokens_per_correct": 76998.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-3369": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6124.9,
+      "median_tokens": 6830.5,
+      "mean_tokens_correct": 4259,
+      "mean_tokens_wrong": 6249.3,
+      "truncation_rate": 0.375,
+      "tokens_per_correct": 97999.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-2461": {
+     "n_attempts": 16,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 0.25,
+      "4": 0.728022,
+      "8": 0.961538,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.05,
+      "4": 0.000549,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 1288.8,
+      "median_tokens": 1169.0,
+      "mean_tokens_correct": 1115.5,
+      "mean_tokens_wrong": 1346.6,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 5155.2,
+      "success_within_tokens": {
+       "1024": 0.0625,
+       "2048": 0.25,
+       "4096": 0.25,
+       "8192": 0.25
+      }
+     }
+    },
+    "omni-2575": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7435.6,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": 1556,
+      "mean_tokens_wrong": 7827.6,
+      "truncation_rate": 0.75,
+      "tokens_per_correct": 118970.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-1177": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6079.4,
+      "median_tokens": 5963.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6079.4,
+      "truncation_rate": 0.375,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-2072": {
+     "n_attempts": 16,
+     "n_correct": 8,
+     "pass@k": {
+      "1": 0.5,
+      "4": 0.961538,
+      "8": 0.999922,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.233333,
+      "4": 0.038462,
+      "8": 7.8e-05
+     },
+     "efficiency": {
+      "mean_tokens": 4497,
+      "median_tokens": 3909.5,
+      "mean_tokens_correct": 3394,
+      "mean_tokens_wrong": 5600,
+      "truncation_rate": 0.1875,
+      "tokens_per_correct": 8994.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.375,
+       "8192": 0.5
+      }
+     }
+    },
+    "omni-2104": {
+     "n_attempts": 16,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 0.25,
+      "4": 0.728022,
+      "8": 0.961538,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.05,
+      "4": 0.000549,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4889.4,
+      "median_tokens": 5055.5,
+      "mean_tokens_correct": 4779,
+      "mean_tokens_wrong": 4926.2,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 19557.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.125,
+       "8192": 0.25
+      }
+     }
+    },
+    "omni-2258": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 8149.7,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 8149.7,
+      "truncation_rate": 0.875,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0970": {
+     "n_attempts": 16,
+     "n_correct": 8,
+     "pass@k": {
+      "1": 0.5,
+      "4": 0.961538,
+      "8": 0.999922,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.233333,
+      "4": 0.038462,
+      "8": 7.8e-05
+     },
+     "efficiency": {
+      "mean_tokens": 2696.4,
+      "median_tokens": 1807.5,
+      "mean_tokens_correct": 2036.9,
+      "mean_tokens_wrong": 3355.9,
+      "truncation_rate": 0.125,
+      "tokens_per_correct": 5392.8,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.3125,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "omni-1963": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 1017.1,
+      "median_tokens": 965.5,
+      "mean_tokens_correct": 1633,
+      "mean_tokens_wrong": 976.1,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 16274.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-0817": {
+     "n_attempts": 16,
+     "n_correct": 5,
+     "pass@k": {
+      "1": 0.3125,
+      "4": 0.818681,
+      "8": 0.987179,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.083333,
+      "4": 0.002747,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5443.6,
+      "median_tokens": 5103.0,
+      "mean_tokens_correct": 4426.6,
+      "mean_tokens_wrong": 5905.9,
+      "truncation_rate": 0.1875,
+      "tokens_per_correct": 17419.6,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0625,
+       "8192": 0.3125
+      }
+     }
+    },
+    "omni-0996": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7933.6,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": 7213,
+      "mean_tokens_wrong": 7981.6,
+      "truncation_rate": 0.75,
+      "tokens_per_correct": 126937.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-1681": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3679.8,
+      "median_tokens": 4046.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 3679.8,
+      "truncation_rate": 0.0625,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-1502": {
+     "n_attempts": 16,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.125,
+      "4": 0.45,
+      "8": 0.766667,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.008333,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5473.1,
+      "median_tokens": 5162.0,
+      "mean_tokens_correct": 3334.5,
+      "mean_tokens_wrong": 5778.6,
+      "truncation_rate": 0.125,
+      "tokens_per_correct": 43784.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.125,
+       "8192": 0.125
+      }
+     }
+    },
+    "omni-1613": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7036.1,
+      "median_tokens": 8064.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 7036.1,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-2211": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3926,
+      "median_tokens": 3086.0,
+      "mean_tokens_correct": 2413,
+      "mean_tokens_wrong": 4026.9,
+      "truncation_rate": 0.125,
+      "tokens_per_correct": 62816.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-2606": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3838.2,
+      "median_tokens": 3028.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 3838.2,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-2204": {
+     "n_attempts": 16,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.1875,
+      "4": 0.607143,
+      "8": 0.9,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.025,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7251,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": 6640.3,
+      "mean_tokens_wrong": 7391.9,
+      "truncation_rate": 0.625,
+      "tokens_per_correct": 38672.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.1875
+      }
+     }
+    },
+    "omni-1259": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6927.1,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": 1776,
+      "mean_tokens_wrong": 7270.5,
+      "truncation_rate": 0.5625,
+      "tokens_per_correct": 110833.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-1562": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5547.8,
+      "median_tokens": 5021.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 5547.8,
+      "truncation_rate": 0.3125,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0563": {
+     "n_attempts": 16,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "16": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7515.3,
+      "median_tokens": 8192.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 7515.3,
+      "truncation_rate": 0.5625,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "omni-0238": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2168.2,
+      "median_tokens": 1945.5,
+      "mean_tokens_correct": 1962,
+      "mean_tokens_wrong": 2182,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 34692.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0625,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    },
+    "omni-1605": {
+     "n_attempts": 16,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.0625,
+      "4": 0.25,
+      "8": 0.5,
+      "16": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5113.8,
+      "median_tokens": 5143.5,
+      "mean_tokens_correct": 2101,
+      "mean_tokens_wrong": 5314.6,
+      "truncation_rate": 0.0625,
+      "tokens_per_correct": 81820.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0625,
+       "8192": 0.0625
+      }
+     }
+    }
+   }
+  },
+  "math500": {
+   "n_items": 100,
+   "pass@k": {
+    "1": 0.7775,
+    "4": 0.88
+   },
+   "pass^k": {
+    "2": 0.70833337,
+    "4": 0.64
+   },
+   "mean_tokens": 1394.875,
+   "truncation_rate": 0.0425,
+   "tokens_per_correct": 1794.0514469453376,
+   "success_within_tokens": {
+    "1024": 0.645,
+    "2048": 0.72,
+    "4096": 0.76,
+    "8192": 0.7775
+   },
+   "items": {
+    "test/intermediate_algebra/1714.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 284.2,
+      "median_tokens": 284.5,
+      "mean_tokens_correct": 284.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 284.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/431.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 243,
+      "median_tokens": 243.5,
+      "mean_tokens_correct": 243,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 243.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/1214.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 203.2,
+      "median_tokens": 203.0,
+      "mean_tokens_correct": 203.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 203.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/988.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 276.5,
+      "median_tokens": 275.0,
+      "mean_tokens_correct": 276.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 276.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/number_theory/612.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 411.2,
+      "median_tokens": 351.0,
+      "mean_tokens_correct": 411.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 411.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/number_theory/466.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 362.5,
+      "median_tokens": 355.0,
+      "mean_tokens_correct": 362.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 362.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/337.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 464.5,
+      "median_tokens": 473.5,
+      "mean_tokens_correct": 464.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 464.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/geometry/226.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2301.5,
+      "median_tokens": 2568.0,
+      "mean_tokens_correct": 2035,
+      "mean_tokens_wrong": 2568,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 4603.0,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.25,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/number_theory/342.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 212,
+      "median_tokens": 187.0,
+      "mean_tokens_correct": 212,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 212.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/134.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 337.8,
+      "median_tokens": 353.0,
+      "mean_tokens_correct": 337.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 337.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/722.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 691.2,
+      "median_tokens": 718.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 691.2,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/algebra/2551.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 338.5,
+      "median_tokens": 327.5,
+      "mean_tokens_correct": 338.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 338.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/2592.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 223.5,
+      "median_tokens": 226.0,
+      "mean_tokens_correct": 223.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 223.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/1937.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 273.8,
+      "median_tokens": 277.5,
+      "mean_tokens_correct": 283.3,
+      "mean_tokens_wrong": 245,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 365.0,
+      "success_within_tokens": {
+       "1024": 0.75,
+       "2048": 0.75,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/precalculus/43.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 302.2,
+      "median_tokens": 302.0,
+      "mean_tokens_correct": 302.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 302.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/1303.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 198.2,
+      "median_tokens": 198.5,
+      "mean_tokens_correct": 198.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 198.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/1317.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 194.8,
+      "median_tokens": 194.5,
+      "mean_tokens_correct": 194.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 194.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/1747.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 248,
+      "median_tokens": 248.5,
+      "mean_tokens_correct": 248,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 248.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/192.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 212,
+      "median_tokens": 212.0,
+      "mean_tokens_correct": 212,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 212.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/counting_and_probability/14.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 497.5,
+      "median_tokens": 391.0,
+      "mean_tokens_correct": 497.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 497.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/1105.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 328,
+      "median_tokens": 325.0,
+      "mean_tokens_correct": 328,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 328.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/346.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 219.2,
+      "median_tokens": 219.5,
+      "mean_tokens_correct": 219.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 219.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/1410.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 411.2,
+      "median_tokens": 407.5,
+      "mean_tokens_correct": 411.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 411.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/251.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 296.8,
+      "median_tokens": 286.0,
+      "mean_tokens_correct": 296.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 296.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/2214.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 265.8,
+      "median_tokens": 266.5,
+      "mean_tokens_correct": 265.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 265.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/742.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 942.2,
+      "median_tokens": 915.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 942.2,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/intermediate_algebra/428.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 1351.8,
+      "median_tokens": 1376.0,
+      "mean_tokens_correct": 1351.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1351.8,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/1187.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 559.2,
+      "median_tokens": 541.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 559.2,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/prealgebra/2019.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 127.2,
+      "median_tokens": 132.0,
+      "mean_tokens_correct": 127.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 127.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/754.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2086.5,
+      "median_tokens": 1992.0,
+      "mean_tokens_correct": 2025.3,
+      "mean_tokens_wrong": 2270,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 2782.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.5,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/number_theory/686.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 411.2,
+      "median_tokens": 378.0,
+      "mean_tokens_correct": 411.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 411.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/1572.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 413.2,
+      "median_tokens": 412.5,
+      "mean_tokens_correct": 413.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 413.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/1252.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 860,
+      "median_tokens": 864.0,
+      "mean_tokens_correct": 860,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 860.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/34.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 686.8,
+      "median_tokens": 695.0,
+      "mean_tokens_correct": 686.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 686.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/counting_and_probability/666.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 456,
+      "median_tokens": 468.0,
+      "mean_tokens_correct": 455.7,
+      "mean_tokens_wrong": 457,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 608.0,
+      "success_within_tokens": {
+       "1024": 0.75,
+       "2048": 0.75,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/prealgebra/1924.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 175,
+      "median_tokens": 171.5,
+      "mean_tokens_correct": 175,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 175.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/1247.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 391.5,
+      "median_tokens": 382.5,
+      "mean_tokens_correct": 391.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 391.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/number_theory/914.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 682,
+      "median_tokens": 678.0,
+      "mean_tokens_correct": 682,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 682.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/1784.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 231,
+      "median_tokens": 229.0,
+      "mean_tokens_correct": 210.3,
+      "mean_tokens_wrong": 293,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 308.0,
+      "success_within_tokens": {
+       "1024": 0.75,
+       "2048": 0.75,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/geometry/73.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 417,
+      "median_tokens": 401.0,
+      "mean_tokens_correct": 417,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 417.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/1547.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 485,
+      "median_tokens": 483.0,
+      "mean_tokens_correct": 485,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 485.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/826.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3808,
+      "median_tokens": 3022.0,
+      "mean_tokens_correct": 1623.5,
+      "mean_tokens_wrong": 5992.5,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": 7616.0,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.25,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/number_theory/847.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 370.5,
+      "median_tokens": 349.0,
+      "mean_tokens_correct": 370.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 370.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/1098.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 164.2,
+      "median_tokens": 163.0,
+      "mean_tokens_correct": 164.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 164.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/2023.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 386.8,
+      "median_tokens": 378.0,
+      "mean_tokens_correct": 386.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 386.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/1201.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5082.2,
+      "median_tokens": 5327.5,
+      "mean_tokens_correct": 1972.5,
+      "mean_tokens_wrong": 8192,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": 10164.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.25,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/intermediate_algebra/1898.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 723.8,
+      "median_tokens": 739.0,
+      "mean_tokens_correct": 723.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 723.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/1082.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 1109,
+      "median_tokens": 1140.0,
+      "mean_tokens_correct": 1109,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1109.0,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/681.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5210,
+      "median_tokens": 5095.5,
+      "mean_tokens_correct": 4216,
+      "mean_tokens_wrong": 8192,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": 6946.7,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.25,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/prealgebra/1908.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 331.8,
+      "median_tokens": 324.0,
+      "mean_tokens_correct": 279.5,
+      "mean_tokens_wrong": 384,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 663.5,
+      "success_within_tokens": {
+       "1024": 0.5,
+       "2048": 0.5,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/prealgebra/1743.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 428.2,
+      "median_tokens": 401.5,
+      "mean_tokens_correct": 428.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 428.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/1035.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 385.5,
+      "median_tokens": 383.5,
+      "mean_tokens_correct": 385.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 385.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/1733.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 2145.2,
+      "median_tokens": 2218.0,
+      "mean_tokens_correct": 2145.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 2145.2,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.5,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/number_theory/368.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2620.5,
+      "median_tokens": 929.0,
+      "mean_tokens_correct": 763.3,
+      "mean_tokens_wrong": 8192,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": 3494.0,
+      "success_within_tokens": {
+       "1024": 0.5,
+       "2048": 0.75,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/intermediate_algebra/1151.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 1585.5,
+      "median_tokens": 1362.5,
+      "mean_tokens_correct": 1585.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1585.5,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.75,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/geometry/221.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 671,
+      "median_tokens": 644.5,
+      "mean_tokens_correct": 697.5,
+      "mean_tokens_wrong": 644.5,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1342.0,
+      "success_within_tokens": {
+       "1024": 0.5,
+       "2048": 0.5,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/precalculus/1291.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 475.8,
+      "median_tokens": 481.5,
+      "mean_tokens_correct": 475.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 475.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/1123.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 616.8,
+      "median_tokens": 596.5,
+      "mean_tokens_correct": 616.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 616.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/1553.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 653,
+      "median_tokens": 654.0,
+      "mean_tokens_correct": 653,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 653.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/694.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 543,
+      "median_tokens": 535.0,
+      "mean_tokens_correct": 543,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 543.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/121.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 1217.2,
+      "median_tokens": 1097.5,
+      "mean_tokens_correct": 1217.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1217.2,
+      "success_within_tokens": {
+       "1024": 0.5,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/1779.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4083.2,
+      "median_tokens": 3267.5,
+      "mean_tokens_correct": 5689.5,
+      "mean_tokens_wrong": 2477,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 8166.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.25,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/counting_and_probability/238.json": {
+     "n_attempts": 4,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.25,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 1032,
+      "median_tokens": 460.0,
+      "mean_tokens_correct": 458,
+      "mean_tokens_wrong": 1223.3,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 4128.0,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.25,
+       "4096": 0.25,
+       "8192": 0.25
+      }
+     }
+    },
+    "test/prealgebra/993.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 278.8,
+      "median_tokens": 277.0,
+      "mean_tokens_correct": 278.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 278.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/791.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 1280.2,
+      "median_tokens": 1130.5,
+      "mean_tokens_correct": 1280.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1280.2,
+      "success_within_tokens": {
+       "1024": 0.5,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/529.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 477.5,
+      "median_tokens": 477.5,
+      "mean_tokens_correct": 477.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 477.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/number_theory/149.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 759,
+      "median_tokens": 754.0,
+      "mean_tokens_correct": 759,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 759.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/precalculus/920.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7157.8,
+      "median_tokens": 7162.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 7157.8,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/algebra/893.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 878,
+      "median_tokens": 893.5,
+      "mean_tokens_correct": 878,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 878.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/number_theory/109.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 569.8,
+      "median_tokens": 547.0,
+      "mean_tokens_correct": 569.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 569.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/90.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5992.8,
+      "median_tokens": 6477.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 5992.8,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/counting_and_probability/1014.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 344.5,
+      "median_tokens": 342.0,
+      "mean_tokens_correct": 344.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 344.5,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/number_theory/483.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 895.5,
+      "median_tokens": 910.5,
+      "mean_tokens_correct": 895.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 895.5,
+      "success_within_tokens": {
+       "1024": 0.75,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/geometry/627.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 479.2,
+      "median_tokens": 433.0,
+      "mean_tokens_correct": 479.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 479.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/776.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 4076.2,
+      "median_tokens": 4292.5,
+      "mean_tokens_correct": 2591,
+      "mean_tokens_wrong": 5561.5,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 8152.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.25,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/prealgebra/914.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 1873.5,
+      "median_tokens": 1979.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 1873.5,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/prealgebra/1388.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 1801.2,
+      "median_tokens": 2164.0,
+      "mean_tokens_correct": 1801.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1801.2,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.5,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/geometry/473.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 342.8,
+      "median_tokens": 342.0,
+      "mean_tokens_correct": 342.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 342.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/geometry/483.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 415.2,
+      "median_tokens": 377.0,
+      "mean_tokens_correct": 415.2,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 415.2,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/187.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 486.8,
+      "median_tokens": 390.0,
+      "mean_tokens_correct": 486.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 486.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/1467.json": {
+     "n_attempts": 4,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.25,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 7357.8,
+      "median_tokens": 7875.5,
+      "mean_tokens_correct": 5488,
+      "mean_tokens_wrong": 7981,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": 29431.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.25
+      }
+     }
+    },
+    "test/prealgebra/954.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 394.8,
+      "median_tokens": 396.0,
+      "mean_tokens_correct": 394.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 394.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/algebra/2700.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2099.8,
+      "median_tokens": 1907.5,
+      "mean_tokens_correct": 1553.7,
+      "mean_tokens_wrong": 3738,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 2799.7,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.5,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/algebra/305.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 646.2,
+      "median_tokens": 505.5,
+      "mean_tokens_correct": 710.7,
+      "mean_tokens_wrong": 453,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 861.7,
+      "success_within_tokens": {
+       "1024": 0.5,
+       "2048": 0.75,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/counting_and_probability/181.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3884.5,
+      "median_tokens": 3432.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 3884.5,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/counting_and_probability/731.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 3653,
+      "median_tokens": 2368.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 3653,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/algebra/2176.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6671.5,
+      "median_tokens": 7030.5,
+      "mean_tokens_correct": 5151,
+      "mean_tokens_wrong": 8192,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": 13343.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/algebra/291.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 811.2,
+      "median_tokens": 659.0,
+      "mean_tokens_correct": 562.5,
+      "mean_tokens_wrong": 1060,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1622.5,
+      "success_within_tokens": {
+       "1024": 0.5,
+       "2048": 0.5,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/number_theory/769.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 886,
+      "median_tokens": 889.0,
+      "mean_tokens_correct": 886,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 886.0,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/intermediate_algebra/158.json": {
+     "n_attempts": 4,
+     "n_correct": 1,
+     "pass@k": {
+      "1": 0.25,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 5681.8,
+      "median_tokens": 6707.5,
+      "mean_tokens_correct": 1120,
+      "mean_tokens_wrong": 7202.3,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": 22727.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.25,
+       "4096": 0.25,
+       "8192": 0.25
+      }
+     }
+    },
+    "test/precalculus/990.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 1256,
+      "median_tokens": 952.5,
+      "mean_tokens_correct": 934,
+      "mean_tokens_wrong": 2222,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1674.7,
+      "success_within_tokens": {
+       "1024": 0.75,
+       "2048": 0.75,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/intermediate_algebra/1350.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6348.2,
+      "median_tokens": 6539.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6348.2,
+      "truncation_rate": 0.5,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/intermediate_algebra/1111.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 798.8,
+      "median_tokens": 777.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 798.8,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/prealgebra/1203.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 227.8,
+      "median_tokens": 216.5,
+      "mean_tokens_correct": 227.8,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 227.8,
+      "success_within_tokens": {
+       "1024": 1.0,
+       "2048": 1.0,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    },
+    "test/prealgebra/1646.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2921.8,
+      "median_tokens": 1803.5,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 2921.8,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/precalculus/398.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 1942.8,
+      "median_tokens": 1477.0,
+      "mean_tokens_correct": 1428,
+      "mean_tokens_wrong": 2457.5,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 3885.5,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.5,
+       "4096": 0.5,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/number_theory/1000.json": {
+     "n_attempts": 4,
+     "n_correct": 2,
+     "pass@k": {
+      "1": 0.5,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.166667,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2289,
+      "median_tokens": 880.0,
+      "mean_tokens_correct": 3903,
+      "mean_tokens_wrong": 675,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 4578.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.25,
+       "4096": 0.25,
+       "8192": 0.5
+      }
+     }
+    },
+    "test/algebra/297.json": {
+     "n_attempts": 4,
+     "n_correct": 3,
+     "pass@k": {
+      "1": 0.75,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 0.5,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 2116.5,
+      "median_tokens": 2070.0,
+      "mean_tokens_correct": 2226.3,
+      "mean_tokens_wrong": 1787,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 2822.0,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.25,
+       "4096": 0.75,
+       "8192": 0.75
+      }
+     }
+    },
+    "test/intermediate_algebra/558.json": {
+     "n_attempts": 4,
+     "n_correct": 0,
+     "pass@k": {
+      "1": 0.0,
+      "4": 0.0
+     },
+     "pass^k": {
+      "2": 0.0,
+      "4": 0.0
+     },
+     "efficiency": {
+      "mean_tokens": 6032.8,
+      "median_tokens": 6288.0,
+      "mean_tokens_correct": null,
+      "mean_tokens_wrong": 6032.8,
+      "truncation_rate": 0.25,
+      "tokens_per_correct": null,
+      "success_within_tokens": {
+       "1024": 0.0,
+       "2048": 0.0,
+       "4096": 0.0,
+       "8192": 0.0
+      }
+     }
+    },
+    "test/algebra/975.json": {
+     "n_attempts": 4,
+     "n_correct": 4,
+     "pass@k": {
+      "1": 1.0,
+      "4": 1.0
+     },
+     "pass^k": {
+      "2": 1.0,
+      "4": 1.0
+     },
+     "efficiency": {
+      "mean_tokens": 1642.5,
+      "median_tokens": 1852.5,
+      "mean_tokens_correct": 1642.5,
+      "mean_tokens_wrong": null,
+      "truncation_rate": 0.0,
+      "tokens_per_correct": 1642.5,
+      "success_within_tokens": {
+       "1024": 0.25,
+       "2048": 0.75,
+       "4096": 1.0,
+       "8192": 1.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "seconds": 400.3,
+ "attempts": {
+  "hard_train": 16,
+  "hard_heldout": 16,
+  "math500": 4
+ }
+}

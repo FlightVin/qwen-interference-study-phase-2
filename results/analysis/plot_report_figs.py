@@ -21,6 +21,12 @@ INK, INK2, MUTED, GRID, BASE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c
 RUNS = [("hard", "Hard only", "#3d3c39", "o", (5, 2.5)),
         ("related", "+ Related", "#2a78d6", "s", None),
         ("unrelated", "+ Unrelated", "#eb6834", "^", None)]
+# Companion-gradient cap runs (owner 2026-12-01, A10): added only when <seed dir>/<key> exists. Same hue as the
+# uncapped setup (hue = companion set), dotted line and hollow markers (= capped at |g_c| <= 0.5).
+CAPPED = [("related-cap", "+ Related, cap 0.5", "#2a78d6", "s", (1.4, 1.1)),
+          ("unrelated-cap", "+ Unrelated, cap 0.5", "#eb6834", "^", (1.4, 1.1))]
+RUNS += [r for r in CAPPED if os.path.isdir(f"{D0}/{r[0]}")]
+COMP = [r[0] for r in RUNS if r[0] != "hard"]
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7,
                      "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "axes.edgecolor": BASE, "axes.labelcolor": INK2,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.titlecolor": INK2, "axes.grid": True,
@@ -105,6 +111,8 @@ def style(key, markers=False):
         kw["dashes"] = dash
     if markers:
         kw.update(marker=mk, markersize=3.5, markeredgecolor="white", markeredgewidth=0.7)
+        if key.endswith("-cap"):
+            kw.update(markerfacecolor="white", markeredgecolor=col, markeredgewidth=0.9)
     return kw
 
 
@@ -136,7 +144,7 @@ def spans(rounds):
 
 
 # ---------- figure scaffolding: a row of seed-0 | seed-1 pairs with a shared y-axis ----------
-TOP_IN, BOTTOM_IN, LEFT = 0.62, 0.36, 0.088   # inches above / below the axes; left margin as a fraction
+TOP_IN, BOTTOM_IN, LEFT = (0.62 if len(RUNS) <= 3 else 0.78), 0.36, 0.088   # inches above / below the axes; left margin as a fraction
 
 
 def figure(height, nrows, ncols, ratios=None, wspace=0.22, hspace=0.0, legend_base=False, markers=True):
@@ -146,7 +154,8 @@ def figure(height, nrows, ncols, ratios=None, wspace=0.22, hspace=0.0, legend_ba
     handles = [plt.Line2D([], [], **style(k, markers)) for k, *_ in RUNS]
     if legend_base:
         handles.append(plt.Line2D([], [], color=MUTED, linestyle=":", linewidth=1.2, label="Base model"))
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), handlelength=2.4,
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0),
+               ncol=len(handles) if len(handles) <= 4 else (len(handles) + 1) // 2, handlelength=2.4,
                columnspacing=1.6)
     return fig, gs
 
@@ -172,7 +181,7 @@ def heldout_pass1(a, s):
         y = [100 * ev[key][r]["sets"]["hard_heldout"]["pass@k"]["1"] for r in ER]
         ci = [boot_ci([it["n_correct"] / it["n_attempts"] for it in ev[key][r]["sets"]["hard_heldout"]["items"].values()])
               for r in ER]
-        xj = [r + (j - 1) * 2.2 for r in ER]
+        xj = [r + (j - (len(RUNS) - 1) / 2) * (2.2 if len(RUNS) <= 3 else 1.8) for r in ER]
         kw = style(key, True)
         a.errorbar(xj, y, yerr=[[v - 100 * c[0] for v, c in zip(y, ci)], [100 * c[1] - v for v, c in zip(y, ci)]],
                    capsize=1.5, elinewidth=0.7, **kw)
@@ -216,7 +225,7 @@ def train_hard(a, s):
 
 def comp_share(a, s):
     rows, ev, l0 = SEEDS[s]
-    for key, *_ in RUNS[1:]:
+    for key in COMP:
         line(a, R, roll([mean([share(st) for st in r["steps"]]) for r in rows[key]]), key)
     a.axhline(50, color=BASE, linewidth=0.8)
     a.set(xlabel="round", xticks=[0, 32, 64, 96, 128], ylim=(0, 100))
@@ -239,7 +248,7 @@ def round_cos(rows):
 def cos_roll(a, s):
     rows, ev, l0 = SEEDS[s]
     a.axhline(0, color=BASE, linewidth=0.8)
-    for key, *_ in RUNS[1:]:
+    for key in COMP:
         line(a, R, roll(round_cos(rows[key]), COS_W), key)
     a.set(xlabel="round", xticks=[0, 32, 64, 96, 128])
     if s == 0:
@@ -281,7 +290,7 @@ def budget(a, s):
 
 
 # Figure 1 (takeaways A and B): two rows of two seed pairs.
-fig, gs = figure(3.1, 2, 2, hspace=0.85, legend_base=True)
+fig, gs = figure(3.1 if len(RUNS) <= 3 else 3.45, 2, 2, hspace=0.85, legend_base=True)
 pair(fig, gs[0, 0], "(a) Held-out pass@1 during training", heldout_pass1)
 pair(fig, gs[0, 1], "(b) Held-out pass@k at round 128", heldout_passk)
 pair(fig, gs[1, 0], "(c) Training success on hard problems", train_hard)
@@ -289,10 +298,10 @@ pair(fig, gs[1, 1], "(d) Companion share of the gradient", comp_share)
 fig.savefig(f"{OUT}/fig_ab.png", dpi=300)
 
 # Figure 2 (takeaways C and D): gradient cosine over training, held-out success within a token budget.
-fig, gs = figure(1.75, 1, 2, legend_base=True)
+fig, gs = figure(1.75 if len(RUNS) <= 3 else 1.95, 1, 2, legend_base=True)
 pair(fig, gs[0, 0], f"(a) cos($g_c$, $g_h$), {COS_W}-round mean", cos_roll)
 pair(fig, gs[0, 1], "(b) Held-out correct within a token budget", budget)
-CB = {key: cos_by_correct(key) for key, *_ in RUNS[1:]}   # printed below; not plotted (time-confounded)
+CB = {key: cos_by_correct(key) for key in COMP}   # printed below; not plotted (time-confounded)
 fig.savefig(f"{OUT}/fig_cd.png", dpi=300)
 print("wrote", OUT)
 
@@ -327,6 +336,20 @@ for s, (rows, ev, l0) in enumerate(SEEDS):
                 print(f"{'':12s} {setk} paired vs Hard only:",
                       " ".join(f"r{r} {d:+.1f} [{lo:+.1f},{hi:+.1f}]" for r in ER[1:]
                                for d, lo, hi in [paired_boot(ev[key][r], ev["hard"][r], setk)]))
+            if key.endswith("-cap"):
+                unc = key[:-4]
+                for setk in ("hard_heldout", "hard_train", "math500"):
+                    print(f"{'':12s} {setk} paired vs uncapped {unc}:",
+                          " ".join(f"r{r} {d:+.1f} [{lo:+.1f},{hi:+.1f}]" for r in ER[1:]
+                                   for d, lo, hi in [paired_boot(ev[key][r], ev[unc][r], setk)]))
+            for k in ((key, key[:-4]) if key.endswith("-cap") else ()):
+                for lo_r, hi_r in ((0, 32), (32, 64), (64, 128)):
+                    sts = [x for r in rows[k][lo_r:hi_r] for x in r["steps"]]
+                    both = [share(x) for x in sts if x["norm_comp"] > 0 and x["norm_hard"] > 0]
+                    nzz = [x for x in sts if x["grad_norm_preclip"] > 0]
+                    print(f"{'':12s} {k:14s} r{lo_r + 1}-{hi_r}: share all {mean([share(x) for x in sts]):.1f}% | both-grad "
+                          f"{mean(both):.1f}% (n={len(both)}) | clipped {100 * sum(x['grad_norm_preclip'] > 1 for x in nzz) / len(nzz):.0f}%"
+                          f" | hard-grad steps {sum(x['norm_hard'] > 0 for x in sts)}/{len(sts)}")
             c8 = roll([r["comp_success"] for r in rr])
             print(f"{'':12s} companion 8-round >= 80% first at r{next(rd for rd, v in zip(R, c8) if v >= 0.8)}; "
                   f"stall rounds {spans(stall_rounds(rr))}")

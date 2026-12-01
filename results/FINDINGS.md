@@ -134,3 +134,21 @@ Data: results/neg-screen-2026-11-30/ (logs, figures); code commits 7b2dc90, f367
   the same rate in the zero-gradient steps (31/32). Restore exact in 32/32.
 - Cost ~$97 (8 runs 22.2 GPU-h ~$81; screening, gradient screen, smoke, tests ~$16). Evaluation every round used more
   GPU time (1.1-2.6 h per run) than training (0.9-1.5 h).
+
+## 2026-12-01 — Companion-gradient cap |g_c| <= 0.5 (A10): 4 runs, 128 rounds, seeds 0 and 1, same schedules as the midterm
+Files: `results/cap-2026-12-01/` (fig_ab, fig_cd, seeds-comparison-r128-cap, share_split, numbers_*.txt, runs/). All 4 runs: 128 rounds, evals r32/64/96/128, one start, max |g_c| 0.50006.
+| run (seed 0 / seed 1) | held-out p@1 r128 % | paired vs uncapped, r128 [95% CI] | MATH-500 r128 % | held-out p@16 r128 % | first round hard train >= 10% |
+|---|---|---|---|---|---|
+| Hard only | 2.5 / 6.2 | - | 67.0 / 74.0 | 34.4 / 37.5 | 34 / 35 |
+| + Related | 12.9 / 13.7 | - | 81.8 / 80.0 | 62.5 / 62.5 | 37 / 35 |
+| + Related, cap 0.5 | 14.1 / 15.0 | +1.2 [-4.9,+6.6] / +1.4 [-3.9,+6.4] | 81.8 / 82.0 | 71.9 / 62.5 | 37 / 43 |
+| + Unrelated | 2.5 / 8.8 | - | 72.5 / 82.5 | 34.4 / 50.0 | 75 / 48 |
+| + Unrelated, cap 0.5 | 10.4 / 5.3 | +7.8 [+3.3,+12.7] / -3.5 [-7.8,+0.4] | 77.8 / 77.0 | 65.6 / 50.0 | 36 / 53 |
+- The cap works as designed. Companion share of |g|^2 on steps where both groups have a gradient, rounds 1-32: Unrelated 95/95% -> 49/52%; Related 63/66% -> 50/49%. Steps clipped at 1.0, rounds 1-32: Unrelated 96/98% -> 3/0%; Related 18/19% -> 5/4%.
+- The Adam update moves toward the hard group (seed 1; seed-0 midterm runs did not track it): median companion share of |u|^2 per 32-round block Unrelated 96/87/73/67% -> 67/55/30/28%; Related 80/67/69/61% -> 65/46/42/37%. Mean |u_hard| Unrelated 6.1e-3 -> 1.17e-2, Related 1.06e-2 -> 1.24e-2 (Hard only 1.94e-2).
+- Companions still learn: companion training success r97-128 Related 0.91/0.91 -> 0.92/0.92; Unrelated 0.93/0.95 -> 0.96/0.94.
+- + Related: no held-out change (both CIs contain 0). + Unrelated: the effect depends on the seed. Seed 0 gains +7.8 and learns the hard problems 39 rounds earlier; seed 1 loses 3.5 (CI contains 0 at r128; r96 -3.3 [-6.8,-0.2]) and is 5.5 points lower on MATH-500 [-10.5,-0.8].
+- The uncapped Unrelated seed 0 was the weakest midterm run (onset round 75; held-out 2.5%; short answers: 2,214 mean tokens, 0.2% truncated). Capped seed 0 writes 5,127 tokens (28% truncated), like the other runs. Part of the seed-0 gain can be a return from an outlier run.
+- Observation, not interpreted: whole-run mean cos(g_c, g_h) is higher with the cap (Related +0.007/+0.009 -> +0.023/+0.019; Unrelated +0.001/+0.001 -> +0.003/+0.007). Cosine is scale-free, so this comes from a different trajectory, not from the cap itself.
+- Verdict: the cap stops the companion from taking over the gradient, the clip and the Adam update. With 2 seeds it does not reliably improve held-out transfer of the hard problems.
+- Cost ~10.5 container-h at ~$8.64/h ~ $91 (training 8.9 h, evaluation 1.4 h). Modal total ~$189 of the $250 cap.

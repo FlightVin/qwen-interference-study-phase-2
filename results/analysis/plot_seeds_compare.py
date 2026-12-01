@@ -19,9 +19,15 @@ INK, INK2, MUTED, GRID, BASE, SURF = "#0b0b0b", "#52514e", "#898781", "#e1e0d9",
 RUNS = [("hard", "Hard only", "#3d3c39", "o", (5, 2.5)),
         ("related", "+ Related", "#2a78d6", "s", None),
         ("unrelated", "+ Unrelated", "#eb6834", "^", None),
-        ("conflicting", "+ Conflicting", "#1baf7a", "D", None)]
+        ("conflicting", "+ Conflicting", "#1baf7a", "D", None),
+        # Companion-gradient cap runs (owner 2026-12-01, A10), only when named in [runs]: same hue as the uncapped
+        # setup (hue = companion set), dotted line and hollow markers (= companion gradient capped at |g_c| <= 0.5).
+        ("related-cap", "+ Related, cap 0.5", "#2a78d6", "s", (1.4, 1.1)),
+        ("unrelated-cap", "+ Unrelated, cap 0.5", "#eb6834", "^", (1.4, 1.1))]
 if KEEP:
     RUNS = [r for r in RUNS if r[0] in KEEP]
+else:
+    RUNS = [r for r in RUNS if not r[0].endswith("-cap")]
 assert RUNS[0][0] == "hard", "Hard only must be kept: panels use RUNS[1:] for companion runs"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": BASE, "axes.labelcolor": INK2,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.titlesize": 9.5, "axes.titleweight": "bold",
@@ -66,7 +72,14 @@ def style(key):
     kw = dict(color=col, label=lab, solid_capstyle="round")
     if dash:
         kw["dashes"] = dash
+    if key.endswith("-cap"):
+        kw["markerfacecolor"] = SURF
     return kw, mk
+
+
+def mec(key):
+    """Marker edge: the surface colour (a ring) for filled markers; the series colour for hollow (capped) ones."""
+    return next(r[2] for r in RUNS if r[0] == key) if key.endswith("-cap") else SURF
 
 
 def line(ax, x, y, key, markers=False, **extra):
@@ -75,7 +88,7 @@ def line(ax, x, y, key, markers=False, **extra):
         return
     kw, mk = style(key)
     if markers:
-        kw.update(marker=mk, markersize=5.5, markeredgecolor=SURF, markeredgewidth=1.2)
+        kw.update(marker=mk, markersize=5.5, markeredgecolor=mec(key), markeredgewidth=1.2)
     kw.update(extra)
     ax.plot([p[0] for p in pts], [p[1] for p in pts], **kw)
 
@@ -163,7 +176,7 @@ def draw(A):
             xj = [r + (j - (len(RUNS) - 1) / 2) * 1.6 for r in ER]
             kw, mk = style(key)
             a.errorbar(xj, y, yerr=[[v - c[0] for v, c in zip(y, ci)], [c[1] - v for v, c in zip(y, ci)]], marker=mk,
-                       markersize=5.5, markeredgecolor=SURF, markeredgewidth=1.2, capsize=2.5, elinewidth=1, linewidth=2,
+                       markersize=5.5, markeredgecolor=mec(key), markeredgewidth=1.2, capsize=2.5, elinewidth=1, linewidth=2,
                        **{k: v for k, v in kw.items() if k != "solid_capstyle"})
             ends.append((xj[-1], y[-1], lab.replace("+ ", "")))
         a.set(title=title, xlabel="round (0 = base model)", ylabel="pass@1", ylim=ylim, xticks=ER, xlim=(-6, 190))
@@ -355,11 +368,13 @@ for row, txt in enumerate(("EVALUATION ACCURACY DURING TRAINING (bars: 95% inter
     pos = A0[row * 5].get_position()
     fig.text(0.03, pos.y1 + 0.9 / H, txt, fontsize=10.5, fontweight="bold", color=INK2, ha="left")
 handles = [plt.Line2D([], [], **{k: v for k, v in style(k_)[0].items() if k != "solid_capstyle"}, marker=style(k_)[1],
-                      markersize=6, markeredgecolor=SURF) for k_, *_ in RUNS]
+                      markersize=6, markeredgecolor=mec(k_)) for k_, *_ in RUNS]
 handles.append(plt.Line2D([], [], color=MUTED, linestyle=":", linewidth=1.6, label="Base model"))
-fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.988, 1 - 0.22 / H), ncol=5, fontsize=10, frameon=False)
-NWORD = {2: "two", 3: "three", 4: "four"}[len(RUNS)]
-fig.suptitle(f"Seed 0 and seed 1: {NWORD} setups compared after 128 rounds", x=0.03, y=1 - 0.34 / H, ha="left", fontsize=16, fontweight="bold", color=INK)
+fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.988, 1 - 0.22 / H), ncol=min(len(handles), 6), fontsize=10, frameon=False)
+NCAP = sum(k.endswith("-cap") for k, *_ in RUNS)
+NWORD = {1: "one", 2: "two", 3: "three", 4: "four"}
+fig.suptitle(f"Seed 0 and seed 1: {NWORD[len(RUNS) - NCAP]} setups" + (f" and {NWORD[NCAP]} companion-capped run{'s' * (NCAP > 1)} (|g_c| <= 0.5)" if NCAP else "")
+             + " compared after 128 rounds", x=0.03, y=1 - 0.34 / H, ha="left", fontsize=16, fontweight="bold", color=INK)
 fig.text(0.03, 1 - 0.86 / H, "Each panel pair: seed 0 left, seed 1 right, same y-axis. "
          "Qwen3-1.7B, non-thinking. Per round: 4 hard + 4 companion groups of 16 attempts, 4 optimizer steps. "
          "Evaluation: 16 attempts per problem at rounds 0, 32, 64, 96, 128; round 0 is one base-model evaluation, shared by both seeds.\n"
