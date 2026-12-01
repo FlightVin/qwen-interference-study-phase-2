@@ -1,0 +1,331 @@
+\documentclass[11pt, letterpaper]{cmu}
+
+\usepackage[all]{hypcap}
+\usepackage[comma,numbers,sort,compress]{natbib}
+\usepackage{hyperref}[citecolor=magenta]
+
+\hypersetup{
+    colorlinks = true,
+    citecolor = {magenta},
+}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{float}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{nicefrac}
+\usepackage{dsfont}
+\usepackage{enumitem}
+% \usepackage{minted}
+\usepackage{float}
+
+\setlength\parindent{0pt}
+% \setminted[python]{frame=lines, breaklines, framesep=2mm, fontsize=\footnotesize, numbersep=5pt}
+
+\usepackage{xspace}
+\usepackage[capitalize,noabbrev]{cleveref}
+\bibliographystyle{plainnat}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{listings}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{bbm}
+\usepackage{fleqn, tabularx}
+\usepackage{multirow}
+\usepackage[export]{adjustbox}
+\usepackage{colortbl}
+
+\usepackage{algpseudocode}
+\usepackage{setspace}
+
+\usepackage{color}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{boost_correct_to_correct}{HTML}{66C2A5}
+\definecolor{default_correct_to_correct}{HTML}{fc8d62}
+\definecolor{dup_correct_to_correct}{HTML}{8da0cb}
+\definecolor{new_correct_to_correct}{HTML}{e78ac3}
+
+\newcommand\pythonstyle{\lstset{
+basicstyle=\ttfamily\footnotesize,
+language=Python,
+morekeywords={self, clip, exp, mse_loss, uniform_sample, concatenate, logsumexp},
+keywordstyle=\color{deepblue},
+emph={MyClass,__init__},
+emphstyle=\color{deepred},
+stringstyle=\color{deepgreen},
+frame=single,
+showstringspaces=false
+}}
+
+
+\lstnewenvironment{python}[1][]
+{
+\pythonstyle
+\lstset{#1}
+}
+{}
+
+
+\newcommand\pythonexternal[2][]{{
+\pythonstyle
+\lstinputlisting[#1]{#2}}}
+
+\newcommand\pythoninline[1]{{\pythonstyle\lstinline!#1!}}
+
+
+\input{macro}
+
+\makeatletter
+\def\mathcolor#1#{\@mathcolor{#1}}
+\def\@mathcolor#1#2#3{%
+  \protect\leavevmode
+  \begingroup
+    \color#1{#2}#3%
+  \endgroup
+}
+\makeatother
+
+\usepackage[textsize=tiny]{todonotes}
+\usepackage{algorithm}
+\usepackage{amssymb}
+
+
+\usepackage[skins,theorems]{tcolorbox}
+\Crefformat{equation}{#2Eq.\;(#1)#3}
+
+\Crefformat{figure}{#2Figure #1#3}
+\Crefformat{assumption}{#2Assumption #1#3}
+\Crefname{assumption}{Assumption}{Assumptions}
+
+\usepackage{crossreftools}
+\pdfstringdefDisableCommands{
+    \let\Cref\crtCref
+    \let\cref\crtcref
+}
+\newcommand{\creftitle}[1]{\crtcref{#1}}
+
+\usepackage[suppress]{color-edits}
+
+\newcommand\numberthis{\addtocounter{equation}{1}\tag{\theequation}}
+
+\usepackage{dsfont}
+\usepackage{nicefrac}
+
+\newtcolorbox{analysisbox}[1][]{
+    enhanced jigsaw,
+    colback=white,
+    colframe=blue!75!black,
+    fonttitle=\bfseries,
+    boxsep=5pt,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt,
+    title=#1,
+}
+\newcommand{\mistake}[1]{\sethlcolor{highlightmistake}\hl{#1}\sethlcolor{yellow}}
+\newcommand{\correct}[1]{\sethlcolor{highlightcorrect}\hl{#1}\sethlcolor{yellow}}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+\tcbset{
+  aibox/.style={
+    width=\linewidth,
+    top=8pt,
+    bottom=4pt,
+    colback=blue!6!white,
+    colframe=black,
+    colbacktitle=black,
+    enhanced,
+    center,
+    attach boxed title to top left={yshift=-0.1in,xshift=0.15in},
+    boxed title style={boxrule=0pt,colframe=white,},
+  }
+}
+\newtcolorbox{AIbox}[2][]{aibox,title=#2,#1}
+\definecolor{lightblue}{rgb}{0.22,0.45,0.70}% light blue
+
+\usepackage{pifont}
+\usepackage{soul}
+\definecolor{highlightmistake}{RGB}{255, 179, 179}
+\definecolor{highlightcorrect}{RGB}{179, 255, 179}
+\newcommand{\rr}[1]{\textbf{\color{green}[RR: #1]}}
+
+\title{Evidence for interference in on-policy LLM post-training}
+
+% \reportnumber{}
+
+\author[1]{Vineeth Bhat$^\star$}
+\author[1]{Arnav Goyal$^\star$}
+
+\affil[1]{Carnegie Mellon University}
+
+\correspondingauthor{Your email}
+
+\hyphenation{pre-print}
+
+\begin{abstract}
+Arnav \& Vineeth tonight.
+\end{abstract}
+
+\begin{document}
+
+\maketitle
+
+\section{Project Overview and Motivation}
+
+\subsection{Initial direction and experiments}
+
+Our initial focus was to empirically study how patterns of successes change after online reinforcement learning in sparse-reward, long-trajectory settings. Inspired by \cite{yao2024tau}, we studied coverage and reliability of solutions, defined as $C_k(\pi) = \mathbb{E}_x[1-(1-p_\pi(x))^k]$ and $R_k(\pi) = \mathbb{E}_x[p_\pi(x)^k]$, respectively, where $p_\pi(x)^k$ refers to the odds of generating a correct, verified output. To this end, we studied verifiable arithmetic using Qwen2.5-0.5B-Instruct
+
+Vineeth writes this
+
+Initial qwen experiments and directions
+
+Initial minigrid studies
+
+Point to appendix for space using \cref{app:minigrid}.
+
+\subsection{Decided direction}
+
+State how minigrid ==> pope ==> ray interfernce, and then theory of interference.
+
+Include toy experiment for 8 MDPs
+
+(1.5 pages)
+
+\section{Progress and Technical Work So Far [13 points]}
+% Describe your technical progress to date.
+% \begin{itemize}
+%     \item What models, algorithms, or systems have you implemented?
+%     \item What preliminary experiments have you run? Include early results, plots, or tables.
+%     \item Highlight key insights, unexpected results, or implementation challenges.
+% \end{itemize}
+
+% ===================== Arnav: GRPO study, seeds 0 and 1 =====================
+% Figures: figures/fig_ab.png and figures/fig_cd.png, made by results/analysis/plot_report_figs.py from the round-128 runs.
+
+\subsection{LLM study: hard problems trained next to companion problems}
+
+\textbf{Setup.} To test whether ray interference~\cite{schaul2019ray} slows RL on hard math problems when the batches also contain easier \emph{companion} problems, we train Qwen3-1.7B~\cite{yang2025qwen3} (non-thinking mode) with GRPO~\cite{shao2024deepseekmath} for 128 rounds, with seeds 0 and 1. Each round samples 16 attempts for each of 4 hard problems and 4 companions, then takes 4 AdamW steps, each on one hard and one companion group. The hard problems (32 for training, 32 held out) are Omni-MATH~\cite{gao2024omnimath} problems that the base model solves only 2--4 times in 128 attempts; it solves the companions 30--70\% of the time (details in Section~3). We compare \textbf{Hard only}; \textbf{+ Related}, easy problems that each isolate one key step of a training hard problem and share its optimizer step; and \textbf{+ Unrelated}, Reasoning Gym~\cite{stojanovski2025reasoninggym} word puzzles with short answers (about 250 tokens, against 2,000 for math). At every step we log the companion and hard gradients, $g_c$ and $g_h$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_ab.png}
+    \caption{\textbf{Takeaways A and B.} (a) Held-out pass@1 (95\% bootstrap intervals over 32 problems; round 0 is the base model). (b) Held-out pass@k at round 128; dotted: base model. (c) Hard success in training (8-round mean); shading: + Unrelated stall. (d) Companion share of the squared gradient norm, $|g_c|^2/(|g_c|^2+|g_h|^2)$.}
+    \label{fig:ab}
+\end{figure}
+
+\subsubsection*{A. Related companions help on new hard problems}
+
++ Related gives the best held-out pass@1 in both seeds (\cref{fig:ab}a): 12.9\% and 13.7\% at round 128, against 2.5\% and 6.2\% for Hard only (significant in both seeds by a paired bootstrap). It also solves more distinct problems: 62.5\% of held-out problems at least once in 16 attempts, against 34--38\% for Hard only (\cref{fig:ab}b). The training-set gap is not significant, so the gain is mainly transfer.
+
+We see two likely reasons. First, the companions give a dense signal. A GRPO group produces a gradient only when it has both right and wrong answers; in the first 32 rounds this holds for over 90\% of related groups but only 41--52\% of hard groups, so the model gets steady reward on the steps that olympiad solutions are built from. Second, Hard only can improve by fitting its 32 problems: in seed 0, its training pass@1 doubles after round 32 while its held-out pass@1 falls from 5.7\% to 2.5\%. Rewarding reusable steps instead of whole solutions steers the model toward skills that carry over.
+
+\begin{AIbox}{Takeaway A}
+Related companions help the model solve new hard problems, not just the training ones, because steady reward on reusable steps carries over to problems it has never seen.
+\end{AIbox}
+
+\subsubsection*{B. Unrelated companions slow hard learning by taking over the update}
+
++ Unrelated learns the hard problems later in both seeds (\cref{fig:ab}c). Its hard success reaches 10\% at rounds 75 and 48, against 34--37 for the other setups (training pass@1 is significantly lower at rounds 32 and 64). Only seed 0 shows a real plateau (shaded): the companions are solved 80\% of the time from round 41, while hard success stays below 5\% until round 55. Our pre-registered rule needs a significant drop \emph{and} a stall in both seeds, so it does not call this ray interference.
+
+The two tasks compete for the \emph{size} of each update, not its direction (see C). Our loss averages each attempt over its own tokens, so a token of a short word answer weighs about eight times as much as a math token, and the unrelated gradients are about four times larger than the related ones. They dominate the squared gradient norm (\cref{fig:ab}d) and push 70--77\% of steps over the clipping threshold. Clipping and Adam's per-weight scaling then shrink the hard part of the update to a third of its size in Hard only. Smaller hard updates mean fewer successes and so fewer hard groups with a learning signal: the self-reinforcing loop behind ray-interference plateaus. The loop ends when the easy task saturates. At 93--95\% success, only about a third of the word-puzzle groups still produce a gradient, the companion share falls from about 95\% to 46\%, and the hard problems get the update back.
+
+\begin{AIbox}{Takeaway B}
+Unrelated companions slow hard learning through the size of their gradients, not their direction: they take over each update until the easy task is solved.
+\end{AIbox}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_cd.png}
+    \caption{\textbf{Takeaways C and D.} (a) Cosine between companion and hard gradients per step, 16-round mean. (b) Held-out attempts that are correct within the token budget at round 128; dotted: base model.}
+    \label{fig:cd}
+\end{figure}
+
+\subsubsection*{C. Related gradients align with the hard problem as training goes on}
+
+Unrelated companions stay orthogonal to the hard problems for the whole run (\cref{fig:cd}a): in every phase of training, the mean of $\cos(g_c, g_h)$ is within $\pm0.007$. This is expected for tasks that share no content, so the slowdown in B does not come from opposing gradients. Related companions are steps of the hard problem they train with, so we expected positive alignment. It starts slightly negative, though not significantly (first 16 rounds: $-0.006$, 95\% CI $[-0.015, +0.002]$) and ends clearly positive in each seed (last 32 rounds: $+0.028$, $[+0.015, +0.041]$). We think that early on, when a hard problem is solved at most once in 16 tries, the hard gradient reinforces whatever that lucky attempt did, which need not use the companion's step. Once the model solves the problem often, its correct solutions share a method that contains the step, so the step helps both.
+
+\begin{AIbox}{Takeaway C}
+Gradients from unrelated companions stay orthogonal to the hard problems, while related ones start out neutral and come to point the same way as the model learns.
+\end{AIbox}
+
+\subsubsection*{D. Related companions make long reasoning pay off}
+
+With a 2k-token budget, all setups solve 1--3\% of held-out attempts, but + Related gains the most from every extra budget step, in both seeds (\cref{fig:cd}b). Hard only also writes long answers, but more of them hit the 8k cap unfinished (29\% against 21\%). Our explanation: hard problems need long chains of steps, and one wrong step ruins the answer. If each step is right with probability $q$, an $n$-step chain is right with probability $q^n$, so a small gain in step reliability, which the companions train, becomes a large gain.
+
+\begin{AIbox}{Takeaway D}
++ Related turns a bigger token budget into much higher accuracy, while extra tokens help the weaker models far less, since long reasoning only pays off when each step is reliable.
+\end{AIbox}
+
+% ===================== end of Arnav's part =====================
+
+Vineeth ==> Small scale experiments and what they indicated. Maybe 1-2 paras, and point to appendix. (under 0.5 page).
+
+
+\section{Datasets, Environments, and Resources [2 points]}
+
+\textbf{Datasets.} All of our problems have a single answer that we can check automatically.
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+    \item \textbf{Hard problems:} 32 training and 32 held-out problems from Omni-MATH~\cite{gao2024omnimath}. We went through 1,310 problems (difficulty 4 and up, numeric answers), sampled 128 base-model attempts on each, and only kept the ones it solved 2--4 times, so hard but not hopeless. We also dropped problems where too many attempts ran past the token limit, which left 86 to pick from.
+    \item \textbf{Related companions:} 62 easy problems that each pull out one key step from the solution of a training hard problem, with a different final answer so they don't leak it.
+    \item \textbf{Unrelated companions:} 64 word puzzles from Reasoning Gym~\cite{stojanovski2025reasoninggym}: sorting words, unscrambling letters and spelling words backward.
+    \item \textbf{MATH-500 check:} 100 MATH-500~\cite{lightman2023verify} problems, to make sure general math ability doesn't get worse.
+\end{itemize}
+For both companion sets we only kept problems the base model solves 30--70\% of the time (5--11 out of 16 attempts), so they give a learning signal right from the start.
+
+\textbf{Environment.} The model is asked to show its work and put its final answer in a box, which is the only part we grade. It gets a reward of 1 only if that answer is correct and the response finishes within 8,192 tokens; we grade math with Math-Verify and the word puzzles with Reasoning Gym's own checker. We sample with vLLM~\cite{kwon2023vllm} and train with PyTorch and Hugging Face Transformers.
+
+\textbf{Compute.} Every run trains on a single NVIDIA L40S (48 GB). The six runs in Section~2 took roughly 75 GPU-hours in total, including evaluations: about 34 hours for seed 0 and 41 for seed 1, with individual runs taking 7--17 hours. The first two weeks of the project went into building similar data-processing and evaluation pipelines for our earlier direction (Section~1).
+
+\section{Updated Plan and Next Steps [5 points]}
+Summarize your plan for the remainder of the semester.
+\begin{itemize}
+    \item What remains to be done (e.g., final experiments, analysis, writing)?
+    \item What are your next milestones and expected timeline?
+    \item Identify potential risks or blockers and mitigation strategies.
+\end{itemize}
+
+Vineeth
+
+\section{Team Contributions}
+List major responsibilities of each member (implementation, experiments, writing, etc.),
+and describe any changes in team organization or workload balance.
+
+Arnav ==> write!!!!!
+
+\section{Reflection and Feedback}
+Discuss what you have learned so far, what challenges remain,
+and what feedback or support you would like from the course staff (e.g., technical feedback, compute, additional readings).
+
+Vineeth
+
+\cite{havrilla2024glore}
+
+
+\bibliography{main}
+
+\clearpage
+\appendix
+\onecolumn
+
+\section{Minigrid experiments (Iteration \#2 of project)}
+\label{app:minigrid}
+\input{appendix/minigrid}
+
+\end{document}

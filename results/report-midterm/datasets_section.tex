@@ -1,0 +1,12 @@
+\textbf{Datasets.} All of our problems have a single answer that we can check automatically.
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+    \item \textbf{Hard problems:} 32 training and 32 held-out problems from Omni-MATH~\cite{gao2024omnimath}. We went through 1,310 problems (difficulty 4 and up, numeric answers), sampled 128 base-model attempts on each, and only kept the ones it solved 2--4 times, so hard but not hopeless. We also dropped problems where too many attempts ran past the token limit, which left 86 to pick from.
+    \item \textbf{Related companions:} 62 easy problems that each pull out one key step from the solution of a training hard problem, with a different final answer so they don't leak it.
+    \item \textbf{Unrelated companions:} 64 word puzzles from Reasoning Gym~\cite{stojanovski2025reasoninggym}: sorting words, unscrambling letters and spelling words backward.
+    \item \textbf{MATH-500 check:} 100 MATH-500~\cite{lightman2023verify} problems, to make sure general math ability doesn't get worse.
+\end{itemize}
+For both companion sets we only kept problems the base model solves 30--70\% of the time (5--11 out of 16 attempts), so they give a learning signal right from the start.
+
+\textbf{Environment.} The model is asked to show its work and put its final answer in a box, which is the only part we grade. It gets a reward of 1 only if that answer is correct and the response finishes within 8,192 tokens; we grade math with Math-Verify and the word puzzles with Reasoning Gym's own checker. We sample with vLLM~\cite{kwon2023vllm} and train with PyTorch and Hugging Face Transformers.
+
+\textbf{Compute.} Every run trains on a single NVIDIA L40S (48 GB). The six runs in Section~2 took roughly 75 GPU-hours in total, including evaluations: about 34 hours for seed 0 and 41 for seed 1, with individual runs taking 7--17 hours. The first two weeks of the project went into building similar data-processing and evaluation pipelines for our earlier direction (Section~1).

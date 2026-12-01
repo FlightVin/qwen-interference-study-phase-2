@@ -1,0 +1,1922 @@
+{
+ "run": "conflicting-s0",
+ "setup": "conflicting",
+ "seed": 0,
+ "rounds": 60,
+ "eval_rounds": [
+  30,
+  60
+ ],
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "lr": 2e-06,
+ "clip": 0.2,
+ "attempts": 16,
+ "loss_divisor": 64,
+ "max_tokens": 8192,
+ "host": "babel-q9-32",
+ "slurm_job": "11175887",
+ "gpu": "NVIDIA L40S",
+ "schedule": [
+  {
+   "round": 1,
+   "hard": [
+    "omni-2140",
+    "omni-1735",
+    "omni-1362",
+    "omni-1877"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2140-3",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1735-12",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1362-4",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "hard": [
+    "omni-1299",
+    "omni-0912",
+    "omni-1391",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0793-7",
+     "pair_hard_id": "omni-1391",
+     "unpaired": true
+    },
+    {
+     "id": "con-omni-0528-10",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "hard": [
+    "omni-0962",
+    "omni-2215",
+    "omni-1728",
+    "omni-3926"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0962-1",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2215-11",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1728-2",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3926-12",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "hard": [
+    "omni-1488",
+    "omni-1315",
+    "omni-0166",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1488-1",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1315-3",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0166-1",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2543-1",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "hard": [
+    "omni-2546",
+    "omni-0793",
+    "omni-2207",
+    "omni-0757"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2546-10",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0793-5",
+     "pair_hard_id": "omni-0793",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2207-5",
+     "pair_hard_id": "omni-2207",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0757-5",
+     "pair_hard_id": "omni-0757",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "hard": [
+    "omni-3709",
+    "omni-2430",
+    "omni-1814",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-3709-1",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2430-2",
+     "pair_hard_id": "omni-2430",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1814-14",
+     "pair_hard_id": "omni-1814",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2082-3",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "hard": [
+    "omni-1689",
+    "omni-0596",
+    "omni-1900",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1689-8",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0596-7",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1900-14",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2600-6",
+     "pair_hard_id": "omni-2600",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "hard": [
+    "omni-1346",
+    "omni-1590",
+    "omni-2584",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1346-5",
+     "pair_hard_id": "omni-1346",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1590-3",
+     "pair_hard_id": "omni-1590",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2584-10",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0848-11",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "hard": [
+    "omni-0912",
+    "omni-1315",
+    "omni-0962",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1315-8",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0962-3",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1728-6",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 10,
+   "hard": [
+    "omni-1488",
+    "omni-2543",
+    "omni-2140",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1488-2",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2543-2",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2140-8",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1362-5",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 11,
+   "hard": [
+    "omni-2546",
+    "omni-0793",
+    "omni-2600",
+    "omni-1735"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2546-6",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0793-7",
+     "pair_hard_id": "omni-0793",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2600-9",
+     "pair_hard_id": "omni-2600",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1735-7",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 12,
+   "hard": [
+    "omni-3709",
+    "omni-1590",
+    "omni-3926",
+    "omni-1900"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-3709-7",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1590-6",
+     "pair_hard_id": "omni-1590",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3926-13",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1900-16",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 13,
+   "hard": [
+    "omni-1689",
+    "omni-2082",
+    "omni-2430",
+    "omni-1814"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1689-9",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2082-4",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2430-4",
+     "pair_hard_id": "omni-2430",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1814-7",
+     "pair_hard_id": "omni-1814",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 14,
+   "hard": [
+    "omni-0757",
+    "omni-1299",
+    "omni-1391",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0757-8",
+     "pair_hard_id": "omni-0757",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0757-5",
+     "pair_hard_id": "omni-1391",
+     "unpaired": true
+    },
+    {
+     "id": "con-omni-0848-13",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 15,
+   "hard": [
+    "omni-1346",
+    "omni-0528",
+    "omni-1877",
+    "omni-2584"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1346-8",
+     "pair_hard_id": "omni-1346",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0528-8",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2584-7",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 16,
+   "hard": [
+    "omni-2215",
+    "omni-2207",
+    "omni-0166",
+    "omni-0596"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2215-2",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2207-6",
+     "pair_hard_id": "omni-2207",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0166-4",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0596-8",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 17,
+   "hard": [
+    "omni-0848",
+    "omni-1315",
+    "omni-1877",
+    "omni-1590"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0848-11",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1315-3",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1590-3",
+     "pair_hard_id": "omni-1590",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 18,
+   "hard": [
+    "omni-3709",
+    "omni-2584",
+    "omni-1814",
+    "omni-2140"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-3709-1",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2584-10",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1814-14",
+     "pair_hard_id": "omni-1814",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2140-3",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 19,
+   "hard": [
+    "omni-1728",
+    "omni-0596",
+    "omni-1391",
+    "omni-0962"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1728-2",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0596-7",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1488-1",
+     "pair_hard_id": "omni-1391",
+     "unpaired": true
+    },
+    {
+     "id": "con-omni-0962-1",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 20,
+   "hard": [
+    "omni-2082",
+    "omni-0166",
+    "omni-1900",
+    "omni-2207"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2082-3",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0166-1",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1900-14",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2207-5",
+     "pair_hard_id": "omni-2207",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 21,
+   "hard": [
+    "omni-0528",
+    "omni-2543",
+    "omni-0912",
+    "omni-3926"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0528-10",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2543-1",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3926-12",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 22,
+   "hard": [
+    "omni-0757",
+    "omni-1689",
+    "omni-1488",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0757-5",
+     "pair_hard_id": "omni-0757",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1689-8",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1488-1",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 23,
+   "hard": [
+    "omni-1735",
+    "omni-2600",
+    "omni-2215",
+    "omni-2430"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1735-12",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2600-6",
+     "pair_hard_id": "omni-2600",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2215-11",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2430-2",
+     "pair_hard_id": "omni-2430",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 24,
+   "hard": [
+    "omni-2546",
+    "omni-0793",
+    "omni-1362",
+    "omni-1346"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2546-10",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0793-5",
+     "pair_hard_id": "omni-0793",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1362-4",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1346-5",
+     "pair_hard_id": "omni-1346",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 25,
+   "hard": [
+    "omni-1346",
+    "omni-2543",
+    "omni-0528",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1346-8",
+     "pair_hard_id": "omni-1346",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2543-2",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0528-8",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1488-2",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 26,
+   "hard": [
+    "omni-1877",
+    "omni-1900",
+    "omni-2430",
+    "omni-0166"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1900-16",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2430-4",
+     "pair_hard_id": "omni-2430",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0166-4",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 27,
+   "hard": [
+    "omni-1362",
+    "omni-2140",
+    "omni-1590",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1362-5",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2140-8",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1590-6",
+     "pair_hard_id": "omni-1590",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1728-6",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 28,
+   "hard": [
+    "omni-3709",
+    "omni-1814",
+    "omni-0848",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-3709-7",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1814-7",
+     "pair_hard_id": "omni-1814",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0848-13",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 29,
+   "hard": [
+    "omni-3926",
+    "omni-2082",
+    "omni-0596",
+    "omni-1735"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-3926-13",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2082-4",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0596-8",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1735-7",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 30,
+   "hard": [
+    "omni-2546",
+    "omni-0757",
+    "omni-1391",
+    "omni-0962"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2546-6",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0757-8",
+     "pair_hard_id": "omni-0757",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0848-13",
+     "pair_hard_id": "omni-1391",
+     "unpaired": true
+    },
+    {
+     "id": "con-omni-0962-3",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 31,
+   "hard": [
+    "omni-2584",
+    "omni-0912",
+    "omni-2215",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2584-7",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2215-2",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1689-9",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 32,
+   "hard": [
+    "omni-2600",
+    "omni-2207",
+    "omni-1315",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2600-9",
+     "pair_hard_id": "omni-2600",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2207-6",
+     "pair_hard_id": "omni-2207",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1315-8",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0793-7",
+     "pair_hard_id": "omni-0793",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 33,
+   "hard": [
+    "omni-1488",
+    "omni-3709",
+    "omni-1299",
+    "omni-2430"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1488-1",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3709-1",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2430-2",
+     "pair_hard_id": "omni-2430",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 34,
+   "hard": [
+    "omni-1346",
+    "omni-1735",
+    "omni-0793",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1346-5",
+     "pair_hard_id": "omni-1346",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1735-12",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0793-5",
+     "pair_hard_id": "omni-0793",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2215-11",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 35,
+   "hard": [
+    "omni-0912",
+    "omni-0596",
+    "omni-2140",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0596-7",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2140-3",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1689-8",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 36,
+   "hard": [
+    "omni-2543",
+    "omni-1900",
+    "omni-2546",
+    "omni-1391"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2543-1",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1900-14",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2546-10",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-1391",
+     "unpaired": true
+    }
+   ]
+  },
+  {
+   "round": 37,
+   "hard": [
+    "omni-1362",
+    "omni-3926",
+    "omni-1814",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1362-4",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3926-12",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1814-14",
+     "pair_hard_id": "omni-1814",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1315-3",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 38,
+   "hard": [
+    "omni-0166",
+    "omni-2584",
+    "omni-1877",
+    "omni-1590"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0166-1",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2584-10",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1590-3",
+     "pair_hard_id": "omni-1590",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 39,
+   "hard": [
+    "omni-0962",
+    "omni-2082",
+    "omni-0757",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0962-1",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2082-3",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0757-5",
+     "pair_hard_id": "omni-0757",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0848-11",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 40,
+   "hard": [
+    "omni-0528",
+    "omni-1728",
+    "omni-2207",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0528-10",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1728-2",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2207-5",
+     "pair_hard_id": "omni-2207",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2600-6",
+     "pair_hard_id": "omni-2600",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 41,
+   "hard": [
+    "omni-0793",
+    "omni-2140",
+    "omni-3926",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0793-7",
+     "pair_hard_id": "omni-0793",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2140-8",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3926-13",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2546-6",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 42,
+   "hard": [
+    "omni-1391",
+    "omni-2207",
+    "omni-0848",
+    "omni-1346"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-3709-1",
+     "pair_hard_id": "omni-1391",
+     "unpaired": true
+    },
+    {
+     "id": "con-omni-2207-6",
+     "pair_hard_id": "omni-2207",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0848-13",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1346-8",
+     "pair_hard_id": "omni-1346",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 43,
+   "hard": [
+    "omni-1315",
+    "omni-2543",
+    "omni-2600",
+    "omni-2584"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1315-8",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2543-2",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2600-9",
+     "pair_hard_id": "omni-2600",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2584-7",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 44,
+   "hard": [
+    "omni-1728",
+    "omni-1689",
+    "omni-0962",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1728-6",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1689-9",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0962-3",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1362-5",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 45,
+   "hard": [
+    "omni-1735",
+    "omni-2430",
+    "omni-1814",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1735-7",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2430-4",
+     "pair_hard_id": "omni-2430",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1814-7",
+     "pair_hard_id": "omni-1814",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2082-4",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 46,
+   "hard": [
+    "omni-1900",
+    "omni-1590",
+    "omni-1877",
+    "omni-3709"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1900-16",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1590-6",
+     "pair_hard_id": "omni-1590",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3709-7",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 47,
+   "hard": [
+    "omni-0528",
+    "omni-0757",
+    "omni-0166",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0528-8",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0757-8",
+     "pair_hard_id": "omni-0757",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0166-4",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 48,
+   "hard": [
+    "omni-0912",
+    "omni-0596",
+    "omni-1488",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0596-8",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1488-2",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2215-2",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 49,
+   "hard": [
+    "omni-0757",
+    "omni-1735",
+    "omni-1814",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0757-5",
+     "pair_hard_id": "omni-0757",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1735-12",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1814-14",
+     "pair_hard_id": "omni-1814",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2600-6",
+     "pair_hard_id": "omni-2600",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 50,
+   "hard": [
+    "omni-2546",
+    "omni-2430",
+    "omni-1689",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2546-10",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2430-2",
+     "pair_hard_id": "omni-2430",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1689-8",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0793-5",
+     "pair_hard_id": "omni-0793",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 51,
+   "hard": [
+    "omni-1877",
+    "omni-0848",
+    "omni-2584",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0848-11",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2584-10",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2543-1",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 52,
+   "hard": [
+    "omni-0962",
+    "omni-1728",
+    "omni-3709",
+    "omni-1900"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0962-1",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1728-2",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3709-1",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1900-14",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 53,
+   "hard": [
+    "omni-3926",
+    "omni-0528",
+    "omni-0166",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-3926-12",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0528-10",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0166-1",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1488-1",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 54,
+   "hard": [
+    "omni-1299",
+    "omni-1362",
+    "omni-1315",
+    "omni-1391"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1362-4",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1315-3",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1735-7",
+     "pair_hard_id": "omni-1391",
+     "unpaired": true
+    }
+   ]
+  },
+  {
+   "round": 55,
+   "hard": [
+    "omni-0596",
+    "omni-0912",
+    "omni-1346",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0596-7",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1346-5",
+     "pair_hard_id": "omni-1346",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2082-3",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 56,
+   "hard": [
+    "omni-1590",
+    "omni-2140",
+    "omni-2207",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1590-3",
+     "pair_hard_id": "omni-1590",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2140-3",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2207-5",
+     "pair_hard_id": "omni-2207",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2215-11",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 57,
+   "hard": [
+    "omni-0962",
+    "omni-0848",
+    "omni-3926",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0962-3",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0848-13",
+     "pair_hard_id": "omni-0848",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3926-13",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0528-8",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 58,
+   "hard": [
+    "omni-1877",
+    "omni-2584",
+    "omni-0596",
+    "omni-1735"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-1877-13",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2584-7",
+     "pair_hard_id": "omni-2584",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-0596-8",
+     "pair_hard_id": "omni-0596",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1735-7",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 59,
+   "hard": [
+    "omni-2082",
+    "omni-2546",
+    "omni-1315",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-2082-4",
+     "pair_hard_id": "omni-2082",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-2546-6",
+     "pair_hard_id": "omni-2546",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1315-8",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1299-3",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 60,
+   "hard": [
+    "omni-0912",
+    "omni-1900",
+    "omni-1689",
+    "omni-3709"
+   ],
+   "companions": [
+    {
+     "id": "con-omni-0912-11",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1900-16",
+     "pair_hard_id": "omni-1900",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-1689-9",
+     "pair_hard_id": "omni-1689",
+     "unpaired": false
+    },
+    {
+     "id": "con-omni-3709-7",
+     "pair_hard_id": "omni-3709",
+     "unpaired": false
+    }
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "round": 1,
+   "time": 1794853379.0871212
+  }
+ ],
+ "likelihood_r0": {
+  "omni-0793": -0.1498788371682167,
+  "omni-1735": -0.28407377004623413,
+  "omni-1814": -0.1415126472711563,
+  "omni-2140": -0.315218985080719,
+  "omni-2430": -0.29733698070049286,
+  "omni-0962": -0.29625254124403,
+  "omni-0528": -0.5297179222106934,
+  "omni-0596": -0.28661587089300156,
+  "omni-1877": -0.5302710980176926,
+  "omni-0757": -0.3634430468082428,
+  "omni-1299": -0.607114851474762,
+  "omni-0848": -0.2720739096403122,
+  "omni-1590": -0.21021659672260284,
+  "omni-0912": -0.19469569623470306,
+  "omni-1315": -0.2747412845492363,
+  "omni-2082": -0.175407774746418,
+  "omni-2543": -0.38008105754852295,
+  "omni-2584": -0.2384047582745552,
+  "omni-2215": -0.06783302128314972,
+  "omni-2546": -0.2648114711046219,
+  "omni-1362": -0.22621098905801773,
+  "omni-2207": -0.26669350266456604,
+  "omni-1689": -0.3288184106349945,
+  "omni-2600": -0.4919383078813553,
+  "omni-1346": -0.6723565757274628,
+  "omni-1728": -0.08091797307133675,
+  "omni-1900": -0.16970525681972504,
+  "omni-3709": -0.47542664408683777,
+  "omni-1391": -0.2060893252491951,
+  "omni-0166": -0.4823029041290283,
+  "omni-1488": -0.4830458015203476,
+  "omni-3926": -0.35677020251750946
+ }
+}

@@ -1,0 +1,58 @@
+% ===================== Arnav: GRPO study, seeds 0 and 1 =====================
+% Figures: figures/fig_ab.png and figures/fig_cd.png, made by results/analysis/plot_report_figs.py from the round-128 runs.
+
+\subsection{LLM study: hard problems trained next to companion problems}
+
+\textbf{Setup.} To test whether ray interference~\cite{schaul2019ray} slows RL on hard math problems when the batches also contain easier \emph{companion} problems, we train Qwen3-1.7B~\cite{yang2025qwen3} (non-thinking mode) with GRPO~\cite{shao2024deepseekmath} for 128 rounds, with seeds 0 and 1. Each round samples 16 attempts for each of 4 hard problems and 4 companions, then takes 4 AdamW steps, each on one hard and one companion group. The hard problems (32 for training, 32 held out) are Omni-MATH~\cite{gao2024omnimath} problems that the base model solves only 2--4 times in 128 attempts; it solves the companions 30--70\% of the time (details in Section~3). We compare \textbf{Hard only}; \textbf{+ Related}, easy problems that each isolate one key step of a training hard problem and share its optimizer step; and \textbf{+ Unrelated}, Reasoning Gym~\cite{stojanovski2025reasoninggym} word puzzles with short answers (about 250 tokens, against 2,000 for math). At every step we log the companion and hard gradients, $g_c$ and $g_h$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_ab.png}
+    \caption{\textbf{Takeaways A and B.} (a) Held-out pass@1 (95\% bootstrap intervals over 32 problems; round 0 is the base model). (b) Held-out pass@k at round 128; dotted: base model. (c) Hard success in training (8-round mean); shading: + Unrelated stall. (d) Companion share of the squared gradient norm, $|g_c|^2/(|g_c|^2+|g_h|^2)$.}
+    \label{fig:ab}
+\end{figure}
+
+\subsubsection*{A. Related companions help on new hard problems}
+
++ Related gives the best held-out pass@1 in both seeds (\cref{fig:ab}a): 12.9\% and 13.7\% at round 128, against 2.5\% and 6.2\% for Hard only (significant in both seeds by a paired bootstrap). It also solves more distinct problems: 62.5\% of held-out problems at least once in 16 attempts, against 34--38\% for Hard only (\cref{fig:ab}b). The training-set gap is not significant, so the gain is mainly transfer.
+
+We see two likely reasons. First, the companions give a dense signal. A GRPO group produces a gradient only when it has both right and wrong answers; in the first 32 rounds this holds for over 90\% of related groups but only 41--52\% of hard groups, so the model gets steady reward on the steps that olympiad solutions are built from. Second, Hard only can improve by fitting its 32 problems: in seed 0, its training pass@1 doubles after round 32 while its held-out pass@1 falls from 5.7\% to 2.5\%. Rewarding reusable steps instead of whole solutions steers the model toward skills that carry over.
+
+\begin{AIbox}{Takeaway A}
+Related companions help the model solve new hard problems, not just the training ones, because steady reward on reusable steps carries over to problems it has never seen.
+\end{AIbox}
+
+\subsubsection*{B. Unrelated companions slow hard learning by taking over the update}
+
++ Unrelated learns the hard problems later in both seeds (\cref{fig:ab}c). Its hard success reaches 10\% at rounds 75 and 48, against 34--37 for the other setups (training pass@1 is significantly lower at rounds 32 and 64). Only seed 0 shows a real plateau (shaded): the companions are solved 80\% of the time from round 41, while hard success stays below 5\% until round 55. Our pre-registered rule needs a significant drop \emph{and} a stall in both seeds, so it does not call this ray interference.
+
+The two tasks compete for the \emph{size} of each update, not its direction (see C). Our loss averages each attempt over its own tokens, so a token of a short word answer weighs about eight times as much as a math token, and the unrelated gradients are about four times larger than the related ones. They dominate the squared gradient norm (\cref{fig:ab}d) and push 70--77\% of steps over the clipping threshold. Clipping and Adam's per-weight scaling then shrink the hard part of the update to a third of its size in Hard only. Smaller hard updates mean fewer successes and so fewer hard groups with a learning signal: the self-reinforcing loop behind ray-interference plateaus. The loop ends when the easy task saturates. At 93--95\% success, only about a third of the word-puzzle groups still produce a gradient, the companion share falls from about 95\% to 46\%, and the hard problems get the update back.
+
+\begin{AIbox}{Takeaway B}
+Unrelated companions slow hard learning through the size of their gradients, not their direction: they take over each update until the easy task is solved.
+\end{AIbox}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_cd.png}
+    \caption{\textbf{Takeaways C and D.} (a) Cosine between companion and hard gradients per step, 16-round mean. (b) Held-out attempts that are correct within the token budget at round 128; dotted: base model.}
+    \label{fig:cd}
+\end{figure}
+
+\subsubsection*{C. Related gradients align with the hard problem as training goes on}
+
+Unrelated companions stay orthogonal to the hard problems for the whole run (\cref{fig:cd}a): in every phase of training, the mean of $\cos(g_c, g_h)$ is within $\pm0.007$. This is expected for tasks that share no content, so the slowdown in B does not come from opposing gradients. Related companions are steps of the hard problem they train with, so we expected positive alignment. It starts slightly negative, though not significantly (first 16 rounds: $-0.006$, 95\% CI $[-0.015, +0.002]$) and ends clearly positive in each seed (last 32 rounds: $+0.028$, $[+0.015, +0.041]$). We think that early on, when a hard problem is solved at most once in 16 tries, the hard gradient reinforces whatever that lucky attempt did, which need not use the companion's step. Once the model solves the problem often, its correct solutions share a method that contains the step, so the step helps both.
+
+\begin{AIbox}{Takeaway C}
+Gradients from unrelated companions stay orthogonal to the hard problems, while related ones start out neutral and come to point the same way as the model learns.
+\end{AIbox}
+
+\subsubsection*{D. Related companions make long reasoning pay off}
+
+With a 2k-token budget, all setups solve 1--3\% of held-out attempts, but + Related gains the most from every extra budget step, in both seeds (\cref{fig:cd}b). Hard only also writes long answers, but more of them hit the 8k cap unfinished (29\% against 21\%). Our explanation: hard problems need long chains of steps, and one wrong step ruins the answer. If each step is right with probability $q$, an $n$-step chain is right with probability $q^n$, so a small gain in step reliability, which the companions train, becomes a large gain.
+
+\begin{AIbox}{Takeaway D}
++ Related turns a bigger token budget into much higher accuracy, while extra tokens help the weaker models far less, since long reasoning only pays off when each step is reliable.
+\end{AIbox}
+
+% ===================== end of Arnav's part =====================

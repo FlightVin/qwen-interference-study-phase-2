@@ -1,0 +1,270 @@
+{
+ "groups": {
+  "word_sorting L1 {\"min_words\": 4, \"max_words\": 6}": {
+   "n": 120,
+   "c_of_16": {
+    "0": 68,
+    "1": 19,
+    "2": 14,
+    "3": 4,
+    "4": 6,
+    "5": 3,
+    "6": 3,
+    "8": 1,
+    "10": 2
+   }
+  },
+  "word_sorting L2 {\"min_words\": 8, \"max_words\": 10}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 40
+   }
+  },
+  "word_sorting L3 {\"min_words\": 12, \"max_words\": 15}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 40
+   }
+  },
+  "letter_jumble L1 {\"min_words\": 3, \"max_words\": 5}": {
+   "n": 120,
+   "c_of_16": {
+    "0": 114,
+    "1": 5,
+    "2": 1
+   }
+  },
+  "letter_jumble L2 {\"min_words\": 6, \"max_words\": 9}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 40
+   }
+  },
+  "letter_jumble L3 {\"min_words\": 10, \"max_words\": 14}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 40
+   }
+  },
+  "spell_backward L1 {\"min_word_len\": 5, \"max_word_len\": 7}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 3,
+    "1": 4,
+    "2": 7,
+    "3": 7,
+    "4": 2,
+    "5": 5,
+    "6": 4,
+    "7": 4,
+    "8": 1,
+    "9": 1,
+    "11": 1,
+    "14": 1
+   }
+  },
+  "spell_backward L2 {\"min_word_len\": 8, \"max_word_len\": 10}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 19,
+    "1": 10,
+    "2": 4,
+    "3": 1,
+    "4": 3,
+    "5": 1,
+    "7": 1,
+    "8": 1
+   }
+  },
+  "word_sequence_reversal L1 {\"min_words\": 6, \"max_words\": 9}": {
+   "n": 120,
+   "c_of_16": {
+    "0": 113,
+    "1": 5,
+    "2": 2
+   }
+  },
+  "word_sequence_reversal L2 {\"min_words\": 12, \"max_words\": 16}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 40
+   }
+  },
+  "word_sequence_reversal L3 {\"min_words\": 20, \"max_words\": 28}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 40
+   }
+  }
+ },
+ "samples": {
+  "word_sorting": [
+   {
+    "id": "rg-word_sorting-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 1035,
+    "extracted": "Volunteers, casket, outside, dark",
+    "gold": "outside, dark, casket, Volunteers",
+    "question_tail": "rated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: dark, Volunteers, outside, casket\n",
+    "response_tail": "ers** → 86, 111, 108, 117, 110, 116, 101, 114, 115  \n- **casket** → 99, 97, 115, 115, 101, 116  \n- **outside** → 111, 117, 116, 115, 105, 100, 101  \n- **dark** → 100, 97, 114, 107\n\n---\n\n### Step 3: Final Answer\n\nNow, list the words in **descending order** based on their Unicode values:\n\n**Volunteers, casket, outside, dark**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{Volunteers, casket, outside, dark}\n$$"
+   },
+   {
+    "id": "rg-word_sorting-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 156,
+    "extracted": null,
+    "gold": "outside, dark, casket, Volunteers",
+    "question_tail": "rated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: dark, Volunteers, outside, casket\n",
+    "response_tail": "ark\", \"Volunteers\", \"outside\", \"casket\"]\n```\n\n---\n\n### Step 2: Sort in descending order using ASCII/Unicode ordering\n\nWe can use Python's `sorted()` function with `reverse=True`:\n\n```python\nsorted_words = sorted(words, reverse=True)\n```\n\n---\n\n### Step 3: Output the result as a comma-separated list\n\n```python\n\", \".join(sorted_words)\n```\n\n---\n\n### Final Answer:\n\n**Volunteers, casket, outside, dark**"
+   },
+   {
+    "id": "rg-word_sorting-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 333,
+    "extracted": "\\text{arranged, begun, donations, govern, reception, system}",
+    "gold": "arranged, begun, donations, govern, reception, system",
+    "question_tail": ", e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: reception, donations, begun, arranged, govern, system\n",
+    "response_tail": "103)  \n5. **reception** — starts with 'r' (ASCII 114)  \n6. **system** — starts with 's' (ASCII 115)\n\n---\n\n### Step 2: Sort in ascending order\n\nUsing the ASCII values, the order is:\n\n- **arranged** (a)  \n- **begun** (b)  \n- **donations** (d)  \n- **govern** (g)  \n- **reception** (r)  \n- **system** (s)\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{arranged, begun, donations, govern, reception, system}}\n$$"
+   },
+   {
+    "id": "rg-word_sorting-L1-s1001-001",
+    "correct": true,
+    "truncated": false,
+    "tokens": 119,
+    "extracted": "arranged,begun,donations,govern,reception,system",
+    "gold": "arranged, begun, donations, govern, reception, system",
+    "question_tail": ", e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: reception, donations, begun, arranged, govern, system\n",
+    "response_tail": " **ascending order** using **ASCII/Unicode ordering**, we compare the Unicode values of each word.\n\nGiven words:  \n**reception, donations, begun, arranged, govern, system**\n\nLet's sort them in ascending order:\n\n1. **arranged**  \n2. **begun**  \n3. **donations**  \n4. **govern**  \n5. **reception**  \n6. **system**\n\n---\n\n**Final answer:**  \n$$\n\\boxed{arranged,begun,donations,govern,reception,system}\n$$"
+   }
+  ],
+  "letter_jumble": [
+   {
+    "id": "rg-letter_jumble-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 795,
+    "extracted": "\\text{nearing}",
+    "gold": "the Mediterranean and",
+    "question_tail": "yle of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: the eedrtanMainer and\n",
+    "response_tail": "\n- **tend** (t, e, n, d)  \n- **mane** (m, a, n, e)\n\nNow, we have a full word: **\"nearing tending mane\"**\n\nThis is not a standard phrase, but the correct unscrambled word from the letters is:\n\n> **\"nearing\"**\n\nWe can check the letters in \"nearing\" again:\n\n- n, e, a, r, i, n, g\n\nThis matches the letters in the original word **\"eedrtanMainer\"**.\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{nearing}}\n$$"
+   },
+   {
+    "id": "rg-letter_jumble-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 433,
+    "extracted": "\\text{the mainer}",
+    "gold": "the Mediterranean and",
+    "question_tail": "yle of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: the eedrtanMainer and\n",
+    "response_tail": "in the given sentence.\n\n### Step 3: Try forming a valid word\nTry: **\"mainer\"** — a real word.\n\nNow, check if the full phrase can be formed from the letters in: **\"the eedrtanMainer\"**\n\nWe have:\n- **the**\n- **eedrtanMainer**\n\nTry forming: **\"the mainer\"** — \"mainer\" is a word, but \"the\" is also a word.\n\nSo the full phrase could be: **\"the mainer\"**\n\n### Final Answer:\n$$\n\\boxed{\\text{the mainer}}\n$$"
+   },
+   {
+    "id": "rg-letter_jumble-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 316,
+    "extracted": "\\text{touch no em for heap}",
+    "gold": "count on me for help",
+    "question_tail": "tyle of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ctnuo no em rof lhep\n",
+    "response_tail": "lhep**  \n   - Try \"heap\" – yes! **lhep** → **heap**\n\n---\n\n### Step 2: Reconstruct the sentence\n\nNow that we've unscrambled each word, the words are:\n\n- **touch**\n- **no**\n- **em**\n- **for**\n- **heap**\n\nNow, we need to preserve the **original order** and the **style** of the sentence.\n\nSo the sentence is:\n\n**touch no em for heap**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{touch no em for heap}}\n$$"
+   },
+   {
+    "id": "rg-letter_jumble-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 649,
+    "extracted": "\\text{unscramble no em for help}",
+    "gold": "count on me for help",
+    "question_tail": "tyle of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ctnuo no em rof lhep\n",
+    "response_tail": "h\"** – not a real word  \n     - **\"h e l p\"** – this is **\"help\"**\n\n   ✅ So: **\"lhep\"** → **\"help\"**\n\n---\n\n### Step 2: Reconstruct the sentence with unscrambled words\n\nNow we have the unscrambled words:\n\n- **unscramble**  \n- **no**  \n- **em**  \n- **for**  \n- **help**\n\nSo the sentence becomes:\n\n**\"unscramble no em for help\"**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{unscramble no em for help}}\n$$"
+   }
+  ],
+  "spell_backward": [
+   {
+    "id": "rg-spell_backward-L1-s1001-000",
+    "correct": true,
+    "truncated": false,
+    "tokens": 92,
+    "extracted": "tibah",
+    "gold": "tibah",
+    "question_tail": "Spell this word backward (example: sun -> nus): habit",
+    "response_tail": "We are asked to **spell the word \"habit\" backward**.\n\n### Step 1: Write the word normally\n**habit**\n\n### Step 2: Reverse the order of the letters\n- Letters: **h, a, b, i, t**\n\n### Step 3: Reverse the order\n- Reversed: **t, i, b, a, h**\n\n### Final Answer:\n$$\n\\boxed{tibah}\n$$"
+   },
+   {
+    "id": "rg-spell_backward-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 146,
+    "extracted": "\\text{tahibt}",
+    "gold": "tibah",
+    "question_tail": "Spell this word backward (example: sun -> nus): habit",
+    "response_tail": "pell the word \"habit\" backward**.\n\n---\n\n### Step 1: Write the word forward\n**habit**\n\n### Step 2: Reverse the order of the letters\nLet's write the letters in reverse order:\n\n**t** **i** **b** **h** **a** **t**\n\nNow reverse the order:\n\n**t** **a** **h** **i** **b** **t**\n\n---\n\n### Step 3: Read the reversed word\nThe reversed word is: **\"tahibt\"**\n\n---\n\n### ✅ Final Answer:\n$$\n\\boxed{\\text{tahibt}}\n$$"
+   },
+   {
+    "id": "rg-spell_backward-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 184,
+    "extracted": "elwnod",
+    "gold": "eilnwod",
+    "question_tail": "Spell this word backward (example: sun -> nus): downlie",
+    "response_tail": "downlie\"\n2. **Write the word backwards:**  \n   Start from the last letter and go to the first.\n\n   Letters in \"downlie\" are:  \n   **d, o, w, n, l, i, e**\n\n3. **Reverse the order:**  \n   Start with the last letter and go to the first:  \n   **e, i, l, n, w, o, d**\n\n4. **Result:**  \n   **\"e i l n w o d\"**\n\n5. **Combine the letters:**  \n   **\"elwnod\"**\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{elwnod}\n$$"
+   },
+   {
+    "id": "rg-spell_backward-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 142,
+    "extracted": "eiluod",
+    "gold": "eilnwod",
+    "question_tail": "Spell this word backward (example: sun -> nus): downlie",
+    "response_tail": "mple: sun -> nus)**\n\n---\n\n### **Step 1: Understand the task**\nWe are given a word, and we need to **spell it backward** — that is, reverse the order of its letters.\n\n---\n\n### **Step 2: Identify the word**\nThe word is: **downlie**\n\n---\n\n### **Step 3: Reverse the word**\nLet's write the word and reverse it:\n\n- **downlie**  \n- Reverse: **eiluod**\n\n---\n\n### **Step 4: Final Answer**\n$$\n\\boxed{eiluod}\n$$"
+   }
+  ],
+  "word_sequence_reversal": [
+   {
+    "id": "rg-word_sequence_reversal-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 41,
+    "extracted": "\\text{country, Mars, using, well, it}",
+    "gold": "the, country, Mars, using, well, it",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: it, well, using, Mars, country, the\n",
+    "response_tail": "The reversed list of words is: **country, Mars, using, well, it**.  \n\nFinal answer:  \n$\\boxed{\\text{country, Mars, using, well, it}}$"
+   },
+   {
+    "id": "rg-word_sequence_reversal-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 20,
+    "extracted": null,
+    "gold": "the, country, Mars, using, well, it",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: it, well, using, Mars, country, the\n",
+    "response_tail": "The reversed list of words is: **country, Mars, using, well, it**."
+   },
+   {
+    "id": "rg-word_sequence_reversal-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 38,
+    "extracted": null,
+    "gold": "Project, distribute, an, a, you, And, setting, may, be",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: be, may, setting, And, you, a, an, distribute, Project\n",
+    "response_tail": "The reversed list of words is:  \n**an, Project, distribute, a, you, may, be**  \n\nFinal answer:  \n**an Project distribute a you may be**"
+   },
+   {
+    "id": "rg-word_sequence_reversal-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 50,
+    "extracted": null,
+    "gold": "Project, distribute, an, a, you, And, setting, may, be",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: be, may, setting, And, you, a, an, distribute, Project\n",
+    "response_tail": "Reverse the list of words:  \n**a, an, distribute, Project, may, be, setting, And, you**\n\nFinal answer:  \n**a, an, distribute, Project, may, be, setting, And, you**"
+   }
+  ]
+ }
+}

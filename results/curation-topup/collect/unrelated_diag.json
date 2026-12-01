@@ -1,0 +1,301 @@
+{
+ "groups": {
+  "word_sorting L1 {\"min_words\": 3, \"max_words\": 4}": {
+   "n": 120,
+   "c_of_16": {
+    "0": 30,
+    "1": 20,
+    "2": 10,
+    "3": 11,
+    "4": 8,
+    "5": 12,
+    "6": 7,
+    "7": 7,
+    "8": 6,
+    "9": 2,
+    "10": 3,
+    "11": 1,
+    "12": 1,
+    "13": 2
+   }
+  },
+  "word_sorting L2 {\"min_words\": 4, \"max_words\": 5}": {
+   "n": 39,
+   "c_of_16": {
+    "0": 15,
+    "1": 12,
+    "2": 3,
+    "3": 2,
+    "4": 1,
+    "6": 4,
+    "8": 2
+   }
+  },
+  "letter_jumble L1 {\"min_words\": 1, \"max_words\": 2}": {
+   "n": 117,
+   "c_of_16": {
+    "0": 44,
+    "1": 12,
+    "2": 3,
+    "3": 4,
+    "4": 2,
+    "5": 6,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "11": 5,
+    "12": 4,
+    "13": 9,
+    "14": 11,
+    "15": 5,
+    "16": 3
+   }
+  },
+  "letter_jumble L2 {\"min_words\": 2, \"max_words\": 3}": {
+   "n": 39,
+   "c_of_16": {
+    "0": 25,
+    "2": 1,
+    "4": 5,
+    "6": 1,
+    "8": 2,
+    "11": 2,
+    "13": 1,
+    "14": 2
+   }
+  },
+  "spell_backward L1 {\"min_word_len\": 4, \"max_word_len\": 6}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 2,
+    "1": 1,
+    "2": 3,
+    "3": 2,
+    "4": 3,
+    "5": 2,
+    "6": 4,
+    "7": 4,
+    "8": 3,
+    "9": 1,
+    "10": 2,
+    "11": 5,
+    "12": 2,
+    "13": 3,
+    "14": 1,
+    "15": 2
+   }
+  },
+  "spell_backward L2 {\"min_word_len\": 5, \"max_word_len\": 7}": {
+   "n": 40,
+   "c_of_16": {
+    "0": 4,
+    "1": 2,
+    "2": 2,
+    "3": 5,
+    "4": 5,
+    "5": 2,
+    "6": 3,
+    "7": 3,
+    "8": 2,
+    "9": 5,
+    "10": 3,
+    "13": 2,
+    "14": 1,
+    "16": 1
+   }
+  },
+  "word_sequence_reversal L1 {\"min_words\": 3, \"max_words\": 4}": {
+   "n": 37,
+   "c_of_16": {
+    "0": 30,
+    "1": 5,
+    "2": 1,
+    "4": 1
+   }
+  },
+  "word_sequence_reversal L2 {\"min_words\": 4, \"max_words\": 6}": {
+   "n": 109,
+   "c_of_16": {
+    "0": 91,
+    "1": 4,
+    "2": 6,
+    "3": 3,
+    "5": 2,
+    "7": 1,
+    "11": 1,
+    "14": 1
+   }
+  }
+ },
+ "samples": {
+  "word_sorting": [
+   {
+    "id": "rgv2-word_sorting-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 292,
+    "extracted": null,
+    "gold": "Volunteers, dark, outside",
+    "question_tail": "omma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: dark, Volunteers, outside\n",
+    "response_tail": "'o' is 111, 'u' is 117, 't' is 116, 's' is 115, 'i' is 105, 'n' is 110, 'e' is 101)\n- **Volunteers** → Unicode value: `219` (ASCII 'v' is 118, 'o' is 111, 'l' is 108, 'u' is 117, 'n' is 110, 't' is 116, 'e' is 101, 'r' is 114, 's' is 115)\n\n### Sorting:\n\n- **dark** (100) comes first.\n- **outside** (217) comes next.\n- **Volunteers** (219) comes last.\n\n### Final Answer:\n\n**dark, outside, Volunteers**"
+   },
+   {
+    "id": "rgv2-word_sorting-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 275,
+    "extracted": "dark, outside, Volunteers",
+    "gold": "Volunteers, dark, outside",
+    "question_tail": "omma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: dark, Volunteers, outside\n",
+    "response_tail": "*d** vs **V** → `d` comes before `V` → **dark** comes first.\n\nNow compare **dark** with **outside**:\n\n- **d** vs **o** → `d` comes before `o` → **dark** still comes first.\n\nNow compare **dark** with **Volunteers**:\n\n- **d** vs **V** → `d` comes before `V` → **dark** still comes first.\n\nSo, the order is:\n\n**dark, outside, Volunteers**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{dark, outside, Volunteers}\n$$"
+   },
+   {
+    "id": "rgv2-word_sorting-L1-s1001-001",
+    "correct": true,
+    "truncated": false,
+    "tokens": 329,
+    "extracted": "\\text{govern, donations, begun, arranged}",
+    "gold": "govern, donations, begun, arranged",
+    "question_tail": "ated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: donations, begun, arranged, govern\n",
+    "response_tail": "\n- **arranged** → `a` is ASCII 97  \n- **govern** → `g` is ASCII 103\n\n---\n\n### Step 3: Sort in descending order\n\nWe compare the Unicode values:\n\n- `g` (103) is the highest  \n- `d` (100)  \n- `a` (97)  \n- `b` (98)\n\nSo, the order from **highest to lowest** is:\n\n- **govern**  \n- **donations**  \n- **begun**  \n- **arranged**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{govern, donations, begun, arranged}}\n$$"
+   },
+   {
+    "id": "rgv2-word_sorting-L1-s1001-001",
+    "correct": false,
+    "truncated": true,
+    "tokens": 8192,
+    "extracted": null,
+    "gold": "govern, donations, begun, arranged",
+    "question_tail": "ated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: donations, begun, arranged, govern\n",
+    "response_tail": ", 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111"
+   }
+  ],
+  "letter_jumble": [
+   {
+    "id": "rgv2-letter_jumble-L1-s1001-000",
+    "correct": true,
+    "truncated": false,
+    "tokens": 126,
+    "extracted": "\\text{the}",
+    "gold": "the",
+    "question_tail": ". Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: the\n",
+    "response_tail": "words that can be formed by rearranging the letters **t**, **h**, and **e**.\n\nThe word **\"the\"** is already a valid English word. There is no other meaningful English word that can be formed from the letters **t**, **h**, and **e** by rearranging them.\n\n### Conclusion:\nThe word **\"the\"** is already in the correct form and does not need to be unscrambled.\n\n### Final Answer:\n$$\n\\boxed{\\text{the}}\n$$"
+   },
+   {
+    "id": "rgv2-letter_jumble-L1-s1001-000",
+    "correct": true,
+    "truncated": false,
+    "tokens": 123,
+    "extracted": "\\text{the}",
+    "gold": "the",
+    "question_tail": ". Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: the\n",
+    "response_tail": "mble the word **\"the\"**.\n\n### Step 1: Analyze the word\nThe word **\"the\"** is a common English word, and it is already in a standard form. It is a **preposition** and is used to express possession or quantity.\n\n### Step 2: Unscramble the word\nSince \"the\" is already in the correct order and is a common, standard word, there is **no scrambling** to be done.\n\n### Final Answer:\n$$\n\\boxed{\\text{the}}\n$$"
+   },
+   {
+    "id": "rgv2-letter_jumble-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 781,
+    "extracted": "\\text{trump trap}",
+    "gold": "important part",
+    "question_tail": " the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: namipttro atpr\n",
+    "response_tail": " is a mistake (or maybe the word is **\"trump\"** and the **T** is a mistake).\n\nBut the most likely correct unscrambled word is:\n\n> **\"trump\"**\n\n---\n\n### Step 2: Unscramble \"atpr\"\n\nTry **\"trap\"** — letters: T, R, A, P — yes!\n\nSo the unscrambled word is **\"trap\"**.\n\n---\n\n### Final Answer:\n\nThe unscrambled sentence is:\n\n> **\"trump trap\"**\n\n---\n\n### Final Answer in Box:\n\n$$\n\\boxed{\\text{trump trap}}\n$$"
+   },
+   {
+    "id": "rgv2-letter_jumble-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 757,
+    "extracted": "\\text{part tarnip}",
+    "gold": "important part",
+    "question_tail": " the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: namipttro atpr\n",
+    "response_tail": "painter\"** — for the full word, we are missing **e**\n\nBut if we consider **\"tarnip\"** as a possible word (even if it's not correct), then perhaps the original words were:\n\n- **atpr** = **part**\n- **namipttro** = **tarnip**\n\nBut **\"tarnip\"** is not a standard English word.\n\nSo, perhaps the intended answer is:\n\n✅ **\"part\"** and **\"tarnip\"**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{part tarnip}}\n$$"
+   }
+  ],
+  "spell_backward": [
+   {
+    "id": "rgv2-spell_backward-L1-s1001-000",
+    "correct": true,
+    "truncated": false,
+    "tokens": 112,
+    "extracted": "ekas",
+    "gold": "ekas",
+    "question_tail": "Spell this word backward (example: sun -> nus): sake",
+    "response_tail": "Let's solve the problem step by step.\n\nWe are given the word **\"sake\"** and asked to **spell it backward**.\n\n### Step 1: Understand the task\nThe task is to reverse the order of the letters in the word.\n\n### Step 2: Reverse the word\nThe word is: **s a k e**\n\nReversing the order of the letters gives:\n\n**e k a s**\n\n### Step 3: Final answer\nThe word spelled backward is:  \n$$\n\\boxed{ekas}\n$$"
+   },
+   {
+    "id": "rgv2-spell_backward-L1-s1001-000",
+    "correct": true,
+    "truncated": false,
+    "tokens": 93,
+    "extracted": "ekas",
+    "gold": "ekas",
+    "question_tail": "Spell this word backward (example: sun -> nus): sake",
+    "response_tail": "Let's solve the problem step by step.\n\nWe are told to **spell the word \"sake\" backward**.\n\n### Step 1: Write the word forward\n**s a k e**\n\n### Step 2: Reverse the order of the letters\nWe reverse the sequence of letters:\n\n**e k a s**\n\n### Step 3: Write the reversed word\n**ekas**\n\n### Final Answer:\n$$\n\\boxed{ekas}\n$$"
+   },
+   {
+    "id": "rgv2-spell_backward-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 85,
+    "extracted": "reefe",
+    "gold": "refeer",
+    "question_tail": "Spell this word backward (example: sun -> nus): reefer",
+    "response_tail": "We are asked to **spell the word \"reefer\" backward**.\n\n### Step-by-step:\n\n1. Start with the word: **reefer**\n2. Reverse the order of the letters:\n\n   **reefer** → **ref eer**\n\n   So, **\"reefer\" backward** is **\"reefe\"**.\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{reefe}\n$$"
+   },
+   {
+    "id": "rgv2-spell_backward-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 189,
+    "extracted": "reffer",
+    "gold": "refeer",
+    "question_tail": "Spell this word backward (example: sun -> nus): reefer",
+    "response_tail": "*\n\n---\n\n### Step 2: Spell the word **backward**  \nReverse the order of the letters.\n\n**reefer**  \nLetters: **r, e, e, f, e, r**\n\nReverse the order: **r, e, f, e, e, r**\n\nSo, **\"reefer\" backward** is: **\"reef er\"** — but we usually write it as a single word.\n\n---\n\n### Step 3: Combine the reversed letters into a word  \n**r, e, f, e, e, r** → **\"reffer\"**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{reffer}\n$$"
+   }
+  ],
+  "word_sequence_reversal": [
+   {
+    "id": "rgv2-word_sequence_reversal-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 26,
+    "extracted": null,
+    "gold": "using, well, it",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: it, well, using\n",
+    "response_tail": "The reversed list of words is: **well, using, it**.  \n\nFinal answer:  \nwell, using, it"
+   },
+   {
+    "id": "rgv2-word_sequence_reversal-L1-s1001-000",
+    "correct": false,
+    "truncated": false,
+    "tokens": 21,
+    "extracted": null,
+    "gold": "using, well, it",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: it, well, using\n",
+    "response_tail": "Reverse this list of words: well, using, it  \nFinal answer: it, using, well"
+   },
+   {
+    "id": "rgv2-word_sequence_reversal-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 25,
+    "extracted": null,
+    "gold": "And, setting, may, be",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: be, may, setting, And\n",
+    "response_tail": "Reverse this list of words: and, setting, may, be  \n\nFinal answer: and, setting, may, be"
+   },
+   {
+    "id": "rgv2-word_sequence_reversal-L1-s1001-001",
+    "correct": false,
+    "truncated": false,
+    "tokens": 25,
+    "extracted": null,
+    "gold": "And, setting, may, be",
+    "question_tail": "Solve the following problem.\n\nProvide you answer as a comma-separated list of words with a space after the comma.\n\nReverse this list of words: be, may, setting, And\n",
+    "response_tail": "Reverse this list of words: And, setting, may, be  \n\nFinal answer: And, setting, may, be"
+   }
+  ]
+ }
+}

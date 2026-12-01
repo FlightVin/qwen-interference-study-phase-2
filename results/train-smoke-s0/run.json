@@ -1,0 +1,161 @@
+{
+ "run": "related-s0-smoke",
+ "setup": "related",
+ "seed": 0,
+ "rounds": 4,
+ "eval_rounds": [
+  2
+ ],
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "lr": 2e-06,
+ "clip": 0.2,
+ "attempts": 16,
+ "loss_divisor": 64,
+ "max_tokens": 8192,
+ "host": "babel-x9-32",
+ "slurm_job": "11175349",
+ "gpu": "NVIDIA L40S",
+ "schedule": [
+  {
+   "round": 1,
+   "hard": [
+    "omni-2140",
+    "omni-1735",
+    "omni-1362",
+    "omni-1877"
+   ],
+   "companions": [
+    {
+     "id": "rel-omni-2140-5",
+     "pair_hard_id": "omni-2140",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-1735-6",
+     "pair_hard_id": "omni-1735",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-1362-2",
+     "pair_hard_id": "omni-1362",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-1877-1",
+     "pair_hard_id": "omni-1877",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "hard": [
+    "omni-1299",
+    "omni-0912",
+    "omni-1391",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "rel-omni-1299-5",
+     "pair_hard_id": "omni-1299",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-0912-1",
+     "pair_hard_id": "omni-0912",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-1391-12",
+     "pair_hard_id": "omni-1391",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-0528-4",
+     "pair_hard_id": "omni-0528",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "hard": [
+    "omni-0962",
+    "omni-2215",
+    "omni-1728",
+    "omni-3926"
+   ],
+   "companions": [
+    {
+     "id": "rel-omni-0962-10",
+     "pair_hard_id": "omni-0962",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-2215-5",
+     "pair_hard_id": "omni-2215",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-1728-4",
+     "pair_hard_id": "omni-1728",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-3926-11",
+     "pair_hard_id": "omni-3926",
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "hard": [
+    "omni-1488",
+    "omni-1315",
+    "omni-0166",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rel-omni-1488-3",
+     "pair_hard_id": "omni-1488",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-1315-5",
+     "pair_hard_id": "omni-1315",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-0166-7",
+     "pair_hard_id": "omni-0166",
+     "unpaired": false
+    },
+    {
+     "id": "rel-omni-2543-1",
+     "pair_hard_id": "omni-2543",
+     "unpaired": false
+    }
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "round": 1,
+   "time": 1794851408.81721
+  },
+  {
+   "round": 4,
+   "time": 1794852227.0594368
+  }
+ ],
+ "likelihood_r0": {
+  "omni-0793": -0.1498788371682167,
+  "omni-1735": -0.28407377004623413,
+  "omni-1814": -0.1415126472711563,
+  "omni-2140": -0.315218985080719
+ }
+}

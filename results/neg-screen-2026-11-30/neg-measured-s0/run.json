@@ -1,0 +1,1066 @@
+{
+ "run": "neg-measured-s0",
+ "setup": "neg-measured",
+ "seed": 0,
+ "rounds": 32,
+ "eval_rounds": [
+  32
+ ],
+ "companions": "/data/ri/neg/final/measured.json",
+ "eval_every": 1,
+ "probe_rounds": [
+  8,
+  16,
+  24,
+  32
+ ],
+ "probe_zero": 6,
+ "track_ema": true,
+ "ema_beta": 0.95,
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "lr": 2e-06,
+ "clip": 0.2,
+ "attempts": 16,
+ "loss_divisor": 32.0,
+ "steps_per_round": 4,
+ "max_tokens": 8192,
+ "update_tracking_from": 1,
+ "host": "modal",
+ "slurm_job": null,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "schedule": [
+  {
+   "round": 1,
+   "hard": [
+    "omni-2140",
+    "omni-1735",
+    "omni-1362",
+    "omni-1877"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-083",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-297",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-315",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "hard": [
+    "omni-1299",
+    "omni-0912",
+    "omni-1391",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-043",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-153",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-317",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-398",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "hard": [
+    "omni-0962",
+    "omni-2215",
+    "omni-1728",
+    "omni-3926"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-392",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-071",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-172",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-088",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "hard": [
+    "omni-1488",
+    "omni-1315",
+    "omni-0166",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-018",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-339",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-308",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "hard": [
+    "omni-2546",
+    "omni-0793",
+    "omni-2207",
+    "omni-0757"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-197",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-385",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-079",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-245",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "hard": [
+    "omni-3709",
+    "omni-2430",
+    "omni-1814",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-117",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-370",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-207",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-244",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "hard": [
+    "omni-1689",
+    "omni-0596",
+    "omni-1900",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-289",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-100",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-148",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-060",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "hard": [
+    "omni-1346",
+    "omni-1590",
+    "omni-2584",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-360",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-000",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-312",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-211",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "hard": [
+    "omni-0912",
+    "omni-1315",
+    "omni-0962",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-372",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-159",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-346",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 10,
+   "hard": [
+    "omni-1488",
+    "omni-2543",
+    "omni-2140",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-345",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-256",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-108",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 11,
+   "hard": [
+    "omni-2546",
+    "omni-0793",
+    "omni-2600",
+    "omni-1735"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-377",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-241",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-085",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-101",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 12,
+   "hard": [
+    "omni-3709",
+    "omni-1590",
+    "omni-3926",
+    "omni-1900"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-087",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-106",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-134",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 13,
+   "hard": [
+    "omni-1689",
+    "omni-2082",
+    "omni-2430",
+    "omni-1814"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-247",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-181",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-347",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-230",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 14,
+   "hard": [
+    "omni-0757",
+    "omni-1299",
+    "omni-1391",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-295",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-124",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-109",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-232",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 15,
+   "hard": [
+    "omni-1346",
+    "omni-0528",
+    "omni-1877",
+    "omni-2584"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-286",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-072",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-387",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 16,
+   "hard": [
+    "omni-2215",
+    "omni-2207",
+    "omni-0166",
+    "omni-0596"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-130",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-353",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-059",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-090",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 17,
+   "hard": [
+    "omni-0848",
+    "omni-1315",
+    "omni-1877",
+    "omni-1590"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-117",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-286",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-071",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-247",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 18,
+   "hard": [
+    "omni-3709",
+    "omni-2584",
+    "omni-1814",
+    "omni-2140"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-083",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-295",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-085",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 19,
+   "hard": [
+    "omni-1728",
+    "omni-0596",
+    "omni-1391",
+    "omni-0962"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-106",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-018",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-197",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 20,
+   "hard": [
+    "omni-2082",
+    "omni-0166",
+    "omni-1900",
+    "omni-2207"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-172",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-101",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-387",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 21,
+   "hard": [
+    "omni-0528",
+    "omni-2543",
+    "omni-0912",
+    "omni-3926"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-244",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-000",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-360",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-346",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 22,
+   "hard": [
+    "omni-0757",
+    "omni-1689",
+    "omni-1488",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-130",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-232",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-087",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-124",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 23,
+   "hard": [
+    "omni-1735",
+    "omni-2600",
+    "omni-2215",
+    "omni-2430"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-043",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-289",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-207",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-088",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 24,
+   "hard": [
+    "omni-2546",
+    "omni-0793",
+    "omni-1362",
+    "omni-1346"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-312",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-347",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-230",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-100",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 25,
+   "hard": [
+    "omni-1346",
+    "omni-2543",
+    "omni-0528",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-148",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-256",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-134",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-345",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 26,
+   "hard": [
+    "omni-1877",
+    "omni-1900",
+    "omni-2430",
+    "omni-0166"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-241",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-339",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-059",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-370",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 27,
+   "hard": [
+    "omni-1362",
+    "omni-2140",
+    "omni-1590",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-372",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-245",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-181",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 28,
+   "hard": [
+    "omni-3709",
+    "omni-1814",
+    "omni-0848",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-153",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-398",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-377",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-072",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 29,
+   "hard": [
+    "omni-3926",
+    "omni-2082",
+    "omni-0596",
+    "omni-1735"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-297",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-315",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-079",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-317",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 30,
+   "hard": [
+    "omni-2546",
+    "omni-0757",
+    "omni-1391",
+    "omni-0962"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-308",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-090",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-392",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 31,
+   "hard": [
+    "omni-2584",
+    "omni-0912",
+    "omni-2215",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-159",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-211",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-108",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 32,
+   "hard": [
+    "omni-2600",
+    "omni-2207",
+    "omni-1315",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "rg-base_conversion-s7300-385",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-060",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-353",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rg-base_conversion-s7300-109",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "round": 1,
+   "time": 1796084392.0242944
+  }
+ ],
+ "likelihood_r0": {
+  "omni-0793": -0.149753175675869,
+  "omni-1735": -0.2841869294643402,
+  "omni-1814": -0.14170167595148087,
+  "omni-2140": -0.315218985080719,
+  "omni-2430": -0.2973587363958359,
+  "omni-0962": -0.29640160501003265,
+  "omni-0528": -0.529622495174408,
+  "omni-0596": -0.2863110974431038,
+  "omni-1877": -0.5303166508674622,
+  "omni-0757": -0.36225244402885437,
+  "omni-1299": -0.6071347892284393,
+  "omni-0848": -0.27269695699214935,
+  "omni-1590": -0.2097981870174408,
+  "omni-0912": -0.19486207515001297,
+  "omni-1315": -0.2750454694032669,
+  "omni-2082": -0.175407774746418,
+  "omni-2543": -0.37988321483135223,
+  "omni-2584": -0.23854049295186996,
+  "omni-2215": -0.06769061461091042,
+  "omni-2546": -0.26550524681806564,
+  "omni-1362": -0.22614014893770218,
+  "omni-2207": -0.2668265402317047,
+  "omni-1689": -0.32823996245861053,
+  "omni-2600": -0.4913793206214905,
+  "omni-1346": -0.67130908370018,
+  "omni-1728": -0.08087807521224022,
+  "omni-1900": -0.16985153406858444,
+  "omni-3709": -0.47477681934833527,
+  "omni-1391": -0.20659439265727997,
+  "omni-0166": -0.4802575260400772,
+  "omni-1488": -0.4830576628446579,
+  "omni-3926": -0.35677535831928253
+ }
+}

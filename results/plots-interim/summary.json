@@ -1,0 +1,247 @@
+{
+ "conflicting-s0": {
+  "setup": "conflicting",
+  "seed": 0,
+  "rounds": 52,
+  "hard_success_mean": 0.07662259615384616,
+  "hard_success_last10": 0.0875,
+  "comp_success_mean": 0.6099759615384616,
+  "problems_solved": 29,
+  "problems_learned_50pct": 2,
+  "forgetting_events": 0,
+  "stalls": [
+   [
+    2,
+    17
+   ],
+   [
+    20,
+    36
+   ],
+   [
+    27,
+    41
+   ],
+   [
+    29,
+    43
+   ],
+   [
+    31,
+    45
+   ],
+   [
+    33,
+    47
+   ],
+   [
+    35,
+    52
+   ]
+  ],
+  "cost_to_10pct": {
+   "round": 27,
+   "tokens": 6745393,
+   "hours": 1.5414999999999999
+  },
+  "generated_tokens": 14755986,
+  "zero_signal_token_share": 0.30617289823939925,
+  "gpu_hours": 3.4804722222222226,
+  "cos_comp_H_mean": 0.0014118052917385627,
+  "evals": {
+   "32": {
+    "hard_train": {
+     "pass@1": 0.109375,
+     "pass@16": 0.65625,
+     "pass^4": 0.01445740625
+    },
+    "hard_heldout": {
+     "pass@1": 0.05859375,
+     "pass@16": 0.625,
+     "pass^4": 0.0
+    },
+    "math500": {
+     "pass@1": 0.7875,
+     "pass@16": null,
+     "pass^4": 0.65
+    }
+   },
+   "0": {
+    "hard_train": {
+     "pass@1": 0.01171875,
+     "pass@16": 0.1875,
+     "pass^4": 0.0
+    },
+    "hard_heldout": {
+     "pass@1": 0.017578125,
+     "pass@16": 0.28125,
+     "pass^4": 0.0
+    },
+    "math500": {
+     "pass@1": 0.74,
+     "pass@16": null,
+     "pass^4": 0.6
+    }
+   }
+  },
+  "vs_hard_only": {
+   "diff": 0.026646205357142856,
+   "lo": -0.0005115327380952381,
+   "hi": 0.05505952380952381,
+   "n": 32
+  }
+ },
+ "hard-s0": {
+  "setup": "hard",
+  "seed": 0,
+  "rounds": 31,
+  "hard_success_mean": 0.05040322580645161,
+  "hard_success_last10": 0.078125,
+  "comp_success_mean": null,
+  "problems_solved": 24,
+  "problems_learned_50pct": 1,
+  "forgetting_events": 0,
+  "stalls": [],
+  "cost_to_10pct": null,
+  "generated_tokens": 5241971,
+  "zero_signal_token_share": 0.5600576577016546,
+  "gpu_hours": 1.35275,
+  "cos_comp_H_mean": null,
+  "evals": {
+   "0": {
+    "hard_train": {
+     "pass@1": 0.01171875,
+     "pass@16": 0.1875,
+     "pass^4": 0.0
+    },
+    "hard_heldout": {
+     "pass@1": 0.017578125,
+     "pass@16": 0.28125,
+     "pass^4": 0.0
+    },
+    "math500": {
+     "pass@1": 0.74,
+     "pass@16": null,
+     "pass^4": 0.6
+    }
+   }
+  }
+ },
+ "unrelated-s0": {
+  "setup": "unrelated",
+  "seed": 0,
+  "rounds": 90,
+  "hard_success_mean": 0.05572916666666667,
+  "hard_success_last10": 0.14375,
+  "comp_success_mean": 0.778125,
+  "problems_solved": 27,
+  "problems_learned_50pct": 3,
+  "forgetting_events": 2,
+  "stalls": [
+   [
+    3,
+    30
+   ],
+   [
+    20,
+    38
+   ],
+   [
+    28,
+    42
+   ],
+   [
+    30,
+    47
+   ],
+   [
+    35,
+    53
+   ],
+   [
+    45,
+    60
+   ],
+   [
+    54,
+    71
+   ],
+   [
+    64,
+    83
+   ],
+   [
+    73,
+    88
+   ]
+  ],
+  "cost_to_10pct": {
+   "round": 64,
+   "tokens": 9871712,
+   "hours": 2.4780833333333336
+  },
+  "generated_tokens": 14687027,
+  "zero_signal_token_share": 0.5595509560920668,
+  "gpu_hours": 3.654361111111111,
+  "cos_comp_H_mean": 0.0011181954708888177,
+  "evals": {
+   "64": {
+    "hard_train": {
+     "pass@1": 0.087890625,
+     "pass@16": 0.46875,
+     "pass^4": 0.0135645625
+    },
+    "hard_heldout": {
+     "pass@1": 0.02734375,
+     "pass@16": 0.375,
+     "pass^4": 0.0
+    },
+    "math500": {
+     "pass@1": 0.7475,
+     "pass@16": null,
+     "pass^4": 0.6
+    }
+   },
+   "32": {
+    "hard_train": {
+     "pass@1": 0.03515625,
+     "pass@16": 0.46875,
+     "pass^4": 0.0
+    },
+    "hard_heldout": {
+     "pass@1": 0.03125,
+     "pass@16": 0.34375,
+     "pass^4": 0.0
+    },
+    "math500": {
+     "pass@1": 0.75,
+     "pass@16": null,
+     "pass^4": 0.62
+    }
+   },
+   "0": {
+    "hard_train": {
+     "pass@1": 0.01171875,
+     "pass@16": 0.1875,
+     "pass^4": 0.0
+    },
+    "hard_heldout": {
+     "pass@1": 0.017578125,
+     "pass@16": 0.28125,
+     "pass^4": 0.0
+    },
+    "math500": {
+     "pass@1": 0.74,
+     "pass@16": null,
+     "pass^4": 0.6
+    }
+   }
+  },
+  "vs_hard_only": {
+   "diff": 0.0033735795454545455,
+   "lo": -0.010564630681818182,
+   "hi": 0.018687855113636364,
+   "n": 32
+  }
+ }
+}
