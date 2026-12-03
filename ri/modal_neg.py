@@ -250,19 +250,22 @@ GPU_MID = "B200"
 
 @app.function(volumes=VOLS, gpu=GPU_MID, cpu=8, memory=98304, timeout=24 * 3600,
               retries=modal.Retries(max_retries=1, initial_delay=30.0))
-def train_mid(setup: str, seed: int, cap: float, extra: list[str] | None = None) -> int:
+def train_mid(setup: str, seed: int, cap: float | None, extra: list[str] | None = None) -> int:
     """Main-study setup (owner 2026-12-01: companion-gradient cap), 128 rounds with the main study's
     defaults (evals at 32/64/96/128, d_H every 5 rounds, weights at 64 and 128, gpu-mem 0.35). Only the
-    checkpoint interval differs (16 rounds: fewer large writes to the volume; a restart redoes <= 16 rounds)."""
+    checkpoint interval differs (16 rounds: fewer large writes to the volume; a restart redoes <= 16 rounds).
+    cap=None runs the setup without the cap (owner 2026-12-02: seed-2 Hard only and + Unrelated controls);
+    the run is then named <setup>-s<seed>-r128 and --comp-cap is not passed (comp_cap None, as in the midterm)."""
     data.reload()
     stop = threading.Event()
     th = threading.Thread(target=_committer, args=(stop,), daemon=True)
     th.start()
     env = {"HF_HUB_OFFLINE": "1", "VLLM_CACHE_ROOT": "/tmp/vllm", "RI_DISK_RESERVE_GB": "0", "RI_CKPT_LOCK_DIR": "/tmp",
            "TRITON_CACHE_DIR": "/tmp/triton", "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor", "PYTHONPATH": "/opt/ifeval:/root"}
-    run = f"{setup}-cap{cap:g}-s{seed}-r128"
+    run = f"{setup}-s{seed}-r128" if cap is None else f"{setup}-cap{cap:g}-s{seed}-r128"
     cmd = [sys.executable, "/root/scripts/train_grpo.py", "--setup", setup, "--seed", str(seed), "--run", run,
-           "--comp-cap", str(cap), "--ckpt-every", "16", "--grade-workers", "6"] + list(extra or [])
+           "--ckpt-every", "16", "--grade-workers", "6"] + ([] if cap is None else ["--comp-cap", str(cap)])
+    cmd += list(extra or [])
     try:
         rc = _run(cmd, env)
     finally:
