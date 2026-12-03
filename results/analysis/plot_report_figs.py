@@ -1,5 +1,5 @@
 """Midterm report figures (Progress section): Hard only, + Related, + Unrelated; seed 0 and seed 1 side by side.
-Usage: plot_report_figs.py <seed-0 dir> <seed-1 dir> <out dir>
+Usage: plot_report_figs.py <seed-0 dir> <seed-1 dir> <out dir> [companion label suffix, e.g. ", cap 0.5"]
 Same data layout as plot_seeds_compare.py (hard/ related/ unrelated/ with rounds.jsonl, run.json, eval_r*.json;
 <seed-0 dir>/hard/eval_r000.json is the shared base evaluation). Writes fig_ab.png (takeaways A, B) and fig_cd.png (300 dpi) (C: gradient alignment; D: token use), sized for a 6.5 in text width, and
 prints every number the report quotes, so the text can be checked against the data."""
@@ -21,6 +21,10 @@ INK, INK2, MUTED, GRID, BASE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c
 RUNS = [("hard", "Hard only", "#3d3c39", "o", (5, 2.5)),
         ("related", "+ Related", "#2a78d6", "s", None),
         ("unrelated", "+ Unrelated", "#eb6834", "^", None)]
+# Optional suffix for the companion-run labels, for a figure whose related/ and unrelated/ folders hold other runs
+# (for example the capped runs, drawn in the midterm style).
+SUFFIX = sys.argv[4] if len(sys.argv) > 4 else ""
+RUNS = [(k, lab + (SUFFIX if k != "hard" else ""), *rest) for k, lab, *rest in RUNS]
 # Companion-gradient cap runs (owner 2026-12-01, A10): added only when <seed dir>/<key> exists. Same hue as the
 # uncapped setup (hue = companion set), dotted line and hollow markers (= capped at |g_c| <= 0.5).
 CAPPED = [("related-cap", "+ Related, cap 0.5", "#2a78d6", "s", (1.4, 1.1)),
@@ -199,7 +203,8 @@ def heldout_passk(a, s):
         st = ev[key][128]["sets"]["hard_heldout"]["pass@k"]
         line(a, ks, [100 * st[str(k)] for k in ks], key, markers=True)
     a.set_xscale("log", base=2)
-    a.set(xlabel="k (attempts)", xticks=ks, ylim=(0, 70))
+    top = max(100 * ev_[key][128]["sets"]["hard_heldout"]["pass@k"][str(ks[-1])] for _, ev_, _ in SEEDS for key, *_ in RUNS)
+    a.set(xlabel="k (attempts)", xticks=ks, ylim=(0, 70 if top <= 67 else 80))   # 80 only when a point would touch 70
     a.set_xticklabels([str(k) for k in ks])
     a.minorticks_off()
     if s == 0:
@@ -282,7 +287,8 @@ def budget(a, s):
         sw = ev[key][128]["sets"]["hard_heldout"]["success_within_tokens"]
         line(a, bs, [100 * sw[str(b)] for b in bs], key, markers=True)
     a.set_xscale("log", base=2)
-    a.set(xlabel="token budget", xticks=bs, ylim=(0, 15))
+    top = max(100 * ev_[key][128]["sets"]["hard_heldout"]["success_within_tokens"][str(bs[-1])] for _, ev_, _ in SEEDS for key, *_ in RUNS)
+    a.set(xlabel="token budget", xticks=bs, ylim=(0, 15 if top <= 14 else 20))   # 20 only when a point would touch 15
     a.set_xticklabels(["1k", "2k", "4k", "8k"])
     a.minorticks_off()
     if s == 0:

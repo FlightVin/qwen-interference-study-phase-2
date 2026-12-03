@@ -1,5 +1,5 @@
 """Seed 0 and seed 1 side by side for every panel (Hard only, + Related, + Unrelated, + Conflicting), 128 rounds.
-Usage: plot_seeds_compare.py <seed-0 dir> <seed-1 dir> <out.png> [runs, default hard,related,unrelated,conflicting]
+Usage: plot_seeds_compare.py <seed-0 dir> <seed-1 dir> <out.png> [runs, default hard,related,unrelated,conflicting] [label suffix]
 Each dir holds hard/ related/ unrelated/ conflicting/ with rounds.jsonl, run.json and eval_r*.json;
 <seed-0 dir>/hard/eval_r000.json is the shared base evaluation (one base run, used for both seeds)."""
 import json
@@ -24,6 +24,10 @@ RUNS = [("hard", "Hard only", "#3d3c39", "o", (5, 2.5)),
         # setup (hue = companion set), dotted line and hollow markers (= companion gradient capped at |g_c| <= 0.5).
         ("related-cap", "+ Related, cap 0.5", "#2a78d6", "s", (1.4, 1.1)),
         ("unrelated-cap", "+ Unrelated, cap 0.5", "#eb6834", "^", (1.4, 1.1))]
+# Optional suffix for the companion-run labels, for a figure whose related/ and unrelated/ folders hold other runs
+# (for example the capped runs, drawn in the midterm style).
+SUFFIX = sys.argv[5] if len(sys.argv) > 5 else ""
+RUNS = [(k, lab + (SUFFIX if k != "hard" else ""), *rest) for k, lab, *rest in RUNS]
 if KEEP:
     RUNS = [r for r in RUNS if r[0] in KEEP]
 else:
@@ -178,7 +182,7 @@ def draw(A):
             a.errorbar(xj, y, yerr=[[v - c[0] for v, c in zip(y, ci)], [c[1] - v for v, c in zip(y, ci)]], marker=mk,
                        markersize=5.5, markeredgecolor=mec(key), markeredgewidth=1.2, capsize=2.5, elinewidth=1, linewidth=2,
                        **{k: v for k, v in kw.items() if k != "solid_capstyle"})
-            ends.append((xj[-1], y[-1], lab.replace("+ ", "")))
+            ends.append((xj[-1], y[-1], lab.replace("+ ", "").replace(SUFFIX, "")))
         a.set(title=title, xlabel="round (0 = base model)", ylabel="pass@1", ylim=ylim, xticks=ER, xlim=(-6, 190))
         direct_labels(a, ends, lambda v: f"{100 * v:.1f}%")
 
@@ -374,7 +378,7 @@ fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.988, 1 - 0.22 /
 NCAP = sum(k.endswith("-cap") for k, *_ in RUNS)
 NWORD = {1: "one", 2: "two", 3: "three", 4: "four"}
 fig.suptitle(f"Seed 0 and seed 1: {NWORD[len(RUNS) - NCAP]} setups" + (f" and {NWORD[NCAP]} companion-capped run{'s' * (NCAP > 1)} (|g_c| <= 0.5)" if NCAP else "")
-             + " compared after 128 rounds", x=0.03, y=1 - 0.34 / H, ha="left", fontsize=16, fontweight="bold", color=INK)
+             + " compared after 128 rounds" + (f" (companion runs: {SUFFIX.lstrip(', ')})" if SUFFIX else ""), x=0.03, y=1 - 0.34 / H, ha="left", fontsize=16, fontweight="bold", color=INK)
 fig.text(0.03, 1 - 0.86 / H, "Each panel pair: seed 0 left, seed 1 right, same y-axis. "
          "Qwen3-1.7B, non-thinking. Per round: 4 hard + 4 companion groups of 16 attempts, 4 optimizer steps. "
          "Evaluation: 16 attempts per problem at rounds 0, 32, 64, 96, 128; round 0 is one base-model evaluation, shared by both seeds.\n"

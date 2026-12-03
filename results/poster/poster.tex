@@ -1,0 +1,395 @@
+% Poster: ray interference in GRPO post-training. ICML size: 60 in x 36 in (152.4 cm x 91.44 cm), landscape.
+% Theme: Gemini (https://github.com/anishathalye/gemini, MIT licence, commit 8a8d4d4) with a CMU colour theme
+% (beamercolorthemecmu.sty). The theme file is changed so it also compiles with pdfLaTeX.
+% Compile with pdfLaTeX (Overleaf default) or LuaLaTeX. Locally: latexmk -r latexmkrc poster.tex
+% CMU wordmark: Wikimedia Commons "Carnegie Mellon University wordmark.svg" (public domain), white copy in logos/.
+%
+% TEMPLATE STATE: the Midterm block has content (figures/ from the midterm report); every other block holds a grey
+% placeholder box. Replace a box with content when you write that block.
+% Block sizes are set by \placeholder{<fraction of the column>}{...} or \begin{fixedblock}{<fraction>};
+% the fractions in one column add up to 1.
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage[size=custom,width=152.4,height=91.44,scale=1.15]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{cmu}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{anyfontsize}
+\usepackage{qrcode}
+\usepackage[skins]{tcolorbox}
+
+% ====================
+% Lengths
+% ====================
+
+% With N columns, (N+1)*\sepwidth + N*\colwidth = \paperwidth.
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.02\paperwidth}
+\setlength{\colwidth}{0.3067\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% Height of one column below the header, and the height one block title (plus spacing) takes.
+% A placeholder of fraction f is f*\colheight - \blocktitleheight tall, so fractions that add up to 1 fill the column.
+\newlength{\colheight}
+\newlength{\blocktitleheight}
+\setlength{\colheight}{77cm}
+\setlength{\blocktitleheight}{3.55cm}
+
+% \placeholder{<fraction of the column>}{<label>}: grey dashed box that stands in for a block's content.
+\newcommand{\placeholder}[2]{%
+  \begin{tikzpicture}
+    \node[draw=irongray, dashed, line width=3pt, rounded corners=1cm, fill=palegray, text=irongray,
+          inner sep=0pt, minimum width=\linewidth-3pt, minimum height=#1\colheight-\blocktitleheight]
+          {\parbox{0.8\linewidth}{\centering #2}};
+  \end{tikzpicture}%
+}
+
+% fixedblock: block body with a fixed height (fraction of the column), so the column stays aligned.
+\newenvironment{fixedblock}[1]
+  {\begin{minipage}[t][\dimexpr #1\colheight-\blocktitleheight\relax][t]{\linewidth}}
+  {\end{minipage}}
+
+% Takeaway box, same style as the midterm report: black label tab on a light lavender (blue!6) box.
+\newtcolorbox{takeaway}[2][]{enhanced, colback=blue!6!white, colframe=black, boxrule=3pt, arc=10pt,
+  left=0.6cm, right=0.6cm, top=0.8cm, bottom=0.3cm, before skip=0pt, after skip=0pt,
+  fontupper=\small\raggedright, fonttitle=\small\bfseries, coltitle=white, colbacktitle=black, title={#2},
+  attach boxed title to top left={xshift=0.9cm, yshift=-\tcboxedtitleheight/2},
+  boxed title style={sharp corners, boxrule=0pt, left=0.35cm, right=0.35cm, top=0.12cm, bottom=0.12cm}, #1}
+
+% CI bar for the 8-set table: \cibar{mean}{lo}{hi} on a shared axis from -0.02 to +0.02 (x=300cm: 12 cm wide).
+% Scale of the CI bars: 0.01 of cosine = 1.4 cm (narrow, so the square-root law panel fits beside the table).
+\newcommand{\ciscale}{140cm}
+\newsavebox{\setsbox}
+\newcommand{\cibar}[3]{%
+  \begin{tikzpicture}[baseline=-0.6ex, x=\ciscale]
+    \useasboundingbox (-0.02,-0.5cm) rectangle (0.02,0.5cm);
+    \foreach \t in {-0.01,0.01} \draw[steelgray, line width=1.5pt] (\t,-0.66cm) -- (\t,0.66cm);
+    \draw[irongray, line width=2.5pt] (0,-0.66cm) -- (0,0.66cm);
+    \draw[black, line width=4pt] (#2,0) -- (#3,0);
+    \fill[black] (#1,0) circle (0.27cm);
+  \end{tikzpicture}}
+% Axis under the CI bars.
+\newcommand{\ciaxis}{%
+  \begin{tikzpicture}[baseline=-2.2ex, x=\ciscale]
+    \useasboundingbox (-0.022,-1.0cm) rectangle (0.022,0.1cm);
+    \draw[irongray, line width=1.5pt] (-0.02,0) -- (0.02,0);
+    \foreach \t in {-0.02,-0.01,0,0.01,0.02} \draw[irongray, line width=1.5pt] (\t,0) -- (\t,0.25cm);
+    \foreach \t/\l in {-0.02/$-$0.02,0/0,0.02/+0.02}
+      \node[below, text=irongray, font=\footnotesize] at (\t,-0.05cm) {\l};
+  \end{tikzpicture}}
+
+% Question box for the bridge block: one plain row per question, light cream with a soft gold border.
+\definecolor{qfill}{HTML}{FFF8E7}
+\definecolor{qframe}{HTML}{CDB17A}
+\newtcolorbox{qbox}{enhanced, colback=qfill, colframe=qframe, boxrule=1.5pt, arc=8pt, fontupper=\fontsize{31.5}{38.5}\selectfont,
+  left=0.6cm, right=0.6cm, top=0.5cm, bottom=0.5cm, before skip=0.6cm, after skip=0pt}
+
+% Figure caption: small italic, 90% black, so it reads as a caption but stays legible on the poster.
+\newcommand{\figcaption}[1]{{\small\raggedright\itshape\color{black!90}#1\par}}
+
+% ====================
+% Title, authors
+% ====================
+
+% Title from the final report; 60 pt (theme default 71 pt) keeps it on one line (owner, 2026-12-03).
+\setbeamerfont{headline title}{size=\fontsize{60}{72}\selectfont}
+\title{Tales of Ray and Optimizer Interference in On-Policy LLM Post-Training}
+\author{Vineeth Bhat\textsuperscript{$\star$} \and Arnav Goyal\textsuperscript{$\star$}}
+\institute{Carnegie Mellon University \samelineand \textsuperscript{$\star$}Equal contribution}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+% ====================
+% Header: CMU wordmark (left), QR code to the report (right).
+% Set after \begin{document}: the qrcode package finishes its setup there.
+% ====================
+
+\logoleft{\includegraphics[height=3.2cm]{logos/cmu-wordmark-white.png}}
+% QR code: link to the report site (owner, 2026-12-02).
+\logoright{%
+  \begin{tabular}{@{}c@{}}
+    \colorbox{white}{\color{black}\qrcode[height=7.5cm]{https://rl.sudokara.com}}\\[0.6ex]
+    {\large Full report}
+  \end{tabular}%
+}
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+% -------- Column 1 --------
+\begin{column}{\colwidth}
+
+  \begin{block}{TL;DR}
+  % From the final report's Conclusion (first three sentences; the colon sentence split in two), plus two sentences
+  % on the midterm takeaways (owner 2026-12-02). Larger text, centred in the block.
+  \begin{minipage}[t][\dimexpr 0.25\colheight-\blocktitleheight\relax][c]{\linewidth}
+    \large
+    We set out to find ray interference in multi-task GRPO and found instead that interference arises mainly through
+    the optimizer. In our first study, we trained Qwen3-1.7B with GRPO on hard math problems and added companion
+    problems to every batch. While easier related companion math problems helped the model solve new hard problems,
+    easy unrelated word puzzles slowed hard math learning, because their large gradients took over most of each
+    update. In multi-task GRPO on a pre-trained LLM, the tasks' gradients do not conflict on average,
+    yet a shared Adam state couples them. The shared state cuts the smaller task's step to about the square root of
+    its share, and that cut alone can stall learning. Both interventions, rebalancing the shares and separating the
+    optimizer states, restore hard math learning, and logging each task's share of the second moment predicts its
+    step cut, which points to simple fixes for multi-task GRPO.
+  \end{minipage}
+  \end{block}
+
+  \begin{block}{Motivation}
+  \begin{fixedblock}{0.39}
+    % Word for word from the final report: Section 1 (first two paragraphs) and Figure 2 with its caption.
+    {\fontsize{31.5}{38.5}\selectfont
+    Reinforcement-learning (RL) post-training of language models now routinely mixes verifiable domains, such as
+    mathematics, code and puzzles, in one run (Yu et al., 2025; Ramesh et al., 2026; Wu et al., 2025), and one domain
+    can then learn markedly more slowly than it would alone. Such slowdowns can be silent, since the aggregate reward
+    keeps rising, and a slowdown blamed on the wrong cause invites the wrong remedy: gradient-surgery methods such as
+    PCGrad (Yu et al., 2020) act only where task gradients conflict, and cannot help when they do not.\par}
+
+    \vspace{1.0cm}
+    {\fontsize{31.5}{38.5}\selectfont
+    An account of such slowdowns is \emph{ray interference} (Schaul et al., 2019): negative interference between the
+    components of an objective, combined with on-policy coupling, in which a component that gets worse also
+    generates less signal to recover, so that learning plateaus. Recent work attributes the slowing of hard problems
+    by easy ones in LLM post-training to this phenomenon (Qu et al., 2026), and GRPO supplies the coupling by
+    construction.\par}
+
+    \vspace{1.0cm}
+    \begin{minipage}[c]{0.62\linewidth}
+      \includegraphics[width=\linewidth]{figures/fig_bandit.png}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.355\linewidth}
+      \figcaption{\textbf{Ray interference needs both shared parameters and on-policy coupling.} An eight-context
+      bandit simulation based on the two-bandit construction of Schaul et al. Grey: success per context; blue: their
+      mean. With a shared action bias and on-policy learning, contexts are learned one after another and the mean
+      plateaus (left); without a shared parameter (middle) or with supervised targets (right), the plateaus
+      disappear.}
+    \end{minipage}
+  \end{fixedblock}
+  \end{block}
+
+  \begin{block}{Background: GRPO and Adam}
+  \begin{fixedblock}{0.36}
+    % Close to the final report's wording: Section 2 (GRPO coupling; direction and scale effects), Section 4
+    % (square-root law, Eq. 1; Eq. 2 given in words) and the abstract's matched-step sentence. Colons and semicolons split into
+    % separate sentences; symbols for individual weights dropped.
+    \textbf{GRPO supplies the coupling:} GRPO (Shao et al., 2024) samples a group of $G$ answers per problem and
+    normalizes each answer's reward within the group, so with binary rewards an all-right or all-wrong group supplies
+    no gradient. If each answer succeeds independently with probability $p$, a group is informative, or mixed, with
+    probability $1 - p^G - (1-p)^G$. With $G = 16$, reducing success from 10\% to 1\% reduces this probability from
+    about 81\% to 15\%. Thus, if updates on other problems make a hard problem less solvable, GRPO receives fewer
+    groups that can teach it to recover.
+
+    \vspace{0.45cm}
+    \textbf{Adam changes the size, not only the direction, of each task's step:} Adam keeps, for every weight, a
+    momentum and a running average of squared gradients. We separate the \emph{direction effect}, the push that
+    another task's update gives along or against what this task needs (gradient conflict, which ray interference
+    requires, is a negative direction effect), from the \emph{scale effect}, a change in the size of this task's step
+    without turning it. When tasks share the running average, a scale effect arises even if the direction effect is
+    zero.
+
+    \vspace{0.45cm}
+    \textbf{The square-root law:} Let hard math ($H$) and puzzles share one Adam state. When their gradients are nearly
+    orthogonal, the shared second moment is almost exactly the sum of each task's own, and if hard math's share of it
+    is $s$, its step shrinks to
+    \[ \|u_H^{\text{shared}}\| \;\approx\; \sqrt{s}\,\|u_H^{\text{alone}}\|. \]
+    Sparse rewards hurt hard math on both counts. Most of its groups are all wrong, so its gradients are rare, and in
+    our runs they are also small. Our medians give $s \approx 1.1\%$, a step of
+    $\sqrt{s} \approx 0.10$ of its size alone, and clipping raises this to $s \approx 2.5\%$ ($\sqrt{s} \approx 0.16$).
+    Hard math trained alone with an equally small step stalls in the same way.
+  \end{fixedblock}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% -------- Column 2 --------
+\begin{column}{\colwidth}
+
+  \begin{block}{How companion tasks affect hard math learning}
+  \begin{fixedblock}{0.73}
+    \textbf{Setup.} We train Qwen3-1.7B with GRPO for 128 rounds (2 seeds) on 32 hard Omni-MATH problems that the
+    base model solves 2--4 times in 128 tries, and test on 32 held-out ones. \textbf{Hard only} trains on these
+    alone, \textbf{+~Related} adds an easy problem for one key step of each, and \textbf{+~Unrelated} adds
+    short word puzzles. The base model solves these easy companions 30--70\% of the time.
+
+    \vspace{0.35cm}
+    {\centering\includegraphics[width=0.985\linewidth]{figures/fig_ab.png}\par}
+    \figcaption{(a) 95\% bootstrap intervals over 32 problems. (b) Dotted: base model. (c) 8-round mean; shaded:
+    +~Unrelated stall. (d) \mbox{$|g_c|^2/(|g_c|^2+|g_h|^2)$}, where $g_c$ and $g_h$ are the companion and hard gradients.}
+
+    \vspace{0.75cm}
+    \begin{minipage}[t]{0.49\linewidth}
+      \begin{takeaway}[equal height group=ab, fontupper=\fontsize{26.2}{31.6}\selectfont\raggedright]{Takeaway A}
+        \textbf{Related companions help on new hard problems.} At round 128, +~Related reaches 12.9--13.7\%
+        held-out pass@1, vs 2.5--6.2\% for Hard only (a). On the training problems the gap is not significant.
+        Early on, over 90\% of its groups carry a learning signal, vs 41--52\% for Hard only.
+      \end{takeaway}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+      \begin{takeaway}[equal height group=ab, fontupper=\fontsize{26.2}{31.6}\selectfont\raggedright]{Takeaway B}
+        \textbf{Unrelated companions slow down hard learning.} +~Unrelated only reaches 10\% hard success at round
+        75 (seed 0) and 48 (seed 1), vs 34--35 for Hard only (c). Short puzzle answers give it about 4$\times$
+        larger gradients than +~Related. They take most of the update (d) and push 70--77\% of updates past the
+        gradient clip.
+      \end{takeaway}
+    \end{minipage}
+
+    \vspace{0.8cm}
+    \begin{minipage}[c]{0.44\linewidth}
+      \includegraphics[width=\linewidth]{figures/fig_cos.png}
+      {\small\centering\itshape\color{black!90}cos($g_c$, $g_h$) per step, 16-round mean.\par}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.54\linewidth}
+      \begin{takeaway}[fontupper=\fontsize{26.2}{31.6}\selectfont\raggedright]{Takeaway C}
+        \textbf{We find no evidence of persistent gradient interference in either companion setting.} Unrelated
+        gradients remain nearly orthogonal to the hard gradients, while related gradients become positively aligned
+        late in training. Neither setting exhibits consistently negative alignment. Over all 128 rounds (both
+        seeds), the mean cosine is +0.001 \mbox{[$-$0.002, +0.004]} for +~Unrelated and +0.008
+        \mbox{[+0.004, +0.012]} for +~Related (95\% CI), and in both it oscillates between negative and positive.
+      \end{takeaway}
+    \end{minipage}
+  \end{fixedblock}
+  \end{block}
+
+  \begin{block}{What slows hard math, if not gradient interference?}
+  \begin{fixedblock}{0.27}
+    % Bold line: final report, Section 3 takeaway, p. 4 (word for word).
+    {\fontsize{31.5}{38.5}\selectfont\textbf{The tasks' gradients do not conflict on average, yet one task still slows another, so ray interference
+    does not appear to explain the slowdown.} In this first study, we saw
+    that even when unrelated word puzzles slowed down hard math learning, their gradients were not necessarily
+    pointing against the hard task. Instead, they were simply much larger and took over a larger share of each
+    update. This raised three questions.\par}
+
+    \vspace{0.5cm}
+    \begin{qbox}\textbf{1.}\ Does any companion set produce gradients that work against hard math?\end{qbox}
+    \begin{qbox}\textbf{2.}\ If size is the problem, does curbing the companion's share of the gradient help?\end{qbox}
+    \begin{qbox}\textbf{3.}\ Where does size enter the update, and can we take it out by giving each task its own
+      Adam state?\end{qbox}
+  \end{fixedblock}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% -------- Column 3 --------
+\begin{column}{\colwidth}
+
+  \begin{block}{No negative gradient interference in 8 companion sets}
+  \begin{fixedblock}{0.3}
+    After the midterm, we trained with 8 new companion sets (32 rounds, seed 0 each) to see if any of them
+    produced gradients that worked against the hard problems.
+
+    \vspace{0.2cm}
+    {\small
+    \setlength{\tabcolsep}{0.25cm}\renewcommand{\arraystretch}{1.08}
+    % Table at its natural width (no stretched gaps), with the square-root law panel from the final report
+    % (Figure 5, left) beside it; the owner explains the panel orally (2026-12-03).
+    \sbox{\setsbox}{\begin{tabular}[c]{@{}lcr@{}}
+      \toprule
+      \textbf{Companion set} & \begin{tabular}[b]{@{}c@{}}\textbf{Mean cos($g_c$, $g_h$)}\\ \textbf{95\% CI}\end{tabular} & \textbf{Mean [95\% CI] (steps)} \\
+      \midrule
+      \textbf{Logic} {\color{irongray}knights and knaves, zebra} & \cibar{-0.00254}{-0.00873}{0.00353} & $-$0.003 [$-$0.009, +0.004] {\color{irongray}(55)} \\
+      \textbf{Base conversion} {\color{irongray}picked by a gradient screen} & \cibar{-0.00149}{-0.01094}{0.00864} & $-$0.001 [$-$0.011, +0.009] {\color{irongray}(18)} \\
+      \textbf{Tables} {\color{irongray}HiTab table questions} & \cibar{-0.00029}{-0.00945}{0.00840} & 0.000 [$-$0.009, +0.008] {\color{irongray}(39)} \\
+      \textbf{Missing premise} {\color{irongray}MiP, half unanswerable} & \cibar{0.00093}{-0.00755}{0.00983} & +0.001 [$-$0.008, +0.010] {\color{irongray}(40)} \\
+      \textbf{Very easy math} {\color{irongray}MATH levels 1--2} & \cibar{0.00109}{-0.00984}{0.01206} & +0.001 [$-$0.010, +0.012] {\color{irongray}(29)} \\
+      \textbf{Program output} {\color{irongray}CRUXEval} & \cibar{0.00321}{-0.01026}{0.01681} & +0.003 [$-$0.010, +0.017] {\color{irongray}(31)} \\
+      \textbf{Code} {\color{irongray}MBPP Python functions} & \cibar{0.00339}{-0.00787}{0.01499} & +0.003 [$-$0.008, +0.015] {\color{irongray}(24)} \\
+      \textbf{Instruction following} {\color{irongray}IFEval} & \cibar{0.00390}{-0.00240}{0.00992} & +0.004 [$-$0.002, +0.010] {\color{irongray}(43)} \\
+      & \ciaxis & \\
+      \bottomrule
+    \end{tabular}}%
+    \usebox{\setsbox}\hfill
+    \begin{minipage}[c]{\dimexpr\linewidth-\wd\setsbox-0.6cm\relax}
+      \includegraphics[width=\linewidth]{figures/fig_sqrt_law.png}
+    \end{minipage}\par
+    \vspace{0.3cm}
+    % Two one-line captions at 19 pt (table | square-root law panel), each under its own figure.
+    {\fontsize{19}{22.8}\selectfont\itshape\color{black!90}%
+    \makebox[\wd\setsbox][l]{cos($g_c$, $g_h$) per optimizer step (steps with both gradients); 95\% bootstrap CI over steps,
+    as in Takeaway C. Sorted by mean.}%
+    \makebox[0.6cm][c]{\upshape|}%
+    \makebox[\dimexpr\linewidth-\wd\setsbox-0.6cm\relax][c]{Block ratio against $\sqrt{s}$, one point per block.}\par}}
+
+    \vspace{0.2cm}
+    Logic had the most negative mean cosine similarity at $-$0.003 [$-$0.009, +0.004], with 32 of its 55 steps
+    below zero. However, its confidence interval still includes zero, and the same is true for every other set.
+    So we do not find any persistent negative gradient interference in these 8 companion sets either.
+  \end{fixedblock}
+  \end{block}
+
+  \begin{block}{Curbing the companion's gradient share}
+  \begin{fixedblock}{0.3}
+    In +~Unrelated the companion took about 95\% of the gradient early on and almost every step got clipped,
+    so we capped its length at 0.5 before adding the hard gradient.
+
+    \vspace{0.2cm}
+    {\centering\includegraphics[width=0.89\linewidth]{figures/fig_cap_train.png}\par}
+
+    \vspace{0.4cm}
+    \begin{takeaway}{Takeaway}
+      \textbf{Curbing the companion's share helps the model learn the hard problems faster during training.} With the
+      cap, +~Unrelated reached 10\% hard success at round 36 instead of 75 in seed 0 and at round 53 instead of 71 in
+      seed 2, and by the end of training it matched Hard only in both. In seed 1 the gain was smaller and came later
+      in training, with the capped run reaching 20\% at round 85 instead of 98.
+    \end{takeaway}
+  \end{fixedblock}
+  \end{block}
+
+  \begin{block}{Separate Adam states restore hard math learning}
+  \begin{fixedblock}{0.4}
+    Adam divides every weight's update by the square root of a running average of squared gradients. When two
+    tasks share this average, the task with larger and more frequent gradients fills it, and the other task's step
+    shrinks to roughly the square root of its share of the squared gradient. Following AdaTask, we give each task
+    its own Adam state and gradient clip.
+
+    \vspace{0.3cm}
+    \begin{minipage}[c]{0.6\linewidth}
+      \includegraphics[width=\linewidth]{figures/fig_sep_rounds.png}
+      \figcaption{Hard math training success (left) and the size of the hard math part of each round's update
+      (right), with the easy puzzles of +~Unrelated. Bold lines are means of 5 seeds.}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.375\linewidth}
+      \begin{takeaway}{Takeaway}
+        \textbf{Fixing the step restores hard math learning on average, consistent with no net interference.} A shared
+        Adam state stalls hard math by cutting its step; separate states restore both on average. Because the tasks'
+        gradients barely interact, the shared second moment splits almost exactly into per-task parts, so separating
+        them loses almost no cross-task information.
+      \end{takeaway}
+    \end{minipage}
+
+    \vspace{0.5cm}
+    \begin{minipage}[c]{0.66\linewidth}
+      \includegraphics[width=\linewidth]{figures/fig_sep_seeds.png}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.315\linewidth}
+      \figcaption{Separate states restore hard math's step in every seed and its training progress on average,
+      at no cost to the puzzles relative to a shared state. Success is over rounds 33--48 and the step is summed
+      over rounds 2--48. Thin grey lines join the same seed, and large markers are means over five seeds.}
+    \end{minipage}
+  \end{fixedblock}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}

@@ -1,0 +1,44 @@
+wrote /home/arnav/deep_rl_project/slurm-agentic-engineering/results/cap-2026-12-01/midterm-style
+
+=== seed 0
+Hard only    onset10 34 | med|g_c| None clip 11% share None | hard signal r1-32 0.42 | comp success r97-128 None
+             held-out p@1 [1.8, 5.7, 4.5, 4.1, 2.5] p@16 r128 34.4 | train p@1 [1.2, 12.5, 20.3, 25.8, 25.0] | MATH-500 p@1 r128 67.0
+             held-out r128: within budget [0.2, 1.4, 2.0, 2.5] | tokens/correct 164244 | mean tokens 4170 | trunc 28.5%
++ Related, cap 0.5 onset10 37 | med|g_c| 0.499992026941414 clip 6% share 50.55065239617126 | hard signal r1-32 0.38 | comp success r97-128 0.916015625
+             held-out p@1 [1.8, 5.1, 12.1, 12.3, 14.1] p@16 r128 71.9 | train p@1 [1.2, 9.8, 23.6, 28.5, 34.0] | MATH-500 p@1 r128 81.8
+             held-out r128: within budget [0.0, 2.7, 7.2, 14.1] | tokens/correct 32922 | mean tokens 4630 | trunc 17.0%
+             cos(c,h) per-round mean: r1-16 +0.0155 r17-64 +0.0102 r65-96 +0.0397 r97-128 +0.0414 | whole run +0.0230
+             hard_heldout paired vs Hard only: r32 -0.6 [-4.5,+3.1] r64 +7.6 [+3.3,+12.1] r96 +8.2 [+3.5,+13.5] r128 +11.5 [+6.8,+16.8]
+             hard_train paired vs Hard only: r32 -2.7 [-8.8,+2.7] r64 +3.3 [-5.1,+11.9] r96 +2.7 [-8.2,+14.1] r128 +9.0 [-2.3,+20.5]
+             companion 8-round >= 80% first at r40; stall rounds []
++ Unrelated, cap 0.5 onset10 36 | med|g_c| 0.4999982888172243 clip 6% share 51.991425958851714 | hard signal r1-32 0.48 | comp success r97-128 0.9599609375
+             held-out p@1 [1.8, 6.1, 9.6, 9.4, 10.4] p@16 r128 65.6 | train p@1 [1.2, 9.6, 21.3, 25.0, 27.5] | MATH-500 p@1 r128 77.8
+             held-out r128: within budget [0.2, 3.1, 7.2, 10.4] | tokens/correct 49530 | mean tokens 5127 | trunc 28.1%
+             cos(c,h) per-round mean: r1-16 +0.0086 r17-64 +0.0000 r65-96 +0.0063 r97-128 +0.0038 | whole run +0.0030
+             hard_heldout paired vs Hard only: r32 +0.4 [-2.1,+2.7] r64 +5.1 [+2.5,+7.6] r96 +5.3 [+0.8,+9.6] r128 +7.8 [+3.5,+12.9]
+             hard_train paired vs Hard only: r32 -2.9 [-8.6,+2.0] r64 +1.0 [-6.8,+8.4] r96 -0.8 [-10.4,+9.2] r128 +2.5 [-7.6,+13.5]
+             companion 8-round >= 80% first at r36; stall rounds []
+
+=== seed 1
+Hard only    onset10 35 | med|g_c| None clip 7% share None | hard signal r1-32 0.41 | comp success r97-128 None
+             held-out p@1 [1.8, 3.9, 3.9, 7.4, 6.2] p@16 r128 37.5 | train p@1 [1.2, 8.8, 22.1, 27.1, 24.2] | MATH-500 p@1 r128 74.0
+             held-out r128: within budget [0.0, 1.4, 3.5, 6.2] | tokens/correct 92730 | mean tokens 5796 | trunc 29.5%
++ Related, cap 0.5 onset10 43 | med|g_c| 0.49999464636157 clip 5% share 53.36729819662406 | hard signal r1-32 0.46 | comp success r97-128 0.92431640625
+             held-out p@1 [1.8, 4.7, 13.5, 13.7, 15.0] p@16 r128 62.5 | train p@1 [1.2, 8.2, 26.2, 27.0, 32.0] | MATH-500 p@1 r128 82.0
+             held-out r128: within budget [0.2, 2.5, 8.6, 15.0] | tokens/correct 35116 | mean tokens 5281 | trunc 24.4%
+             cos(c,h) per-round mean: r1-16 +0.0094 r17-64 -0.0000 r65-96 +0.0062 r97-128 +0.0785 | whole run +0.0191
+             hard_heldout paired vs Hard only: r32 +0.8 [-1.6,+2.9] r64 +9.6 [+5.5,+13.9] r96 +6.2 [-1.0,+14.3] r128 +8.8 [+3.1,+14.5]
+             hard_train paired vs Hard only: r32 -0.6 [-5.5,+3.7] r64 +4.1 [-4.3,+12.5] r96 -0.2 [-8.2,+8.8] r128 +7.8 [-4.1,+20.1]
+             companion 8-round >= 80% first at r34; stall rounds []
++ Unrelated, cap 0.5 onset10 53 | med|g_c| 0.4999996545015333 clip 2% share 55.27334004418031 | hard signal r1-32 0.37 | comp success r97-128 0.9423828125
+             held-out p@1 [1.8, 2.3, 4.3, 3.7, 5.3] p@16 r128 50.0 | train p@1 [1.2, 4.5, 15.2, 21.7, 29.1] | MATH-500 p@1 r128 77.0
+             held-out r128: within budget [0.2, 1.0, 2.0, 5.3] | tokens/correct 82071 | mean tokens 4328 | trunc 15.8%
+             cos(c,h) per-round mean: r1-16 +0.0063 r17-64 +0.0057 r65-96 +0.0169 r97-128 -0.0013 | whole run +0.0066
+             hard_heldout paired vs Hard only: r32 -1.6 [-3.3,+0.2] r64 +0.4 [-1.4,+2.5] r96 -3.7 [-7.6,+0.0] r128 -1.0 [-5.5,+3.1]
+             hard_train paired vs Hard only: r32 -4.3 [-9.6,+0.2] r64 -6.8 [-17.0,+2.0] r96 -5.5 [-16.6,+5.7] r128 +4.9 [-8.4,+18.8]
+             companion 8-round >= 80% first at r27; stall rounds [[27, 32], [34, 34], [41, 41]]
+
+base held-out: p@1 1.8 p@16 28.1 | within budget [0.2, 1.0, 1.6, 1.8] | tokens/correct 116114 | MATH-500 74.0
+cos by hard correct (rounds 33-128, both seeds) related: 1-1: +0.0144 [+0.0053,+0.0237] n=79 | 2-3: +0.0361 [+0.0208,+0.0551] n=74 | 4-8: +0.0253 [+0.0113,+0.0405] n=93 | 9-15: +0.0356 [+0.0147,+0.0579] n=47
+cos by hard correct (rounds 33-128, both seeds) unrelated: 1-1: +0.0024 [-0.0048,+0.0103] n=76 | 2-3: +0.0061 [-0.0017,+0.0142] n=50 | 4-8: +0.0044 [-0.0009,+0.0099] n=53 | 9-15: +0.0065 [-0.0046,+0.0172] n=37
+seed-1 mean |u_hard|: {'hard': '1.94e-02', 'related': '1.24e-02', 'unrelated': '1.17e-02'}

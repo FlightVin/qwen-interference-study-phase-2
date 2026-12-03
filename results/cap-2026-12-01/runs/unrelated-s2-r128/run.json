@@ -1,0 +1,4041 @@
+{
+ "run": "unrelated-s2-r128",
+ "setup": "unrelated",
+ "seed": 2,
+ "rounds": 128,
+ "eval_rounds": [
+  32,
+  64,
+  96,
+  128
+ ],
+ "companions": null,
+ "eval_every": 0,
+ "probe_rounds": [],
+ "probe_zero": 6,
+ "track_ema": false,
+ "comp_cap": null,
+ "ema_beta": 0.95,
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "lr": 2e-06,
+ "clip": 0.2,
+ "attempts": 16,
+ "loss_divisor": 32.0,
+ "steps_per_round": 4,
+ "max_tokens": 8192,
+ "update_tracking_from": 1,
+ "host": "modal",
+ "slurm_job": null,
+ "gpu": "NVIDIA B200",
+ "schedule": [
+  {
+   "round": 1,
+   "hard": [
+    "omni-2207",
+    "omni-1346",
+    "omni-2082",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "hard": [
+    "omni-2600",
+    "omni-0166",
+    "omni-0757",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "hard": [
+    "omni-0793",
+    "omni-2584",
+    "omni-1814",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "hard": [
+    "omni-2140",
+    "omni-0912",
+    "omni-1362",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "hard": [
+    "omni-1689",
+    "omni-2430",
+    "omni-3926",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "hard": [
+    "omni-1391",
+    "omni-1900",
+    "omni-1877",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "hard": [
+    "omni-1735",
+    "omni-1590",
+    "omni-0962",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "hard": [
+    "omni-1728",
+    "omni-1488",
+    "omni-3709",
+    "omni-0596"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "hard": [
+    "omni-2140",
+    "omni-3709",
+    "omni-0912",
+    "omni-1590"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 10,
+   "hard": [
+    "omni-0596",
+    "omni-1488",
+    "omni-0757",
+    "omni-1346"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 11,
+   "hard": [
+    "omni-1877",
+    "omni-1299",
+    "omni-2207",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 12,
+   "hard": [
+    "omni-2543",
+    "omni-1315",
+    "omni-0528",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 13,
+   "hard": [
+    "omni-2215",
+    "omni-2082",
+    "omni-2600",
+    "omni-1814"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 14,
+   "hard": [
+    "omni-1728",
+    "omni-1689",
+    "omni-0848",
+    "omni-3926"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 15,
+   "hard": [
+    "omni-1900",
+    "omni-1391",
+    "omni-2584",
+    "omni-1735"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 16,
+   "hard": [
+    "omni-2430",
+    "omni-0166",
+    "omni-0962",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 17,
+   "hard": [
+    "omni-1689",
+    "omni-1362",
+    "omni-1391",
+    "omni-2584"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 18,
+   "hard": [
+    "omni-1735",
+    "omni-0912",
+    "omni-1877",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 19,
+   "hard": [
+    "omni-1590",
+    "omni-0962",
+    "omni-2430",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 20,
+   "hard": [
+    "omni-1900",
+    "omni-3709",
+    "omni-0528",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 21,
+   "hard": [
+    "omni-1814",
+    "omni-1346",
+    "omni-0793",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 22,
+   "hard": [
+    "omni-2140",
+    "omni-0166",
+    "omni-0757",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 23,
+   "hard": [
+    "omni-2082",
+    "omni-0596",
+    "omni-1488",
+    "omni-2207"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 24,
+   "hard": [
+    "omni-3926",
+    "omni-2215",
+    "omni-2546",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 25,
+   "hard": [
+    "omni-1735",
+    "omni-1689",
+    "omni-1590",
+    "omni-2207"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 26,
+   "hard": [
+    "omni-0757",
+    "omni-0848",
+    "omni-1362",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 27,
+   "hard": [
+    "omni-1814",
+    "omni-3926",
+    "omni-1728",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 28,
+   "hard": [
+    "omni-0793",
+    "omni-0596",
+    "omni-0912",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 29,
+   "hard": [
+    "omni-0962",
+    "omni-3709",
+    "omni-2082",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 30,
+   "hard": [
+    "omni-0528",
+    "omni-1391",
+    "omni-2584",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 31,
+   "hard": [
+    "omni-1346",
+    "omni-2215",
+    "omni-0166",
+    "omni-2140"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 32,
+   "hard": [
+    "omni-1877",
+    "omni-1900",
+    "omni-2430",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 33,
+   "hard": [
+    "omni-2207",
+    "omni-0962",
+    "omni-1590",
+    "omni-1877"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 34,
+   "hard": [
+    "omni-0166",
+    "omni-2140",
+    "omni-0757",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 35,
+   "hard": [
+    "omni-2600",
+    "omni-1900",
+    "omni-3926",
+    "omni-2430"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 36,
+   "hard": [
+    "omni-1299",
+    "omni-1346",
+    "omni-2584",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 37,
+   "hard": [
+    "omni-0793",
+    "omni-1362",
+    "omni-1814",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 38,
+   "hard": [
+    "omni-1728",
+    "omni-3709",
+    "omni-0528",
+    "omni-0912"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 39,
+   "hard": [
+    "omni-2543",
+    "omni-1735",
+    "omni-1391",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 40,
+   "hard": [
+    "omni-2215",
+    "omni-0596",
+    "omni-1689",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 41,
+   "hard": [
+    "omni-2584",
+    "omni-1877",
+    "omni-2546",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 42,
+   "hard": [
+    "omni-1590",
+    "omni-2430",
+    "omni-0848",
+    "omni-0912"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 43,
+   "hard": [
+    "omni-1391",
+    "omni-0166",
+    "omni-1735",
+    "omni-0596"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 44,
+   "hard": [
+    "omni-1488",
+    "omni-1728",
+    "omni-0757",
+    "omni-2140"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 45,
+   "hard": [
+    "omni-1689",
+    "omni-1814",
+    "omni-2543",
+    "omni-1346"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 46,
+   "hard": [
+    "omni-2600",
+    "omni-0962",
+    "omni-3709",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 47,
+   "hard": [
+    "omni-1900",
+    "omni-1315",
+    "omni-0528",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 48,
+   "hard": [
+    "omni-3926",
+    "omni-2207",
+    "omni-1362",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 49,
+   "hard": [
+    "omni-2584",
+    "omni-1362",
+    "omni-1877",
+    "omni-2430"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 50,
+   "hard": [
+    "omni-1488",
+    "omni-1900",
+    "omni-2543",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 51,
+   "hard": [
+    "omni-1689",
+    "omni-0793",
+    "omni-0962",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 52,
+   "hard": [
+    "omni-1728",
+    "omni-0848",
+    "omni-2215",
+    "omni-1735"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 53,
+   "hard": [
+    "omni-1315",
+    "omni-2082",
+    "omni-0757",
+    "omni-1814"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 54,
+   "hard": [
+    "omni-2207",
+    "omni-0166",
+    "omni-1590",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 55,
+   "hard": [
+    "omni-2140",
+    "omni-1391",
+    "omni-3926",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 56,
+   "hard": [
+    "omni-3709",
+    "omni-0912",
+    "omni-0596",
+    "omni-1346"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 57,
+   "hard": [
+    "omni-0757",
+    "omni-1814",
+    "omni-1362",
+    "omni-2430"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 58,
+   "hard": [
+    "omni-1590",
+    "omni-0528",
+    "omni-2207",
+    "omni-0912"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 59,
+   "hard": [
+    "omni-1900",
+    "omni-3926",
+    "omni-2584",
+    "omni-0166"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 60,
+   "hard": [
+    "omni-1735",
+    "omni-3709",
+    "omni-1689",
+    "omni-1346"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 61,
+   "hard": [
+    "omni-2215",
+    "omni-2140",
+    "omni-0596",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 62,
+   "hard": [
+    "omni-2546",
+    "omni-1391",
+    "omni-1315",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 63,
+   "hard": [
+    "omni-1877",
+    "omni-2543",
+    "omni-2082",
+    "omni-1299"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 64,
+   "hard": [
+    "omni-0962",
+    "omni-2600",
+    "omni-0848",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 65,
+   "hard": [
+    "omni-1900",
+    "omni-1735",
+    "omni-0528",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 66,
+   "hard": [
+    "omni-2207",
+    "omni-2430",
+    "omni-2140",
+    "omni-0912"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 67,
+   "hard": [
+    "omni-1877",
+    "omni-1346",
+    "omni-2543",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 68,
+   "hard": [
+    "omni-0757",
+    "omni-1299",
+    "omni-3926",
+    "omni-3709"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 69,
+   "hard": [
+    "omni-1391",
+    "omni-2584",
+    "omni-1488",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 70,
+   "hard": [
+    "omni-0793",
+    "omni-1362",
+    "omni-2546",
+    "omni-1814"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 71,
+   "hard": [
+    "omni-2082",
+    "omni-0596",
+    "omni-0848",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 72,
+   "hard": [
+    "omni-0166",
+    "omni-2600",
+    "omni-1590",
+    "omni-0962"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 73,
+   "hard": [
+    "omni-3926",
+    "omni-0757",
+    "omni-2600",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 74,
+   "hard": [
+    "omni-1728",
+    "omni-0166",
+    "omni-1590",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 75,
+   "hard": [
+    "omni-1900",
+    "omni-2584",
+    "omni-1814",
+    "omni-2207"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 76,
+   "hard": [
+    "omni-1299",
+    "omni-2215",
+    "omni-2546",
+    "omni-0912"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 77,
+   "hard": [
+    "omni-2140",
+    "omni-0848",
+    "omni-2430",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 78,
+   "hard": [
+    "omni-1735",
+    "omni-0596",
+    "omni-1391",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 79,
+   "hard": [
+    "omni-3709",
+    "omni-1346",
+    "omni-0528",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 80,
+   "hard": [
+    "omni-0962",
+    "omni-1488",
+    "omni-1877",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 81,
+   "hard": [
+    "omni-2430",
+    "omni-3926",
+    "omni-2140",
+    "omni-3709"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 82,
+   "hard": [
+    "omni-1689",
+    "omni-0793",
+    "omni-2600",
+    "omni-1391"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 83,
+   "hard": [
+    "omni-0757",
+    "omni-1346",
+    "omni-2584",
+    "omni-2082"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 84,
+   "hard": [
+    "omni-0596",
+    "omni-1900",
+    "omni-1488",
+    "omni-1877"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 85,
+   "hard": [
+    "omni-1299",
+    "omni-1814",
+    "omni-1735",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 86,
+   "hard": [
+    "omni-0528",
+    "omni-2215",
+    "omni-2543",
+    "omni-0962"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 87,
+   "hard": [
+    "omni-1728",
+    "omni-1590",
+    "omni-0848",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 88,
+   "hard": [
+    "omni-1315",
+    "omni-0166",
+    "omni-0912",
+    "omni-2207"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 89,
+   "hard": [
+    "omni-0793",
+    "omni-2584",
+    "omni-0166",
+    "omni-2207"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 90,
+   "hard": [
+    "omni-1814",
+    "omni-2600",
+    "omni-2546",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 91,
+   "hard": [
+    "omni-1346",
+    "omni-3709",
+    "omni-1877",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 92,
+   "hard": [
+    "omni-1488",
+    "omni-1735",
+    "omni-0962",
+    "omni-1391"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 93,
+   "hard": [
+    "omni-1689",
+    "omni-1315",
+    "omni-3926",
+    "omni-2140"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 94,
+   "hard": [
+    "omni-0757",
+    "omni-1299",
+    "omni-1362",
+    "omni-0912"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 95,
+   "hard": [
+    "omni-2430",
+    "omni-2082",
+    "omni-2215",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 96,
+   "hard": [
+    "omni-1900",
+    "omni-0528",
+    "omni-0596",
+    "omni-1590"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 97,
+   "hard": [
+    "omni-2207",
+    "omni-1728",
+    "omni-2546",
+    "omni-0912"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 98,
+   "hard": [
+    "omni-3926",
+    "omni-1362",
+    "omni-1689",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 99,
+   "hard": [
+    "omni-3709",
+    "omni-0528",
+    "omni-1315",
+    "omni-0962"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 100,
+   "hard": [
+    "omni-0757",
+    "omni-2082",
+    "omni-1900",
+    "omni-0793"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 101,
+   "hard": [
+    "omni-1299",
+    "omni-0166",
+    "omni-2430",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 102,
+   "hard": [
+    "omni-2543",
+    "omni-1346",
+    "omni-0848",
+    "omni-2140"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 103,
+   "hard": [
+    "omni-0596",
+    "omni-1814",
+    "omni-1488",
+    "omni-1391"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 104,
+   "hard": [
+    "omni-1877",
+    "omni-1590",
+    "omni-1735",
+    "omni-2584"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 105,
+   "hard": [
+    "omni-1814",
+    "omni-1391",
+    "omni-1362",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 106,
+   "hard": [
+    "omni-1590",
+    "omni-0848",
+    "omni-3709",
+    "omni-1315"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 107,
+   "hard": [
+    "omni-0166",
+    "omni-2082",
+    "omni-1735",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 108,
+   "hard": [
+    "omni-0912",
+    "omni-2140",
+    "omni-2207",
+    "omni-0596"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 109,
+   "hard": [
+    "omni-0962",
+    "omni-2430",
+    "omni-1877",
+    "omni-2543"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 110,
+   "hard": [
+    "omni-1900",
+    "omni-2546",
+    "omni-1728",
+    "omni-0757"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 111,
+   "hard": [
+    "omni-1346",
+    "omni-3926",
+    "omni-2600",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 112,
+   "hard": [
+    "omni-2584",
+    "omni-0793",
+    "omni-1299",
+    "omni-2215"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 113,
+   "hard": [
+    "omni-1735",
+    "omni-2430",
+    "omni-0528",
+    "omni-2546"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-035",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 114,
+   "hard": [
+    "omni-2215",
+    "omni-2207",
+    "omni-0848",
+    "omni-1488"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s1001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 115,
+   "hard": [
+    "omni-0912",
+    "omni-0596",
+    "omni-2082",
+    "omni-2600"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-065",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 116,
+   "hard": [
+    "omni-0793",
+    "omni-1315",
+    "omni-1391",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-037",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-077",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 117,
+   "hard": [
+    "omni-1590",
+    "omni-1299",
+    "omni-0757",
+    "omni-1877"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-029",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-038",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 118,
+   "hard": [
+    "omni-1346",
+    "omni-3926",
+    "omni-0166",
+    "omni-1728"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-016",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-027",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 119,
+   "hard": [
+    "omni-3709",
+    "omni-1900",
+    "omni-2140",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-030",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-036",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-021",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 120,
+   "hard": [
+    "omni-2584",
+    "omni-2543",
+    "omni-0962",
+    "omni-1814"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-032",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 121,
+   "hard": [
+    "omni-0596",
+    "omni-0962",
+    "omni-1391",
+    "omni-0848"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-001",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-007",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-074",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 122,
+   "hard": [
+    "omni-0793",
+    "omni-1488",
+    "omni-1735",
+    "omni-0166"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L2-s1002-039",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-005",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L2-s1002-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 123,
+   "hard": [
+    "omni-3926",
+    "omni-1814",
+    "omni-2207",
+    "omni-0528"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-025",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-024",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-023",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-045",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 124,
+   "hard": [
+    "omni-1728",
+    "omni-1315",
+    "omni-2140",
+    "omni-3709"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-022",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-053",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-066",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-034",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 125,
+   "hard": [
+    "omni-1299",
+    "omni-2543",
+    "omni-0757",
+    "omni-1877"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-056",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-048",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s1001-008",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-063",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 126,
+   "hard": [
+    "omni-2215",
+    "omni-1590",
+    "omni-0912",
+    "omni-1362"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-word_sorting-L1-s2001-019",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-009",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-017",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-041",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 127,
+   "hard": [
+    "omni-1346",
+    "omni-2430",
+    "omni-2082",
+    "omni-2584"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L1-s1001-028",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s1001-033",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L2-s1002-012",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L2-s1002-010",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  },
+  {
+   "round": 128,
+   "hard": [
+    "omni-1900",
+    "omni-2546",
+    "omni-2600",
+    "omni-1689"
+   ],
+   "companions": [
+    {
+     "id": "rgv2-spell_backward-L2-s1002-014",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-letter_jumble-L1-s2001-004",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-spell_backward-L1-s1001-015",
+     "pair_hard_id": null,
+     "unpaired": false
+    },
+    {
+     "id": "rgv2-word_sorting-L1-s2001-062",
+     "pair_hard_id": null,
+     "unpaired": false
+    }
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "round": 1,
+   "time": 1796256748.3075929
+  }
+ ],
+ "likelihood_r0": {
+  "omni-0793": -0.1497189700603485,
+  "omni-1735": -0.28361984342336655,
+  "omni-1814": -0.14155500009655952,
+  "omni-2140": -0.31561367213726044,
+  "omni-2430": -0.29762133955955505,
+  "omni-0962": -0.2964511811733246,
+  "omni-0528": -0.5297872126102448,
+  "omni-0596": -0.28700945526361465,
+  "omni-1877": -0.5302070379257202,
+  "omni-0757": -0.36283954977989197,
+  "omni-1299": -0.6079345643520355,
+  "omni-0848": -0.2723446488380432,
+  "omni-1590": -0.21028199791908264,
+  "omni-0912": -0.195320226252079,
+  "omni-1315": -0.27354396134614944,
+  "omni-2082": -0.17480915784835815,
+  "omni-2543": -0.38035309314727783,
+  "omni-2584": -0.23834894597530365,
+  "omni-2215": -0.06751026958227158,
+  "omni-2546": -0.26483310014009476,
+  "omni-1362": -0.22631479054689407,
+  "omni-2207": -0.2666523605585098,
+  "omni-1689": -0.3289274275302887,
+  "omni-2600": -0.49195897579193115,
+  "omni-1346": -0.6697735488414764,
+  "omni-1728": -0.08101705834269524,
+  "omni-1900": -0.16976158320903778,
+  "omni-3709": -0.4744154214859009,
+  "omni-1391": -0.20661227405071259,
+  "omni-0166": -0.4820861369371414,
+  "omni-1488": -0.48287244141101837,
+  "omni-3926": -0.35619571805000305
+ }
+}

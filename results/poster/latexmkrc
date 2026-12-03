@@ -1,0 +1,4 @@
+# Local build. The theme works with LuaLaTeX (Overleaf: Menu -> Compiler -> LuaLaTeX) and with pdfLaTeX.
+# This machine's LuaLaTeX lacks luaotfload, so local builds use pdfLaTeX.
+$pdf_mode = 1;
+$clean_ext = "nav snm";

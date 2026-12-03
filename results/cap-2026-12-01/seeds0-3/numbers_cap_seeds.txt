@@ -1,0 +1,67 @@
+wrote /home/arnav/deep_rl_project/slurm-agentic-engineering/results/cap-2026-12-01/seeds0-3/cap_seeds.png
+
+=== pass@1 at round 128 (%), per seed | seed mean [min, max]
+-- Held-out hard problems
+  Hard only              s0   2.5 s1   6.2 | mean   4.4 [2.5, 6.2]
+  + Related              s0  12.9 s1  13.7 | mean  13.3 [12.9, 13.7]
+  + Related, cap 0.5     s0  14.1 s1  15.0 s2  12.5 s3  12.5 | mean  13.5 [12.5, 15.0]
+  + Unrelated            s0   2.5 s1   8.8 | mean   5.7 [2.5, 8.8]
+  + Unrelated, cap 0.5   s0  10.4 s1   5.3 s2  11.1 s3  10.0 | mean   9.2 [5.3, 11.1]
+-- Training hard problems
+  Hard only              s0  25.0 s1  24.2 | mean  24.6 [24.2, 25.0]
+  + Related              s0  32.2 s1  30.5 | mean  31.3 [30.5, 32.2]
+  + Related, cap 0.5     s0  34.0 s1  32.0 s2  24.2 s3  32.8 | mean  30.8 [24.2, 34.0]
+  + Unrelated            s0  19.7 s1  26.2 | mean  22.9 [19.7, 26.2]
+  + Unrelated, cap 0.5   s0  27.5 s1  29.1 s2  31.8 s3  32.0 | mean  30.1 [27.5, 32.0]
+-- MATH-500
+  Hard only              s0  67.0 s1  74.0 | mean  70.5 [67.0, 74.0]
+  + Related              s0  81.8 s1  80.0 | mean  80.9 [80.0, 81.8]
+  + Related, cap 0.5     s0  81.8 s1  82.0 s2  81.5 s3  79.8 | mean  81.2 [79.8, 82.0]
+  + Unrelated            s0  72.5 s1  82.5 | mean  77.5 [72.5, 82.5]
+  + Unrelated, cap 0.5   s0  77.8 s1  77.0 s2  78.8 s3  81.2 | mean  78.7 [77.0, 81.2]
+
+=== held-out pass@16 at round 128 (%)
+  Hard only              s0  34.4 s1  37.5 | mean  35.9
+  + Related              s0  62.5 s1  62.5 | mean  62.5
+  + Related, cap 0.5     s0  71.9 s1  62.5 s2  56.2 s3  59.4 | mean  62.5
+  + Unrelated            s0  34.4 s1  50.0 | mean  42.2
+  + Unrelated, cap 0.5   s0  65.6 s1  50.0 s2  75.0 s3  59.4 | mean  62.5
+
+=== seed-mean differences at round 128 (points): item-bootstrap 95% interval (seeds fixed) | exact seed permutation p
+  related-cap   - related       hard_heldout  +0.2 [ -3.3,  +3.8] | p(A>B) 0.533 p(A<B) 0.667 (of 15 relabellings; 4 vs 2 seeds)
+  related-cap   - related       hard_train    -0.6 [ -6.0,  +5.4] | p(A>B) 0.467 p(A<B) 0.600 (of 15 relabellings; 4 vs 2 seeds)
+  related-cap   - related       math500       +0.4 [ -2.9,  +3.9] | p(A>B) 0.533 p(A<B) 0.667 (of 15 relabellings; 4 vs 2 seeds)
+  unrelated-cap - unrelated     hard_heldout  +3.5 [ +1.5,  +6.0] | p(A>B) 0.133 p(A<B) 0.933 (of 15 relabellings; 4 vs 2 seeds)
+  unrelated-cap - unrelated     hard_train    +7.2 [ +0.9, +13.2] | p(A>B) 0.067 p(A<B) 1.000 (of 15 relabellings; 4 vs 2 seeds)
+  unrelated-cap - unrelated     math500       +1.2 [ -1.7,  +4.2] | p(A>B) 0.400 p(A<B) 0.667 (of 15 relabellings; 4 vs 2 seeds)
+  related-cap   - hard          hard_heldout  +9.1 [ +4.9, +13.8] | p(A>B) 0.067 p(A<B) 1.000 (of 15 relabellings; 4 vs 2 seeds)
+  related-cap   - hard          hard_train    +6.2 [ -1.7, +15.5] | p(A>B) 0.200 p(A<B) 0.933 (of 15 relabellings; 4 vs 2 seeds)
+  related-cap   - hard          math500      +10.7 [ +6.3, +15.7] | p(A>B) 0.067 p(A<B) 1.000 (of 15 relabellings; 4 vs 2 seeds)
+  unrelated-cap - hard          hard_heldout  +4.8 [ +2.2,  +7.7] | p(A>B) 0.133 p(A<B) 0.933 (of 15 relabellings; 4 vs 2 seeds)
+  unrelated-cap - hard          hard_train    +5.5 [ -1.0, +12.8] | p(A>B) 0.067 p(A<B) 1.000 (of 15 relabellings; 4 vs 2 seeds)
+  unrelated-cap - hard          math500       +8.2 [ +4.3, +12.1] | p(A>B) 0.067 p(A<B) 1.000 (of 15 relabellings; 4 vs 2 seeds)
+  related       - hard          hard_heldout  +8.9 [ +5.6, +12.8] | p(A>B) 0.167 p(A<B) 1.000 (of 6 relabellings; 2 vs 2 seeds)
+  related       - hard          hard_train    +6.7 [ -1.1, +15.4] | p(A>B) 0.167 p(A<B) 1.000 (of 6 relabellings; 2 vs 2 seeds)
+  related       - hard          math500      +10.4 [ +6.0, +15.0] | p(A>B) 0.167 p(A<B) 1.000 (of 6 relabellings; 2 vs 2 seeds)
+  unrelated     - hard          hard_heldout  +1.3 [ -0.5,  +3.2] | p(A>B) 0.500 p(A<B) 0.833 (of 6 relabellings; 2 vs 2 seeds)
+  unrelated     - hard          hard_train    -1.7 [-10.2,  +8.0] | p(A>B) 0.667 p(A<B) 0.500 (of 6 relabellings; 2 vs 2 seeds)
+  unrelated     - hard          math500       +7.0 [ +3.2, +11.0] | p(A>B) 0.333 p(A<B) 0.833 (of 6 relabellings; 2 vs 2 seeds)
+  related-cap   - unrelated-cap hard_heldout  +4.3 [ +0.9,  +8.2] | p(A>B) 0.014 p(A<B) 1.000 (of 70 relabellings; 4 vs 4 seeds)
+  related-cap   - unrelated-cap hard_train    +0.6 [ -4.7,  +6.6] | p(A>B) 0.400 p(A<B) 0.629 (of 70 relabellings; 4 vs 4 seeds)
+  related-cap   - unrelated-cap math500       +2.6 [ +0.0,  +5.2] | p(A>B) 0.029 p(A<B) 0.986 (of 70 relabellings; 4 vs 4 seeds)
+
+=== mechanics per run (r1-32 unless stated)
+  Hard only              s0 first round hard train success >= 10% (8-round mean): 34 | both-grad share   nan% | clipped   2% | companion success r97-128 None | held-out r128 mean tokens 4170 trunc 28.5%
+  Hard only              s1 first round hard train success >= 10% (8-round mean): 35 | both-grad share   nan% | clipped   0% | companion success r97-128 None | held-out r128 mean tokens 5796 trunc 29.5%
+  + Related              s0 first round hard train success >= 10% (8-round mean): 37 | both-grad share  62.6% | clipped  18% | companion success r97-128 0.91 | held-out r128 mean tokens 4975 trunc 21.1%
+  + Related              s1 first round hard train success >= 10% (8-round mean): 35 | both-grad share  66.2% | clipped  19% | companion success r97-128 0.91 | held-out r128 mean tokens 5084 trunc 21.3%
+  + Related, cap 0.5     s0 first round hard train success >= 10% (8-round mean): 37 | both-grad share  50.0% | clipped   5% | companion success r97-128 0.92 | held-out r128 mean tokens 4630 trunc 17.0%
+  + Related, cap 0.5     s1 first round hard train success >= 10% (8-round mean): 43 | both-grad share  49.2% | clipped   4% | companion success r97-128 0.92 | held-out r128 mean tokens 5281 trunc 24.4%
+  + Related, cap 0.5     s2 first round hard train success >= 10% (8-round mean): 34 | both-grad share  53.7% | clipped   1% | companion success r97-128 0.91 | held-out r128 mean tokens 5876 trunc 34.6%
+  + Related, cap 0.5     s3 first round hard train success >= 10% (8-round mean): 28 | both-grad share  56.3% | clipped   0% | companion success r97-128 0.91 | held-out r128 mean tokens 4869 trunc 22.9%
+  + Unrelated            s0 first round hard train success >= 10% (8-round mean): 75 | both-grad share  94.6% | clipped  96% | companion success r97-128 0.93 | held-out r128 mean tokens 2214 trunc 0.2%
+  + Unrelated            s1 first round hard train success >= 10% (8-round mean): 48 | both-grad share  95.3% | clipped  98% | companion success r97-128 0.95 | held-out r128 mean tokens 4869 trunc 20.7%
+  + Unrelated, cap 0.5   s0 first round hard train success >= 10% (8-round mean): 36 | both-grad share  49.2% | clipped   3% | companion success r97-128 0.96 | held-out r128 mean tokens 5127 trunc 28.1%
+  + Unrelated, cap 0.5   s1 first round hard train success >= 10% (8-round mean): 53 | both-grad share  51.7% | clipped   0% | companion success r97-128 0.94 | held-out r128 mean tokens 4328 trunc 15.8%
+  + Unrelated, cap 0.5   s2 first round hard train success >= 10% (8-round mean): 53 | both-grad share  56.7% | clipped   0% | companion success r97-128 0.98 | held-out r128 mean tokens 5874 trunc 38.5%
+  + Unrelated, cap 0.5   s3 first round hard train success >= 10% (8-round mean): 33 | both-grad share  60.3% | clipped   0% | companion success r97-128 0.97 | held-out r128 mean tokens 5361 trunc 32.4%

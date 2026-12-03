@@ -152,3 +152,36 @@ Files: `results/cap-2026-12-01/` (fig_ab, fig_cd, seeds-comparison-r128-cap, sha
 - Observation, not interpreted: whole-run mean cos(g_c, g_h) is higher with the cap (Related +0.007/+0.009 -> +0.023/+0.019; Unrelated +0.001/+0.001 -> +0.003/+0.007). Cosine is scale-free, so this comes from a different trajectory, not from the cap itself.
 - Verdict: the cap stops the companion from taking over the gradient, the clip and the Adam update. With 2 seeds it does not reliably improve held-out transfer of the hard problems.
 - Cost ~10.5 container-h at ~$8.64/h ~ $91 (training 8.9 h, evaluation 1.4 h). Modal total ~$189 of the $250 cap.
+
+## 2026-12-02 — Companion-gradient cap, seeds 2 and 3 (A11): 4 runs, 128 rounds; 4-seed comparison
+Files: `results/cap-2026-12-01/runs/*-s{2,3}-r128`, `results/cap-2026-12-01/seeds0-3/` (cap_seeds.png, numbers_cap_seeds.txt; script `results/analysis/plot_cap_seeds.py`). All 4 runs: exit 0, 128 contiguous rounds, evals r32/64/96/128, one start, max |g_c| 0.50006. Hard only and the uncapped runs have seeds 0-1 only (midterm).
+| run (seeds) | held-out p@1 r128 %, per seed -> mean | hard train p@1 r128 % | MATH-500 p@1 r128 % |
+|---|---|---|---|
+| Hard only (0-1) | 2.5, 6.2 -> 4.4 | 25.0, 24.2 -> 24.6 | 67.0, 74.0 -> 70.5 |
+| + Related (0-1) | 12.9, 13.7 -> 13.3 | 32.2, 30.5 -> 31.3 | 81.8, 80.0 -> 80.9 |
+| + Related, cap 0.5 (0-3) | 14.1, 15.0, 12.5, 12.5 -> 13.5 | 34.0, 32.0, 24.2, 32.8 -> 30.8 | 81.8, 82.0, 81.5, 79.8 -> 81.2 |
+| + Unrelated (0-1) | 2.5, 8.8 -> 5.7 | 19.7, 26.2 -> 22.9 | 72.5, 82.5 -> 77.5 |
+| + Unrelated, cap 0.5 (0-3) | 10.4, 5.3, 11.1, 10.0 -> 9.2 | 27.5, 29.1, 31.8, 32.0 -> 30.1 | 77.8, 77.0, 78.8, 81.2 -> 78.7 |
+Seed-mean differences at r128, points [95% interval from resampling problems, seeds fixed] | one-sided exact permutation p over seeds (4 vs 2 seeds: 15 relabellings, smallest possible p 0.067):
+- Related cap - Related: held-out +0.2 [-3.3,+3.8], train -0.6 [-6.0,+5.4], MATH-500 +0.4 [-2.9,+3.9]. No effect.
+- Unrelated cap - Unrelated: held-out +3.5 [+1.5,+6.0] p 0.133; train +7.2 [+0.9,+13.2] p 0.067 (all 4 capped seeds above both uncapped seeds); MATH-500 +1.2 [-1.7,+4.2].
+- Unrelated cap - Related cap (4 vs 4, 70 relabellings): held-out -4.3 [-8.2,-0.9] p 0.014; train -0.6 [-6.6,+4.7]; MATH-500 -2.6 [-5.2,0.0] p 0.029.
+- The held-out gain rests mostly on uncapped Unrelated seed 0 (2.5%, the outlier run with short answers). Against uncapped seed 1 (8.8%) the capped seeds give 10.4, 5.3, 11.1, 10.0.
+- Mechanics in seeds 2/3 match seeds 0/1: both-gradient companion share r1-32 Related cap 53.7/56.3%, Unrelated cap 56.7/60.3% (seeds 0/1: 49-52%); clipped steps r1-32 0-1%; companion success r97-128 0.91-0.98. First round with 8-round mean hard train success >= 10%: Related cap 37/43/34/28, Unrelated cap 36/53/53/33 (uncapped Unrelated 75/48, Hard only 34/35).
+- Verdict (4 capped seeds): the cap has no effect with + Related. With + Unrelated it brings training-problem success up to the + Related level in every seed (30.1 vs 31.3), but held-out transfer gains only 3.5 points on average and stays 4.3 points below + Related, cap 0.5 (4.1 below uncapped + Related). The cap removes the companion's dominance of the update; it does not give + Unrelated the transfer that + Related gives. Limit: the uncapped controls have 2 seeds, one an outlier.
+- Cost: training + evaluation 9.5 h; containers ~10.2 h (spawn 21:54 EST, ends 00:11-00:37) at ~$8.64/h ~ $88. Owner's Modal balance was $140 before A11 -> ~$52 left (estimate; the Modal dashboard is authoritative).
+- 2026-12-02 (poster): the A9 intervals recomputed with a bootstrap over steps (method of the midterm Takeaway C) give the same verdict: every 95% CI contains 0. Logic -0.0025 [-0.0087, +0.0035] (32/55 steps < 0), base conversion -0.0015 [-0.0109, +0.0086], tables -0.0003 [-0.0095, +0.0084], MiP +0.0009 [-0.0076, +0.0098], easy math +0.0011 [-0.0098, +0.0121], CRUXEval +0.0032 [-0.0103, +0.0168], code +0.0034 [-0.0079, +0.0150], IFEval +0.0039 [-0.0024, +0.0099].
+
+## 2026-12-02 — Seed-2 controls for the cap (A12): Hard only and uncapped + Unrelated, 128 rounds, same schedule as unrelated-cap0.5-s2
+Files: `results/cap-2026-12-01/runs/{hard,unrelated}-s2-r128`. Both exit 0, 128 contiguous rounds, one start, comp_cap None, 4 evals. Schedules identical to the capped seed-2 run (checked in run.json).
+| seed 2 | 10% / 20% hard train success (8-round mean) at round | train success per 32-round block % | train p@1 r32/64/96/128 % | held-out p@1 r128 % | MATH-500 r128 % |
+|---|---|---|---|---|---|
+| Hard only | 24 / 49 | 7.8 / 18.8 / 27.3 / 27.9 | 16.0 / 23.0 / 28.3 / 30.1 | 6.4 | 75.0 |
+| + Unrelated | 71 / 105 | 2.6 / 4.8 / 11.4 / 16.3 | 3.9 / 8.8 / 12.1 / 21.1 | 3.1 | 78.5 |
+| + Unrelated, cap 0.5 | 53 / 75 | 3.8 / 9.7 / 20.8 / 27.9 | 5.3 / 19.7 / 26.8 / 31.8 | 11.1 | 78.8 |
+Paired over 32 problems (points [95% CI]):
+- Uncapped - Hard only, train: r32 -12.1 [-19.7,-6.1], r64 -14.3 [-21.7,-6.4], r96 -16.2 [-26.4,-6.4], r128 -9.0 [-18.2,+0.4]. Strong slowdown (47 rounds later to 10%).
+- Capped - Hard only, train: r32 -10.7 [-18.4,-4.7], r64 -3.3 [-9.6,+2.7], r96 -1.6 [-10.0,+6.8], r128 +1.8 [-9.8,+13.1]. Still behind at r32, level from r64. Held-out r128 +4.7 [+0.8,+8.8].
+- Capped - uncapped, train: r64 +10.9 [+3.3,+19.7], r96 +14.6 [+3.9,+25.6], r128 +10.7 [-0.6,+21.7]; held-out r64 +4.1 [+1.2,+7.4], r96 +4.3 [+0.6,+8.2], r128 +8.0 [+4.3,+12.1].
+- Verdict (seed 2): the cap removes most of the + Unrelated slowdown (10% at round 53 vs 71, vs 24 for Hard only) and the capped run matches Hard only on training problems from round 64. Seeds 0 and 2 show a clear gain from the cap; seed 1 a small, late one.
+- Cost: containers ~4.5 h (19:06-21:10 and 19:06-21:30 EST) ~ $39 at ~$8.64/h; owner's balance was $60 -> ~$21 left (estimate).
